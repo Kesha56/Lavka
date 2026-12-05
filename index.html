@@ -42,7 +42,7 @@ html, :host {
   -webkit-text-size-adjust: 100%;
   -moz-tab-size: 4;
   tab-size: 4;
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
   font-feature-settings: normal;
   font-variation-settings: normal;
   -webkit-tap-highlight-color: transparent;
@@ -71,7 +71,7 @@ b, strong {
   font-weight: bolder;
 }
 code, kbd, samp, pre {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   font-feature-settings: normal;
   font-variation-settings: normal;
   font-size: 1em;
@@ -253,6 +253,7 @@ img, video {
 .pointer-events-none { pointer-events: none; }
 .resize-y { resize: vertical; }
 .p-1\.5 { padding: 0.375rem; }
+.p-2\.5 { padding: 0.625rem; }
 .p-10 { padding: 2.5rem; }
 .p-12 { padding: 3rem; }
 .p-14 { padding: 3.5rem; }
@@ -265,8 +266,10 @@ img, video {
 .p-8 { padding: 2rem; }
 .mx-1\.5 { margin-left: 0.375rem; margin-right: 0.375rem; }
 .mx-auto { margin-left: auto; margin-right: auto; }
+.my-5 { margin-top: 1.25rem; margin-bottom: 1.25rem; }
 .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
 .my-auto { margin-top: auto; margin-bottom: auto; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
 .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
 .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
 .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
@@ -290,6 +293,7 @@ img, video {
 .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
 .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
 .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
 .mb-1 { margin-bottom: 0.25rem; }
 .mb-1\.5 { margin-bottom: 0.375rem; }
 .mb-2 { margin-bottom: 0.5rem; }
@@ -308,11 +312,15 @@ img, video {
 .mt-12 { margin-top: 3rem; }
 .mt-16 { margin-top: 4rem; }
 .mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
 .mt-20 { margin-top: 5rem; }
 .mt-6 { margin-top: 1.5rem; }
 .mt-8 { margin-top: 2rem; }
 .mt-auto { margin-top: auto; }
 .pb-10 { padding-bottom: 2.5rem; }
+.pb-2 { padding-bottom: 0.5rem; }
 .pb-3 { padding-bottom: 0.75rem; }
 .pb-4 { padding-bottom: 1rem; }
 .pb-5 { padding-bottom: 1.25rem; }
@@ -323,8 +331,10 @@ img, video {
 .pl-11 { padding-left: 2.75rem; }
 .pr-10 { padding-right: 2.5rem; }
 .pr-3\.5 { padding-right: 0.875rem; }
+.pr-4 { padding-right: 1rem; }
 .pt-0\.5 { padding-top: 0.125rem; }
 .pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
 .pt-10 { padding-top: 2.5rem; }
 .pt-12 { padding-top: 3rem; }
 .pt-16 { padding-top: 4rem; }
@@ -342,13 +352,14 @@ img, video {
 .space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); }
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.625rem * var(--tw-space-y-reverse)); }
 .space-y-3 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)); }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.875rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.875rem * var(--tw-space-y-reverse)); }
 .space-y-4 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1rem * var(--tw-space-y-reverse)); }
 .space-y-5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.25rem * var(--tw-space-y-reverse)); }
 .space-y-6 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.5rem * var(--tw-space-y-reverse)); }
 .space-y-7 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.75rem * var(--tw-space-y-reverse)); }
 .space-y-8 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(2rem * var(--tw-space-y-reverse)); }
-.font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
-.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; }
+.font-serif { font-family: 'Lora', Georgia, serif; }
 .font-bold { font-weight: 700; }
 .font-extrabold { font-weight: 800; }
 .font-medium { font-weight: 500; }
@@ -438,6 +449,7 @@ img, video {
   .sm\:pb-6 { padding-bottom: 1.5rem; }
   .sm\:pt-6 { padding-top: 1.5rem; }
   .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
   .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
   .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
   .sm\:text-5xl { font-size: 3rem; line-height: 1; }
@@ -469,7 +481,9 @@ img, video {
   .lg\:col-span-6 { grid-column: span 6 / span 6; }
   .lg\:col-span-7 { grid-column: span 7 / span 7; }
   .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:gap-6 { gap: 1.5rem; }
   .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lg\:gap-10 { gap: 2.5rem; }
   .lg\:min-h-\[640px\] { min-height: 640px; }
@@ -536,7 +550,10 @@ img, video {
       --reader-font-size: 19px;
       --reader-line-height: 1.85;
       --reader-max-width: 760px;
-      --reader-font-family: 'Manrope', system-ui, sans-serif;
+      --font-display: 'Lora', Georgia, serif;
+      --font-sans: 'Golos Text', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --reader-font-family: 'Golos Text', system-ui, sans-serif;
     }
 
     [data-theme="dark"] {
@@ -577,7 +594,7 @@ img, video {
     }
 
     body {
-      font-family: 'Manrope', system-ui, sans-serif;
+      font-family: 'Golos Text', system-ui, sans-serif;
       font-size: 1rem;
       background-color: var(--bg-page);
       color: var(--text-main);
@@ -823,7 +840,7 @@ img, video {
     .editorial-container { width: 100%; }
     .heading-tight { letter-spacing: -0.03em; line-height: 1.06; }
     .dropcap-italic {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Lora', Georgia, serif;
       font-style: italic;
       font-weight: 700;
       font-size: 1.24em;
@@ -1101,7 +1118,7 @@ img, video {
 }
 
 .card-monogram {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-style: italic;
   font-weight: 600;
   font-size: 5.5rem;
@@ -1133,7 +1150,7 @@ img, video {
 
 /* Красивое оформление названий на карточках */
 .novel-card-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 1.48rem;
   line-height: 1.12;
@@ -1162,7 +1179,7 @@ img, video {
   gap: 0.38rem;
   padding: 0.26rem 0.65rem;
   border-radius: 9999px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   font-weight: 600;
   border: 1px solid var(--border);
@@ -1195,7 +1212,7 @@ img, video {
 .card-genre-label {
   display: block;
   max-width: 100%;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1332,7 +1349,7 @@ body.ui-chrome-hidden .reader-progress-bar-wrap {
   background-color: var(--bg-section);
 }
 .abonement-hero-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-weight: 700;
   font-size: 2rem;
   line-height: 1.05;
@@ -1542,7 +1559,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-corner {
   gap: 0.28rem;
   padding: 0.16rem 0.55rem;
   border-radius: 999px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   font-weight: 600;
   white-space: nowrap;
@@ -2123,16 +2140,42 @@ input[type="datetime-local"].editorial-input {
   border-radius: 1.5rem;
   background-color: var(--bg-section);
   border: 1px solid var(--border);
-  padding: 1.15rem;
+  padding: 1.15rem 1.2rem;
+}
+@media (min-width: 640px) {
+  .abonement-perks-box {
+    padding: 1.35rem 1.5rem;
+  }
 }
 [data-theme="dark"] .abonement-perks-box {
   background-color: rgba(11, 13, 26, 0.42);
 }
+.abonement-perks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.abonement-perks-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .abonement-perks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
 .abonement-perk-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.7rem;
-  padding: 0.78rem 0.9rem;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  height: 100%;
   border-radius: 1rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
@@ -2164,7 +2207,7 @@ input[type="datetime-local"].editorial-input {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--rose-deep);
@@ -2231,7 +2274,7 @@ body.copy-protected #view-admin * {
    СТРАНИЦА 404 И ЗАБЛОКИРОВАННОЕ ПОЛЕ EMAIL
    ========================================================================= */
 .error-404-code {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lora', Georgia, serif;
   font-style: italic;
   font-weight: 700;
   font-size: clamp(4.25rem, 11vw, 6.5rem);
@@ -2309,7 +2352,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--overlay-pill);
   border: 1px solid var(--rose-main);
   color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   font-weight: 600;
   text-align: center;
@@ -2330,7 +2373,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--overlay-pill);
   border: 1px solid var(--border);
   color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   font-weight: 600;
   opacity: 0;
@@ -2369,7 +2412,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--overlay-pill);
   border: 1px solid var(--rose-main);
   color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   font-weight: 600;
   align-self: center;
@@ -2465,7 +2508,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--overlay-pill);
   border: 1px solid var(--rose-main);
   color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -2549,7 +2592,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--bg-page);
   color: var(--text-main);
   border: 1px solid var(--border);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.8rem;
   text-align: left;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -2636,7 +2679,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 }
 .vl-dtp-weekday {
   text-align: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.66rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -2699,7 +2742,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--bg-soft);
   border: 1px solid var(--border);
   color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -2736,7 +2779,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   border-radius: 9999px;
   background-color: var(--rose-deep);
   color: #FFFFFF;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   font-weight: 700;
   display: inline-flex;
@@ -2876,8 +2919,8 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: rgba(11, 13, 26, 0.45);
 }
 .age-warning-box--compact {
-  padding: 0.78rem 0.9rem;
-  gap: 0.65rem;
+  padding: 0.9rem 1.05rem;
+  gap: 0.75rem;
   border-radius: 1rem;
   background-color: var(--bg-soft);
 }
@@ -2892,7 +2935,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--rose-light);
   border: 1px solid var(--rose-main);
   color: var(--rose-deep);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -2908,8 +2951,8 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 .vl-consent-label {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.72rem 0.85rem;
+  gap: 0.75rem;
+  padding: 0.82rem 0.95rem;
   border-radius: 1rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
@@ -3056,7 +3099,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   gap: 0.5rem;
 }
 .footer-mail-link {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-main);
@@ -3079,7 +3122,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   font-weight: 600;
 }
@@ -3099,14 +3142,21 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   right: 1rem;
   bottom: 1rem;
   z-index: 46;
-  max-width: 920px;
+  max-width: 940px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   margin: 0 auto;
   border-radius: 1.5rem;
   background-color: var(--bg-card);
   border: 1px solid var(--rose-main);
   box-shadow: 0 20px 44px -16px var(--card-shadow-hover);
-  padding: 1.1rem 1.25rem;
+  padding: 1.2rem 1.25rem;
   animation: pageFadeIn 0.22s ease;
+}
+@media (min-width: 640px) {
+  .cookie-banner {
+    padding: 1.35rem 1.6rem;
+  }
 }
 [data-theme="dark"] .cookie-banner {
   border-color: var(--moon-blue);
@@ -3117,7 +3167,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 
 /* Прозрачная плашка реквизитов и условий оплаты */
 .checkout-legal-box {
-  padding: 0.9rem 1rem;
+  padding: 1.05rem 1.15rem;
   border-radius: 1rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border);
@@ -3157,20 +3207,25 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 }
 
 .abonement-perk-num {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-soft);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  background-color: var(--rose-light);
+  border: 1px solid var(--rose-main);
+  color: var(--rose-deep);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
   font-weight: 700;
   margin-top: 1px;
   flex-shrink: 0;
+}
+[data-theme="dark"] .abonement-perk-num {
+  background-color: rgba(216, 193, 140, 0.14);
+  border-color: rgba(216, 193, 140, 0.45);
+  color: var(--gold);
 }
 
 @media (hover: none) {
@@ -3208,7 +3263,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   background-color: var(--bg-section);
   border: 1px solid var(--rose-main);
   border-left: 4px solid var(--rose-deep);
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Golos Text', system-ui, sans-serif;
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text-main);
@@ -3273,6 +3328,859 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
   display: none;
 }
 
+
+/* =========================================================================
+   ЧИТАЛКА: АВТОПРОКРУТКА И РЕГУЛЯТОР СКОРОСТИ
+   ========================================================================= */
+html.is-autoscrolling {
+  scroll-behavior: auto !important;
+}
+.reader-autoscroll-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.reader-autoscroll-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--rose-main);
+  background-color: var(--bg-sage);
+}
+[data-theme="dark"] .reader-autoscroll-btn:hover {
+  border-color: var(--accent);
+}
+.reader-autoscroll-btn.is-running {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: var(--btn-bg);
+  box-shadow: 0 6px 16px -8px var(--btn-shadow);
+}
+.reader-autoscroll-btn.is-running:hover {
+  background-color: var(--btn-hover, var(--btn-bg));
+  color: var(--btn-text);
+  border-color: var(--btn-hover, var(--btn-bg));
+}
+.reader-speed-step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.reader-speed-step-btn:hover:not(:disabled) {
+  border-color: var(--rose-main);
+  background-color: var(--bg-sage);
+}
+[data-theme="dark"] .reader-speed-step-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.reader-autoscroll-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.25rem;
+  z-index: 47;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem 0.45rem 0.85rem;
+  border-radius: 9999px;
+  background-color: var(--overlay-pill);
+  border: 1px solid var(--rose-main);
+  box-shadow: 0 14px 30px -12px var(--card-shadow-hover);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+[data-theme="dark"] .reader-autoscroll-float {
+  border-color: var(--accent);
+}
+.reader-autoscroll-float.hidden {
+  display: none;
+}
+
+
+/* =========================================================================
+   УМНОЕ ВЫРАВНИВАНИЕ КОРОТКИХ ТЕКСТОВ И ПРИЖАТЫЙ ФУТЕР
+   ========================================================================= */
+#app-shell {
+  flex: 1 1 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+#app-shell > .flex-1.min-w-0 {
+  min-height: calc(100vh - 72px);
+  min-height: calc(100dvh - 72px);
+}
+#main-root {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.page-view.is-active {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.page-view.is-active > .editorial-container {
+  flex: 1 0 auto;
+}
+
+.vl-text-balanced {
+  text-wrap: balance;
+}
+.vl-text-pretty {
+  text-wrap: pretty;
+}
+
+.novel-desc-block.vl-desc-short {
+  padding: 1.05rem 1.25rem;
+}
+.novel-desc-block.vl-desc-short .novel-desc-text {
+  max-width: 58ch;
+  text-wrap: balance;
+}
+
+.empty-state-frame.vl-empty-balanced {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+}
+.empty-state-frame.vl-empty-balanced > p,
+.empty-state-frame.vl-empty-balanced > div {
+  max-width: 46ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: balance;
+}
+
+.abonement-perk-item.vl-perk-short {
+  align-items: center;
+}
+.abonement-perk-item.vl-perk-short > span:last-child {
+  text-wrap: balance;
+}
+
+#reader-article.vl-chapter-short {
+  min-height: clamp(230px, 36vh, 360px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#reader-article.vl-chapter-short .reader-article-body {
+  max-width: 58ch;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+#reader-article.vl-chapter-short .reader-article-body p {
+  text-wrap: pretty;
+}
+
+/* Ровная геометрия карточек в сетках с разным объёмом текста */
+#catalog-grid > *,
+#home-popular-grid > *,
+#home-new-grid > *,
+.abonement-perks-grid > * {
+  min-width: 0;
+}
+.fullbleed-card {
+  height: 100%;
+}
+
+/* Мобильный выдвижной поиск в шапке (только < 768px) */
+.mobile-search-drawer {
+  display: none;
+  padding: 0.65rem 1rem 0.8rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-section);
+}
+.mobile-search-drawer.is-open {
+  display: block;
+}
+@media (min-width: 768px) {
+  .md\:hidden { display: none !important; }
+  .mobile-search-drawer,
+  .mobile-search-drawer.is-open {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   ПОЛНАЯ АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (320px — 768px / < 1024px)
+   ДЕСКТОПНАЯ ВЕРСИЯ НЕ ЗАТРОНУТА
+   ========================================================================= */
+
+/* Читалка на планшетах и смартфонах (< 1024px): текст сразу на первом экране,
+   а оглавление и настройки раскрываются по нажатию на кнопки в верхней панели */
+@media (max-width: 1023.98px) {
+  #reader-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  #reader-center-col {
+    order: 3;
+    width: 100%;
+    min-width: 0;
+  }
+  #reader-right-col {
+    order: 1;
+    width: 100%;
+    display: none;
+  }
+  #reader-right-col.is-mobile-open {
+    display: block;
+    animation: pageFadeIn 0.18s ease;
+  }
+  #reader-left-col {
+    order: 2;
+    width: 100%;
+    display: none;
+  }
+  #reader-left-col.is-mobile-open {
+    display: block;
+    animation: pageFadeIn 0.18s ease;
+  }
+  .reader-mobile-toggle-btn.is-open {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+  }
+}
+
+/* Базовая мобильная защита от переполнения, iOS zoom и касаний (<= 767.98px) */
+@media (max-width: 767.98px) {
+  html,
+  body,
+  #app-shell,
+  #main-root,
+  .editorial-container {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Предотвращение автоматического приближения в iOS Safari при фокусе */
+  input,
+  textarea,
+  select,
+  .editorial-input {
+    font-size: 16px !important;
+  }
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    font-size: inherit !important;
+  }
+
+  /* Компактная шапка без перегрузки: встроенный поиск уходит в выдвижную панель */
+  #header-search-form {
+    display: none;
+  }
+  #site-header > div:first-child {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  /* Модальные окна всегда целиком помещаются в видимую область (90dvh) */
+  #auth-modal,
+  #abonement-modal,
+  #change-password-modal,
+  #legal-doc-modal,
+  #admin-ban-modal,
+  #banned-notice-modal,
+  #delete-account-modal {
+    padding: 0.75rem;
+  }
+  #auth-modal > .editorial-surface,
+  #abonement-modal > .editorial-surface,
+  #change-password-modal > .editorial-surface,
+  #legal-doc-modal > .editorial-surface,
+  #admin-ban-modal > .editorial-surface,
+  #banned-notice-modal > .editorial-surface,
+  #delete-account-modal > .editorial-surface {
+    width: 100%;
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: 1.35rem;
+  }
+
+  /* Удобная область нажатия (>= 40-44px) для кнопок, закрытия, чекбоксов и переключателей */
+  button[aria-label^="Закрыть"],
+  #header-theme-btn,
+  #mobile-menu-btn,
+  #mobile-search-btn,
+  #header-notif-wrap > button {
+    min-width: 42px;
+    min-height: 42px;
+  }
+  .vl-consent-label {
+    min-height: 44px;
+    padding: 0.85rem 0.9rem;
+    gap: 0.75rem;
+  }
+  .vl-checkbox-wrap {
+    width: 24px;
+    height: 24px;
+  }
+  .vl-checkbox-box {
+    width: 22px;
+    height: 22px;
+  }
+  .toggle-track {
+    width: 48px;
+    height: 28px;
+  }
+  .toggle-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  .toggle-track[aria-checked="true"] .toggle-thumb {
+    transform: translateX(20px);
+  }
+  .reader-speed-step-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+  }
+  .reader-theme-btn,
+  .reader-autoscroll-btn,
+  .reader-continue-later-btn {
+    min-height: 44px;
+  }
+  .footer-social-btn,
+  .footer-copy-btn {
+    min-height: 42px;
+  }
+  .footer-doc-link {
+    padding: 0.35rem 0;
+    min-height: 36px;
+  }
+
+  /* Уведомления не вылетают за края экрана на узких телефонах */
+  .notif-dropdown {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: 76px;
+    width: auto;
+    max-width: none;
+  }
+
+  /* Тосты по центру снизу, без выхода за ширину */
+  .vl-toast-host {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
+  /* Кастомный календарь не выходит за края */
+  .vl-dtp-popover {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: calc(100vw - 2rem);
+  }
+
+  /* Безопасный перенос длинных заголовков и слов */
+  h1, h2, h3, p, a, span, button {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Тонкая настройка под смартфоны (320px — 639.98px) */
+@media (max-width: 639.98px) {
+  html {
+    font-size: 16px;
+  }
+
+  .editorial-container {
+    padding-left: 0.95rem !important;
+    padding-right: 0.95rem !important;
+  }
+  #view-home > .editorial-container,
+  #view-catalog > .editorial-container,
+  #view-novel > .editorial-container,
+  #view-profile > .editorial-container,
+  #view-admin > .editorial-container,
+  #view-stats > .editorial-container {
+    padding-top: 1.35rem !important;
+    padding-bottom: 1.75rem !important;
+  }
+  #view-reader > .editorial-container {
+    padding-top: 1rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  /* Главный баннер на телефоне */
+  .hero-banner-box {
+    min-height: auto;
+    padding: 1.45rem 1.15rem;
+    border-radius: 1.5rem;
+  }
+  #hero-main-title {
+    font-size: clamp(2rem, 9.2vw, 2.85rem);
+    line-height: 1.08;
+  }
+  .hero-banner-box .flex.flex-wrap.items-center.gap-3\.5 > a,
+  .hero-banner-box .flex.flex-wrap.items-center.gap-3\.5 > button {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  /* Карточки и сетки каталога / главной */
+  #catalog-grid,
+  #home-popular-grid,
+  #home-new-grid {
+    gap: 1rem;
+  }
+  .novel-card-cv {
+    aspect-ratio: 4 / 5;
+  }
+  .novel-card-title {
+    font-size: 1.35rem;
+  }
+  .fullbleed-card .cover-action-btn,
+  .fullbleed-card .cover-action-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Фильтры каталога на всю ширину */
+  #view-catalog .vl-select {
+    width: 100%;
+    min-width: 0;
+  }
+  .vl-select-trigger {
+    min-height: 44px;
+  }
+
+  /* Горизонтальная лента вкладок (профиль, новелла, админка), кроме Вход/Регистрация */
+  .admin-tabs-bar:not(#auth-tabs-row) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .admin-tabs-bar:not(#auth-tabs-row)::-webkit-scrollbar {
+    display: none;
+  }
+  .admin-tabs-bar:not(#auth-tabs-row) .admin-tab-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+  #auth-tabs-row .admin-tab-btn {
+    min-height: 42px;
+  }
+
+  /* Внутренние отступы крупных карточек и модалок */
+  #auth-modal > .editorial-surface,
+  #change-password-modal > .editorial-surface,
+  #admin-ban-modal > .editorial-surface,
+  #banned-notice-modal > .editorial-surface,
+  #delete-account-modal > .editorial-surface {
+    padding: 1.25rem 1.1rem;
+  }
+  #auth-form-login button[type="submit"],
+  #auth-form-register button[type="submit"],
+  #auth-form-forgot button[type="submit"],
+  #abonement-modal-body button.bg-btn {
+    min-height: 46px;
+  }
+
+  /* Баннер Cookies: кнопки в аккуратный столбик на всю ширину */
+  .cookie-banner {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+    max-height: 88dvh;
+    padding: 1.05rem 1rem;
+    border-radius: 1.25rem;
+  }
+  .cookie-banner-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cookie-banner-actions > button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+  }
+  #cookie-settings-panel > div:last-child > button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Читалка на смартфоне: комфортные поля, крупный текст и удобные кнопки */
+  #reader-article {
+    padding: 1.35rem 1.1rem !important;
+    border-radius: 1.25rem;
+    font-size: clamp(16px, var(--reader-font-size), 24px);
+    line-height: var(--reader-line-height);
+  }
+  #reader-prev-btn,
+  #reader-next-btn {
+    flex: 1 1 calc(50% - 0.4rem);
+    min-height: 46px;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .reader-top-actions {
+    width: 100%;
+  }
+  .reader-top-actions > button {
+    min-height: 40px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .reader-autoscroll-float {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    padding: 0.4rem 0.6rem 0.4rem 0.7rem;
+    gap: 0.4rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+  .reader-autoscroll-float > button:first-child {
+    min-height: 40px;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  /* Страница новеллы на телефоне */
+  #novel-detail-root > .editorial-surface {
+    padding: 1.25rem 1.05rem;
+  }
+  #novel-detail-root .aspect-\[3\/4\] {
+    max-width: 240px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #novel-detail-root a.bg-btn,
+  #novel-detail-root button[data-fav-btn] {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  /* Lightbox на телефоне */
+  .vl-lightbox {
+    padding: 0.65rem;
+  }
+  .vl-lightbox-bar {
+    flex-wrap: wrap;
+    padding: 0.65rem 0.8rem;
+  }
+  .vl-lightbox-nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Футер на телефоне */
+  #site-footer > .editorial-container {
+    padding-top: 1.75rem !important;
+    padding-bottom: 2rem !important;
+  }
+  .age-warning-box {
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem;
+  }
+}
+
+/* Аккуратная сетка обложек в 2 колонки на широких смартфонах (480px — 639px) */
+@media (min-width: 480px) and (max-width: 639.98px) {
+  #catalog-grid,
+  #home-popular-grid,
+  #home-new-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .fullbleed-card {
+    padding: 0.85rem !important;
+  }
+  .novel-card-title {
+    font-size: 1.22rem;
+  }
+  .fullbleed-card .cover-divider {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+/* Узкие смартфоны (320px — 439.98px): ультра-чистая шапка без сжатия */
+@media (max-width: 439.98px) {
+  .brand-logo-badge {
+    width: 36px;
+    height: 36px;
+  }
+  #site-header .brand-title-fx {
+    font-size: 0.92rem;
+  }
+  #site-header .header-user-name {
+    display: none;
+  }
+  #site-header a[href="#profile?tab=profile"] {
+    padding: 0.2rem !important;
+    min-width: 42px;
+    min-height: 42px;
+    justify-content: center;
+  }
+  #header-auth-controls > button.bg-btn {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    min-height: 42px;
+    font-size: 0.8rem;
+  }
+  #reader-prev-btn,
+  #reader-next-btn {
+    flex: 1 1 100%;
+  }
+}
+
+
+/* =========================================================================
+   ТИПОГРАФИКА БРЕНДА (П. 10 PDF: LORA + GOLOS TEXT + IBM PLEX MONO)
+   ========================================================================= */
+body {
+  line-height: 1.58;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+h1:not(.font-mono),
+h2:not(.font-mono),
+h3:not(.font-mono) {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+h1:not(.font-mono) {
+  line-height: 1.1;
+  font-weight: 700;
+}
+h2:not(.font-mono) {
+  line-height: 1.22;
+  font-weight: 700;
+}
+h3:not(.font-mono) {
+  line-height: 1.3;
+  font-weight: 600;
+}
+.brand-title-fx {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+#reader-article {
+  letter-spacing: 0.004em;
+}
+
+/* =========================================================================
+   РАЗДЕЛ «СТАТИСТИКА САЙТА» (ТОЛЬКО ДЛЯ АДМИНИСТРАТОРОВ)
+   ========================================================================= */
+.stats-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 9999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-main);
+}
+.stats-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--rose-deep);
+  flex-shrink: 0;
+  animation: statsPulseDot 2s ease-in-out infinite;
+}
+[data-theme="dark"] .stats-live-dot {
+  background-color: var(--gold);
+}
+@keyframes statsPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.stats-kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.stats-kpi-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+.stats-submetric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 639.98px) {
+  .stats-submetric-row {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+.stats-submetric-tile {
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .stats-submetric-tile {
+  background-color: var(--bg-section);
+}
+.stats-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.stats-table th {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.stats-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+.stats-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.stats-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  min-width: 64px;
+}
+.stats-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--rose-main);
+  transition: width 0.25s ease;
+}
+[data-theme="dark"] .stats-bar-fill {
+  background-color: var(--accent);
+}
+.stats-chart-box {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .stats-chart-box {
+  background-color: var(--bg-section);
+}
+.stats-chart-svg {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+.stats-chart-bar {
+  fill: var(--rose-main);
+  transition: opacity 0.18s ease;
+}
+[data-theme="dark"] .stats-chart-bar {
+  fill: var(--accent);
+}
+.stats-chart-bar:hover {
+  opacity: 0.82;
+}
+.stats-chart-bar--alt {
+  fill: var(--bg-sage);
+}
+[data-theme="dark"] .stats-chart-bar--alt {
+  fill: var(--gold);
+}
+.stats-chart-grid {
+  stroke: var(--border);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+.stats-chart-label {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.stats-chart-val {
+  fill: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+@media (max-width: 639.98px) {
+  .stats-kpi-card {
+    padding: 1rem 1.05rem;
+  }
+  .stats-table th,
+  .stats-table td {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  .stats-live-pill {
+    font-size: 0.68rem;
+  }
+}
+
 /* Скелетон-размеры */
 .w-1\/2 { width: 50%; }
 .w-2\/3 { width: 66.666667%; }
@@ -3287,7 +4195,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
 </head>
 <body class="bg-page text-main min-h-screen flex flex-col copy-protected">
 
@@ -3309,7 +4217,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
         <span class="brand-hover-tip" role="tooltip">Главы выходят быстрее, чем в ТГ и ВК</span>
       </a>
 
-      <form onsubmit="handleHeaderSearchSubmit(event)" class="flex-1 max-w-2xl" role="search">
+      <form id="header-search-form" onsubmit="handleHeaderSearchSubmit(event)" class="flex-1 max-w-2xl" role="search">
         <div class="relative">
           <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
@@ -3326,7 +4234,21 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
         </div>
       </form>
 
-      <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="mobile-search-btn"
+          type="button"
+          onclick="toggleMobileSearch()"
+          aria-expanded="false"
+          aria-controls="mobile-search-drawer"
+          aria-label="Открыть поиск"
+          class="md:hidden w-10 h-10 rounded-full bg-card border border-line text-main flex items-center justify-center hover:bg-sage shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </button>
         <button
           id="header-theme-btn"
           type="button"
@@ -3362,6 +4284,24 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
         </button>
       </div>
     </div>
+    <div id="mobile-search-drawer" class="mobile-search-drawer md:hidden" role="search">
+      <form onsubmit="handleMobileSearchSubmit(event)" class="flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
+          <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="mobile-search-input"
+            type="search"
+            placeholder="Поиск по книжным полкам..."
+            aria-label="Поиск по книжным полкам"
+            class="editorial-input w-full rounded-full pl-11 pr-3.5 py-2.5 text-sm"
+          />
+        </div>
+        <button type="submit" class="px-4 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold shrink-0">Найти</button>
+      </form>
+    </div>
   </header>
 
   <!-- ПОЛНОЭКРАННОЕ МОБИЛЬНОЕ МЕНЮ -->
@@ -3377,13 +4317,30 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
       <button type="button" onclick="toggleMobileMenu(false)" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">Закрыть [esc]</button>
     </div>
 
-    <nav class="flex flex-col gap-1.5 my-6" aria-label="Мобильная навигация">
+    <form onsubmit="handleMobileMenuSearchSubmit(event)" class="mt-5" role="search">
+      <div class="relative">
+        <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+          id="mobile-menu-search-input"
+          type="search"
+          placeholder="Поиск новеллы..."
+          aria-label="Поиск новеллы"
+          class="editorial-input w-full rounded-full pl-11 pr-4 py-2.5 text-sm"
+        />
+      </div>
+    </form>
+
+    <nav class="flex flex-col gap-1.5 my-5" aria-label="Мобильная навигация">
       <a href="#home" data-route="home" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Главная</span><span class="font-mono text-xs">01</span></a>
       <a href="#catalog" data-route="catalog" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Каталог (<span id="mobile-catalog-count">0</span>)</span><span class="font-mono text-xs">02</span></a>
       <a href="#profile?tab=collection" data-route="collection" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Моя коллекция (<span id="mobile-lib-count">0</span>)</span><span class="font-mono text-xs">03</span></a>
       <a href="#profile?tab=profile" data-route="profile" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Личный кабинет</span><span class="font-mono text-xs">04</span></a>
       <a href="#profile?tab=subscription" data-route="subscription" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Абонемент</span><span class="font-mono text-xs">05</span></a>
       <a id="mobile-admin-link" href="#admin" data-route="admin" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Админ-панель</span><span class="font-mono text-xs">ADM</span></a>
+      <a id="mobile-stats-link" href="#stats" data-route="stats" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Статистика сайта</span><span class="font-mono text-xs">STAT</span></a>
     </nav>
 
     <div class="pt-4 border-t border-line flex items-center justify-end gap-2">
@@ -3476,6 +4433,17 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                 </svg>
                 <span class="truncate">Админ-панель</span>
+              </span>
+            </a>
+            <a id="sidebar-stats-link" href="#stats" data-route="stats" class="hidden sidebar-nav-link px-3.5 py-2.5 rounded-2xl text-sm font-medium text-muted hover:text-main flex items-center justify-between gap-2.5">
+              <span class="flex items-center gap-3 min-w-0">
+                <svg class="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 20V10"></path>
+                  <path d="M10 20V4"></path>
+                  <path d="M16 20v-7"></path>
+                  <path d="M22 20v-4"></path>
+                </svg>
+                <span class="truncate">Статистика сайта</span>
               </span>
             </a>
           </nav>
@@ -3639,9 +4607,12 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
                   <span id="reader-chapter-label" class="font-mono text-xs text-muted">Глава</span>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="reader-top-actions flex flex-wrap items-center gap-2">
                 <span id="reader-save-indicator" class="font-mono text-xs text-muted"></span>
-                <button type="button" onclick="toggleChromeHidden()" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">Скрыть интерфейс [F11]</button>
+                <button id="reader-mobile-toc-btn" type="button" onclick="toggleMobileReaderPanel('toc')" aria-expanded="false" aria-controls="reader-left-col" class="reader-mobile-toggle-btn lg:hidden inline-flex items-center gap-1.5 font-mono text-xs px-3.5 py-2 rounded-full bg-card border border-line text-main hover:bg-soft">☰ Главы</button>
+                <button id="reader-mobile-settings-btn" type="button" onclick="toggleMobileReaderPanel('settings')" aria-expanded="false" aria-controls="reader-right-col" class="reader-mobile-toggle-btn lg:hidden inline-flex items-center gap-1.5 font-mono text-xs px-3.5 py-2 rounded-full bg-card border border-line text-main hover:bg-soft">⚙ Настройки</button>
+                <button id="reader-top-autoscroll-btn" type="button" onclick="toggleReaderAutoScroll()" class="inline-flex items-center justify-center font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">▶ Автопрокрутка</button>
+                <button type="button" onclick="toggleChromeHidden()" class="hidden sm:inline-flex items-center justify-center font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">Скрыть интерфейс [F11]</button>
               </div>
             </div>
 
@@ -3672,10 +4643,10 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
               </aside>
 
               <!-- Центр: Текст главы + Навигация -->
-              <div class="lg:col-span-6">
+              <div id="reader-center-col" class="lg:col-span-6">
                 <article id="reader-article" data-reader-theme="site" class="editorial-surface rounded-3xl bg-card border border-line p-7 sm:p-12 text-main"></article>
 
-                <div class="mt-6 flex items-center justify-between gap-3">
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <button id="reader-prev-btn" type="button" onclick="stepReaderChapter(-1)" class="px-6 py-3 rounded-full bg-card border border-line text-sm font-semibold text-main hover:bg-soft disabled:opacity-40">← Предыдущая глава</button>
                   <button id="reader-next-btn" type="button" onclick="stepReaderChapter(1)" class="px-6 py-3 rounded-full bg-btn text-btntext text-sm font-semibold disabled:opacity-40">Следующая глава →</button>
                 </div>
@@ -3702,18 +4673,43 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
                   <input id="reader-line-height-range" type="range" min="1.35" max="2.25" step="0.05" value="1.85" oninput="updateReaderLineHeight(this.value)" class="editorial-range" />
                 </div>
 
-                <div class="pt-3 border-t border-line space-y-2">
+                <div class="pt-4 border-t border-line space-y-2.5">
                   <span class="block text-xs text-muted">Тема внутри читалки</span>
-                  <div class="grid grid-cols-3 gap-1.5">
+                  <div class="grid grid-cols-3 gap-2">
                     <button type="button" data-reader-theme-btn="site" onclick="setReaderLocalTheme('site')" class="reader-theme-btn px-2 py-2 rounded-xl bg-soft border border-line text-xs font-semibold text-main">Как сайт</button>
                     <button type="button" data-reader-theme-btn="light" onclick="setReaderLocalTheme('light')" class="reader-theme-btn px-2 py-2 rounded-xl bg-soft border border-line text-xs font-semibold text-main">Светлая</button>
                     <button type="button" data-reader-theme-btn="dark" onclick="setReaderLocalTheme('dark')" class="reader-theme-btn px-2 py-2 rounded-xl bg-soft border border-line text-xs font-semibold text-main">Тёмная</button>
                   </div>
                 </div>
+
+                <div class="pt-4 border-t border-line space-y-3" data-autoscroll-control="true">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="text-muted">Автопрокрутка</span>
+                    <span id="reader-autoscroll-speed-val" class="font-mono text-main tabular-nums">3 / 10</span>
+                  </div>
+                  <button id="reader-autoscroll-btn" type="button" onclick="toggleReaderAutoScroll()" aria-pressed="false" class="reader-autoscroll-btn">
+                    <span id="reader-autoscroll-btn-icon" aria-hidden="true">▶</span>
+                    <span id="reader-autoscroll-btn-label">Включить автопрокрутку</span>
+                  </button>
+                  <div class="flex items-center gap-2">
+                    <button id="reader-speed-minus-btn" type="button" onclick="stepReaderAutoScrollSpeed(-1)" aria-label="Уменьшить скорость автопрокрутки" class="reader-speed-step-btn">−</button>
+                    <input id="reader-autoscroll-speed-range" type="range" min="1" max="10" step="1" value="3" oninput="updateReaderAutoScrollSpeed(this.value)" aria-label="Скорость автопрокрутки" class="editorial-range flex-1" />
+                    <button id="reader-speed-plus-btn" type="button" onclick="stepReaderAutoScrollSpeed(1)" aria-label="Увеличить скорость автопрокрутки" class="reader-speed-step-btn">+</button>
+                  </div>
+                  <p class="text-[11px] text-muted leading-snug">Ручная прокрутка ставит на паузу</p>
+                </div>
               </aside>
             </div>
 
             <section id="reader-reviews-section" class="mt-8 hidden" aria-label="Комментарии к главе"></section>
+          </div>
+
+          <!-- Плавающая панель управления автопрокруткой (появляется во время работы) -->
+          <div id="reader-autoscroll-float" data-autoscroll-control="true" class="reader-autoscroll-float hidden" role="region" aria-label="Управление автопрокруткой">
+            <button type="button" onclick="toggleReaderAutoScroll()" class="px-3 py-1 rounded-full bg-btn text-btntext text-xs font-semibold">⏸ Пауза</button>
+            <button type="button" onclick="stepReaderAutoScrollSpeed(-1)" aria-label="Медленнее" class="reader-speed-step-btn">−</button>
+            <span id="reader-autoscroll-float-speed" class="font-mono text-xs font-semibold text-main tabular-nums px-1">3/10</span>
+            <button type="button" onclick="stepReaderAutoScrollSpeed(1)" aria-label="Быстрее" class="reader-speed-step-btn">+</button>
           </div>
         </section>
 
@@ -3760,6 +4756,37 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
             <div id="admin-root" class="space-y-6"></div>
           </div>
         </section>
+        <!-- ======================= 06B. СТАТИСТИКА САЙТА (#stats, СТРОГО ДЛЯ ADMIN) ======================= -->
+        <section id="view-stats" class="page-view" data-page="stats">
+          <div class="editorial-container px-5 sm:px-8 lg:px-12 py-12 space-y-7">
+            <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-6 border-b border-line">
+              <div class="space-y-2">
+                <span class="section-eyebrow font-mono text-xs text-muted uppercase tracking-wider">Аналитика администратора</span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold heading-tight text-main">Статистика сайта</h1>
+                <div id="stats-live-meta" class="hidden flex-wrap items-center gap-2.5 pt-1">
+                  <span class="stats-live-pill">
+                    <span class="stats-live-dot" aria-hidden="true"></span>
+                    <span>Онлайн обновляется каждые 7 сек</span>
+                  </span>
+                  <span id="stats-updated-at" class="font-mono text-xs text-muted"></span>
+                </div>
+              </div>
+
+              <div id="stats-controls-bar" class="hidden flex-wrap items-center gap-2.5">
+                <div id="stats-period-tabs" class="admin-tabs-bar" role="tablist" aria-label="Период статистики">
+                  <button type="button" data-stats-period="now" onclick="switchStatsPeriod('now')" class="admin-tab-btn">Сейчас</button>
+                  <button type="button" data-stats-period="today" onclick="switchStatsPeriod('today')" class="admin-tab-btn">Сегодня</button>
+                  <button type="button" data-stats-period="7d" onclick="switchStatsPeriod('7d')" class="admin-tab-btn is-active">7 дней</button>
+                  <button type="button" data-stats-period="30d" onclick="switchStatsPeriod('30d')" class="admin-tab-btn">30 дней</button>
+                  <button type="button" data-stats-period="all" onclick="switchStatsPeriod('all')" class="admin-tab-btn">За всё время</button>
+                </div>
+                <button type="button" onclick="refreshSiteStats()" class="px-4 py-2 rounded-full bg-card border border-line text-xs font-semibold text-main hover:bg-soft shrink-0">↻ Обновить</button>
+              </div>
+            </div>
+
+            <div id="stats-root" class="space-y-6"></div>
+          </div>
+        </section>
 
         <!-- ======================= 07. СБРОС ПАРОЛЯ ПО ССЫЛКЕ (#reset-password) ======================= -->
         <section id="view-reset-password" class="page-view" data-page="reset-password">
@@ -3771,11 +4798,13 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
               </div>
               <form onsubmit="handleResetPasswordSubmit(event)" class="space-y-4">
                 <div>
-                  <label for="reset-new-password" class="block text-xs font-semibold text-main mb-1">Новый пароль (минимум 6 символов)</label>
+                  <label for="reset-new-password" class="block text-xs font-semibold text-main mb-1.5">Новый пароль (минимум 6 символов)</label>
                   <input id="reset-new-password" type="password" required minlength="6" maxlength="100" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
                 </div>
                 <p id="reset-password-msg" class="text-xs text-muted hidden"></p>
-                <button type="submit" class="w-full py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить новый пароль</button>
+                <div class="pt-2">
+                  <button type="submit" class="w-full py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить новый пароль</button>
+                </div>
               </form>
             </div>
           </div>
@@ -3894,10 +4923,10 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 
   <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ / РЕГИСТРАЦИИ / ВОССТАНОВЛЕНИЯ ПАРОЛЯ -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto" style="background-color: var(--backdrop);" role="dialog" aria-modal="true" aria-label="Авторизация">
-    <div class="editorial-surface w-full max-w-lg rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-5 my-auto max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
+    <div class="editorial-surface w-full max-w-lg rounded-3xl bg-card border border-line p-6 sm:p-8 space-y-5 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3">
         <h2 id="auth-modal-title" class="text-lg font-bold text-main">Вход в «Ведьмину лавку»</h2>
-        <button type="button" onclick="closeAuthModal()" aria-label="Закрыть окно авторизации" class="font-mono text-xs px-2.5 py-1 rounded-full bg-soft text-muted hover:text-main">✕</button>
+        <button type="button" onclick="closeAuthModal()" aria-label="Закрыть окно авторизации" class="font-mono text-xs px-3 py-1.5 rounded-full bg-soft text-muted hover:text-main shrink-0">✕</button>
       </div>
 
       <div id="auth-tabs-row" class="admin-tabs-bar">
@@ -3906,35 +4935,39 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
       </div>
 
       <!-- Вход -->
-      <form id="auth-form-login" onsubmit="handleAuthLogin(event)" class="space-y-3.5">
+      <form id="auth-form-login" onsubmit="handleAuthLogin(event)" class="space-y-4 pt-1">
         <div>
-          <label for="login-email" class="block text-xs font-semibold text-main mb-1">Email</label>
+          <label for="login-email" class="block text-xs font-semibold text-main mb-1.5">Email</label>
           <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <div>
-          <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
             <label for="login-password" class="block text-xs font-semibold text-main">Пароль</label>
             <button type="button" onclick="setAuthModalMode('forgot')" class="text-xs text-muted hover:text-main underline">Забыли пароль?</button>
           </div>
           <input id="login-password" type="password" required autocomplete="current-password" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
-        <p id="auth-login-error" class="hidden text-xs text-red-500"></p>
-        <button type="submit" class="w-full py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Войти</button>
+        <p id="auth-login-error" class="hidden text-xs text-red-500 font-medium"></p>
+        <div class="pt-2">
+          <button type="submit" class="w-full py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Войти</button>
+        </div>
       </form>
 
       <!-- Регистрация -->
-      <form id="auth-form-register" onsubmit="handleAuthRegister(event)" class="hidden space-y-3.5">
-        <div>
-          <label for="reg-name" class="block text-xs font-semibold text-main mb-1">Имя читателя</label>
-          <input id="reg-name" type="text" required minlength="2" maxlength="60" placeholder="Например, Кира" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label for="reg-email" class="block text-xs font-semibold text-main mb-1">Email</label>
-          <input id="reg-email" type="email" required placeholder="you@example.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label for="reg-password" class="block text-xs font-semibold text-main mb-1">Пароль (от 6 символов)</label>
-          <input id="reg-password" type="password" required minlength="6" maxlength="100" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+      <form id="auth-form-register" onsubmit="handleAuthRegister(event)" class="hidden space-y-4 pt-1">
+        <div class="space-y-4">
+          <div>
+            <label for="reg-name" class="block text-xs font-semibold text-main mb-1.5">Имя читателя</label>
+            <input id="reg-name" type="text" required minlength="2" maxlength="60" placeholder="Например, Кира" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label for="reg-email" class="block text-xs font-semibold text-main mb-1.5">Email</label>
+            <input id="reg-email" type="email" required placeholder="you@example.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label for="reg-password" class="block text-xs font-semibold text-main mb-1.5">Пароль (от 6 символов)</label>
+            <input id="reg-password" type="password" required minlength="6" maxlength="100" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
         </div>
 
         <!-- Предупреждение 18+ -->
@@ -3946,7 +4979,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
         </div>
 
         <!-- Обязательные чекбоксы согласия (по умолчанию всегда сняты) -->
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           <label id="reg-consent-pd-label" class="vl-consent-label">
             <span class="vl-checkbox-wrap">
               <input id="reg-consent-pd" type="checkbox" required onchange="syncRegisterConsentUI()" class="vl-checkbox-native" />
@@ -3954,7 +4987,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
               </span>
             </span>
-            <span class="text-xs text-main leading-snug">
+            <span class="text-xs text-main leading-relaxed">
               Я даю <button type="button" onclick="openLegalModalFromReg(event, 'consent')" class="vl-doc-inline-link">Согласие на обработку персональных данных</button>.
             </span>
           </label>
@@ -3966,7 +4999,7 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
               </span>
             </span>
-            <span class="text-xs text-main leading-snug">
+            <span class="text-xs text-main leading-relaxed">
               Я подтверждаю, что мне исполнилось 18 лет, и принимаю <button type="button" onclick="openLegalModalFromReg(event, 'terms')" class="vl-doc-inline-link">Пользовательское соглашение</button>, <button type="button" onclick="openLegalModalFromReg(event, 'privacy')" class="vl-doc-inline-link">Политику обработки персональных данных</button> и <button type="button" onclick="openLegalModalFromReg(event, 'rules')" class="vl-doc-inline-link">Правила сайта</button>.
             </span>
           </label>
@@ -3978,26 +5011,30 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
               </span>
             </span>
-            <span class="text-xs text-muted leading-snug">
+            <span class="text-xs text-muted leading-relaxed">
               Согласен(на) получать информационные и акционные уведомления (необязательно; можно отключить в профиле в любой момент).
             </span>
           </label>
         </div>
 
         <p id="auth-reg-error" class="hidden text-xs text-red-500 font-medium"></p>
-        <button id="reg-submit-btn" type="submit" class="w-full py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Создать аккаунт</button>
+        <div class="pt-2">
+          <button id="reg-submit-btn" type="submit" class="w-full py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Создать аккаунт</button>
+        </div>
       </form>
 
       <!-- Восстановление пароля на почту -->
-      <form id="auth-form-forgot" onsubmit="handleAuthForgot(event)" class="hidden space-y-3.5">
+      <form id="auth-form-forgot" onsubmit="handleAuthForgot(event)" class="hidden space-y-4 pt-1">
         <p class="text-xs text-muted leading-relaxed">Укажите email аккаунта (читателя или администратора) — мы отправим одноразовую ссылку для сброса пароля.</p>
         <div>
-          <label for="forgot-email" class="block text-xs font-semibold text-main mb-1">Email</label>
+          <label for="forgot-email" class="block text-xs font-semibold text-main mb-1.5">Email</label>
           <input id="forgot-email" type="email" required placeholder="you@example.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
-        <p id="auth-forgot-msg" class="hidden text-xs text-main"></p>
-        <button type="submit" class="w-full py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Отправить ссылку</button>
-        <div class="text-center pt-1"><button type="button" onclick="setAuthModalMode('login')" class="text-xs text-muted hover:text-main underline">← Вернуться ко входу</button></div>
+        <p id="auth-forgot-msg" class="hidden text-xs text-main leading-relaxed"></p>
+        <div class="pt-2 space-y-3">
+          <button type="submit" class="w-full py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Отправить ссылку</button>
+          <div class="text-center"><button type="button" onclick="setAuthModalMode('login')" class="text-xs text-muted hover:text-main underline">← Вернуться ко входу</button></div>
+        </div>
       </form>
     </div>
   </div>
@@ -4018,16 +5055,16 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
       </div>
       <form onsubmit="handleChangePassword(event)" class="space-y-4">
         <div>
-          <label for="prof-cur-pw" class="block text-xs font-semibold text-main mb-1">Текущий пароль</label>
+          <label for="prof-cur-pw" class="block text-xs font-semibold text-main mb-1.5">Текущий пароль</label>
           <input id="prof-cur-pw" type="password" required class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <div>
-          <label for="prof-new-pw" class="block text-xs font-semibold text-main mb-1">Новый пароль (от 6 символов)</label>
+          <label for="prof-new-pw" class="block text-xs font-semibold text-main mb-1.5">Новый пароль (от 6 символов)</label>
           <input id="prof-new-pw" type="password" required minlength="6" maxlength="100" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <p id="prof-pw-status" class="hidden text-xs text-muted"></p>
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closeChangePasswordModal()" class="px-4 py-2 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeChangePasswordModal()" class="px-4 py-2.5 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
           <button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Обновить пароль</button>
         </div>
       </form>
@@ -4091,8 +5128,8 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
           </div>
         </div>
         <p id="adm-ban-error" class="hidden text-xs text-red-500 font-medium"></p>
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closeAdminBanModal()" class="px-4 py-2 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeAdminBanModal()" class="px-4 py-2.5 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
           <button type="submit" class="px-5 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заблокировать</button>
         </div>
       </form>
@@ -4149,8 +5186,8 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
           <span class="text-xs text-main leading-snug">Я подтверждаю отзыв согласия на обработку персональных данных и безвозвратное удаление моего аккаунта.</span>
         </label>
         <p id="delete-account-err" class="hidden text-xs text-red-500 font-medium"></p>
-        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closeDeleteAccountModal()" class="px-4 py-2 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeDeleteAccountModal()" class="px-4 py-2.5 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
           <button type="button" onclick="confirmDeleteAccount()" class="px-5 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Удалить аккаунт и данные</button>
         </div>
       </div>
@@ -4159,40 +5196,40 @@ img[data-nsfw="true"]:not(.nsfw-revealed) {
 
   <!-- БАННЕР COOKIES И ЛОКАЛЬНОГО ХРАНИЛИЩА (П. 4, 5 ЧЕК-ЛИСТА ERA) -->
   <aside id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-label="Настройки cookies и локального хранилища">
-    <div class="space-y-3.5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1 min-w-0">
+    <div class="space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6">
+        <div class="space-y-1.5 min-w-0 flex-1">
           <div class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">Cookies и хранилище браузера</div>
           <p class="text-xs sm:text-sm text-main leading-relaxed">
             Сайт использует техническое хранилище браузера (<code class="font-mono text-xs">localStorage</code> / <code class="font-mono text-xs">IndexedDB</code>) для авторизации, темы и сохранения прогресса чтения. Вы можете принять все категории или оставить только обязательные. Подробнее — в <button type="button" onclick="openLegalModal('privacy')" class="vl-doc-inline-link">Политике обработки персональных данных</button>.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" onclick="toggleCookieSettingsPanel()" class="px-3.5 py-2 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage">Настроить</button>
-          <button type="button" onclick="rejectOptionalCookies()" class="px-3.5 py-2 rounded-full bg-page border border-line text-xs font-semibold text-main hover:bg-soft">Только обязательные</button>
-          <button type="button" onclick="acceptAllCookies()" class="px-4 py-2 rounded-full bg-btn text-btntext text-xs font-semibold">Принять все</button>
+        <div class="cookie-banner-actions flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="toggleCookieSettingsPanel()" class="px-4 py-2.5 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage">Настроить</button>
+          <button type="button" onclick="rejectOptionalCookies()" class="px-4 py-2.5 rounded-full bg-page border border-line text-xs font-semibold text-main hover:bg-soft">Только обязательные</button>
+          <button type="button" onclick="acceptAllCookies()" class="px-5 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Принять все</button>
         </div>
       </div>
 
-      <div id="cookie-settings-panel" class="hidden pt-3 border-t border-line space-y-2.5">
-        <div class="grid sm:grid-cols-2 gap-2.5">
-          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-soft border border-line">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-main">Обязательные технические</div>
-              <div class="text-[11px] text-muted">Сессия, выбранная тема, прогресс чтения, настройки читалки. Всегда активны.</div>
+      <div id="cookie-settings-panel" class="hidden pt-4 border-t border-line space-y-4">
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-soft border border-line">
+            <div class="min-w-0 space-y-1">
+              <div class="text-xs sm:text-sm font-bold text-main">Обязательные технические</div>
+              <div class="text-xs text-muted leading-relaxed">Сессия, выбранная тема, прогресс чтения, настройки читалки. Всегда активны.</div>
             </div>
             <span class="chapter-badge chapter-badge--read shrink-0">Вкл.</span>
           </div>
-          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-soft border border-line">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-main">Необязательные аналитические</div>
-              <div class="text-[11px] text-muted">Обезличенная аналитика посещаемости (подключается только после вашего согласия).</div>
+          <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-soft border border-line">
+            <div class="min-w-0 space-y-1">
+              <div class="text-xs sm:text-sm font-bold text-main">Необязательные аналитические</div>
+              <div class="text-xs text-muted leading-relaxed">Обезличенная аналитика посещаемости (подключается только после вашего согласия).</div>
             </div>
             <button id="cookie-analytics-switch" type="button" role="switch" aria-checked="false" onclick="toggleCookieAnalyticsSwitch()" class="toggle-track shrink-0" aria-label="Разрешить аналитические cookies"><span class="toggle-thumb"></span></button>
           </div>
         </div>
-        <div class="flex justify-end">
-          <button type="button" onclick="saveCustomCookieSettings()" class="px-5 py-2 rounded-full bg-btn text-btntext text-xs font-semibold">Сохранить выбор</button>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="saveCustomCookieSettings()" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Сохранить выбор</button>
         </div>
       </div>
     </div>
@@ -5852,6 +6889,346 @@ const ALL_GENRES = [
     });
   }
 
+
+  /* ======================= УЧЁТ ОНЛАЙН-АКТИВНОСТИ И СТАТИСТИКА (ТОЛЬКО ADMIN) ======================= */
+  const PRESENCE_KEY = 'vl_active_presence_v1';
+  const PRESENCE_TTL_MS = 5 * 60 * 1000;
+
+  function loadPresenceStore(nowMs) {
+    const cutoff = (typeof nowMs === 'number' ? nowMs : Date.now()) - PRESENCE_TTL_MS;
+    let raw = null;
+    try {
+      const str = window.localStorage.getItem(PRESENCE_KEY);
+      if (str) raw = JSON.parse(str);
+    } catch (_) {}
+    const tabs = (raw && raw.tabs && typeof raw.tabs === 'object') ? raw.tabs : {};
+    const cleanTabs = {};
+    let pruned = false;
+    Object.keys(tabs).forEach(function (tid) {
+      const entry = tabs[tid];
+      if (!entry || typeof entry.lastSeenAt !== 'number' || entry.lastSeenAt < cutoff || !entry.visitorKey) {
+        pruned = true;
+        return;
+      }
+      cleanTabs[tid] = entry;
+    });
+    if (pruned) {
+      try { window.localStorage.setItem(PRESENCE_KEY, JSON.stringify({ tabs: cleanTabs })); } catch (_) {}
+    }
+    return cleanTabs;
+  }
+
+  function savePresenceStore(tabs) {
+    try {
+      window.localStorage.setItem(PRESENCE_KEY, JSON.stringify({ tabs: tabs }));
+    } catch (_) {}
+  }
+
+  function computeLivePresenceStats(db, nowMs) {
+    const tabs = loadPresenceStore(nowMs);
+    const onlineVisitors = new Set();
+    const readingVisitors = new Set();
+    const novelReadersMap = new Map();
+    const chapterReadersMap = new Map();
+
+    const novelMap = new Map((db.novels || []).map(function (n) { return [n.id, n]; }));
+    const chapterMap = new Map((db.chapters || []).map(function (c) { return [c.id, c]; }));
+
+    Object.keys(tabs).forEach(function (tid) {
+      const e = tabs[tid];
+      if (!e || !e.visitorKey) return;
+      onlineVisitors.add(e.visitorKey);
+
+      if (e.readingNovelId && e.readingChapterId) {
+        const nov = novelMap.get(e.readingNovelId);
+        const ch = chapterMap.get(e.readingChapterId);
+        if (nov && ch && ch.novelId === nov.id) {
+          readingVisitors.add(e.visitorKey);
+          if (!novelReadersMap.has(nov.id)) novelReadersMap.set(nov.id, new Set());
+          novelReadersMap.get(nov.id).add(e.visitorKey);
+
+          if (!chapterReadersMap.has(ch.id)) chapterReadersMap.set(ch.id, new Set());
+          chapterReadersMap.get(ch.id).add(e.visitorKey);
+        }
+      }
+    });
+
+    const readingNovels = Array.from(novelReadersMap.entries()).map(function (pair) {
+      const nov = novelMap.get(pair[0]);
+      return {
+        novelId: nov.id,
+        novelSlug: nov.slug,
+        novelTitle: nov.title,
+        readersCount: pair[1].size
+      };
+    }).sort(function (a, b) {
+      return (b.readersCount - a.readersCount) || a.novelTitle.localeCompare(b.novelTitle, 'ru');
+    });
+
+    const readingChapters = Array.from(chapterReadersMap.entries()).map(function (pair) {
+      const ch = chapterMap.get(pair[0]);
+      const nov = novelMap.get(ch.novelId);
+      return {
+        chapterId: ch.id,
+        chapterNumber: ch.chapterNumber,
+        chapterTitle: ch.title,
+        novelId: nov ? nov.id : '',
+        novelSlug: nov ? nov.slug : '',
+        novelTitle: nov ? nov.title : 'Новелла',
+        readersCount: pair[1].size
+      };
+    }).sort(function (a, b) {
+      return (b.readersCount - a.readersCount) || (a.chapterNumber - b.chapterNumber);
+    });
+
+    return {
+      onlineCount: onlineVisitors.size,
+      readingUsersCount: readingVisitors.size,
+      readingNovels: readingNovels,
+      readingChapters: readingChapters,
+      activeWindowMinutes: 5
+    };
+  }
+
+  function getStatsPeriodBounds(period, nowMs) {
+    const p = ['now', 'today', '7d', '30d', 'all'].includes(period) ? period : '7d';
+    const nowDate = new Date(nowMs);
+    if (p === 'now') {
+      return { period: 'now', label: 'Сейчас (5 мин)', startMs: nowMs - PRESENCE_TTL_MS };
+    }
+    if (p === 'today') {
+      const d = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 0, 0, 0, 0);
+      return { period: 'today', label: 'Сегодня', startMs: d.getTime() };
+    }
+    if (p === '7d') {
+      return { period: '7d', label: 'Последние 7 дней', startMs: nowMs - 7 * 24 * 3600 * 1000 };
+    }
+    if (p === '30d') {
+      return { period: '30d', label: 'Последние 30 дней', startMs: nowMs - 30 * 24 * 3600 * 1000 };
+    }
+    return { period: 'all', label: 'За всё время', startMs: null };
+  }
+
+  function isIsoInBounds(iso, startMs) {
+    if (startMs === null) return true;
+    if (!iso) return false;
+    const ts = new Date(iso).getTime();
+    return !isNaN(ts) && ts >= startMs;
+  }
+
+  function buildStatsChartBuckets(period, nowMs, paidTxs, allComments, favorites) {
+    const buckets = [];
+    const pad2 = function (n) { return String(n).padStart(2, '0'); };
+    const nowDate = new Date(nowMs);
+
+    if (period === 'now') {
+      for (let i = 4; i >= 0; i--) {
+        const end = nowMs - i * 60000;
+        const start = end - 60000;
+        const d = new Date(end);
+        buckets.push({
+          label: pad2(d.getHours()) + ':' + pad2(d.getMinutes()),
+          start: start, end: end,
+          purchasesCount: 0, revenueRub: 0, commentsCount: 0, bookmarksCount: 0
+        });
+      }
+    } else if (period === 'today') {
+      const dayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 0, 0, 0, 0).getTime();
+      for (let h = 0; h < 24; h += 4) {
+        buckets.push({
+          label: pad2(h) + '–' + pad2(h + 4),
+          start: dayStart + h * 3600000,
+          end: dayStart + (h + 4) * 3600000,
+          purchasesCount: 0, revenueRub: 0, commentsCount: 0, bookmarksCount: 0
+        });
+      }
+    } else if (period === '7d') {
+      const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 0, 0, 0, 0).getTime();
+      for (let i = 6; i >= 0; i--) {
+        const start = todayStart - i * 86400000;
+        const end = start + 86400000;
+        const d = new Date(start);
+        buckets.push({
+          label: pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1),
+          start: start, end: end,
+          purchasesCount: 0, revenueRub: 0, commentsCount: 0, bookmarksCount: 0
+        });
+      }
+    } else if (period === '30d') {
+      const todayEnd = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1, 0, 0, 0, 0).getTime();
+      for (let i = 9; i >= 0; i--) {
+        const end = todayEnd - i * 3 * 86400000;
+        const start = end - 3 * 86400000;
+        const d = new Date(start);
+        buckets.push({
+          label: pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1),
+          start: start, end: end,
+          purchasesCount: 0, revenueRub: 0, commentsCount: 0, bookmarksCount: 0
+        });
+      }
+    } else {
+      const monthsRu = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+      for (let i = 5; i >= 0; i--) {
+        const start = new Date(nowDate.getFullYear(), nowDate.getMonth() - i, 1, 0, 0, 0, 0).getTime();
+        const end = new Date(nowDate.getFullYear(), nowDate.getMonth() - i + 1, 1, 0, 0, 0, 0).getTime();
+        const d = new Date(start);
+        buckets.push({
+          label: monthsRu[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2),
+          start: start, end: end,
+          purchasesCount: 0, revenueRub: 0, commentsCount: 0, bookmarksCount: 0
+        });
+      }
+    }
+
+    function place(iso, fn) {
+      if (!iso) return;
+      const ts = new Date(iso).getTime();
+      if (isNaN(ts)) return;
+      for (let i = 0; i < buckets.length; i++) {
+        if (ts >= buckets[i].start && ts < buckets[i].end) {
+          fn(buckets[i]);
+          return;
+        }
+      }
+    }
+
+    paidTxs.forEach(function (t) {
+      place(t.createdAt, function (b) {
+        b.purchasesCount += 1;
+        b.revenueRub += Number(t.amountRub) || 0;
+      });
+    });
+    allComments.forEach(function (c) {
+      place(c.createdAt, function (b) { b.commentsCount += 1; });
+    });
+    favorites.forEach(function (f) {
+      place(f.createdAt, function (b) { b.bookmarksCount += 1; });
+    });
+
+    return buckets.map(function (b) {
+      return {
+        label: b.label,
+        purchasesCount: b.purchasesCount,
+        revenueRub: b.revenueRub,
+        commentsCount: b.commentsCount,
+        bookmarksCount: b.bookmarksCount
+      };
+    });
+  }
+
+  function computeFullAdminStats(db, periodRaw) {
+    const nowMs = Date.now();
+    const bounds = getStatsPeriodBounds(periodRaw, nowMs);
+    const startMs = bounds.startMs;
+    const novelMap = new Map((db.novels || []).map(function (n) { return [n.id, n]; }));
+
+    const live = computeLivePresenceStats(db, nowMs);
+
+    const novelComments = (db.comments || []).filter(function (c) { return isIsoInBounds(c.createdAt, startMs); });
+    const chapterComments = (db.chapterReviews || []).filter(function (r) { return isIsoInBounds(r.createdAt, startMs); });
+    const combinedComments = novelComments.concat(chapterComments);
+
+    const commentCountByNovel = new Map();
+    combinedComments.forEach(function (c) {
+      if (!c || !c.novelId) return;
+      commentCountByNovel.set(c.novelId, (commentCountByNovel.get(c.novelId) || 0) + 1);
+    });
+    const topCommentedNovels = Array.from(commentCountByNovel.entries())
+      .map(function (pair) {
+        const nov = novelMap.get(pair[0]);
+        return {
+          novelId: pair[0],
+          novelSlug: nov ? nov.slug : '',
+          novelTitle: nov ? nov.title : 'Удалённая новелла',
+          commentsCount: pair[1]
+        };
+      })
+      .sort(function (a, b) {
+        return (b.commentsCount - a.commentsCount) || a.novelTitle.localeCompare(b.novelTitle, 'ru');
+      })
+      .slice(0, 15);
+
+    const favsInPeriod = (db.favorites || []).filter(function (f) { return isIsoInBounds(f.createdAt, startMs); });
+    const uniqueBookmarkUsers = new Set();
+    const bookmarksByNovel = new Map();
+    favsInPeriod.forEach(function (f) {
+      if (!f || !f.userId || !f.novelId) return;
+      uniqueBookmarkUsers.add(f.userId);
+      if (!bookmarksByNovel.has(f.novelId)) bookmarksByNovel.set(f.novelId, new Set());
+      bookmarksByNovel.get(f.novelId).add(f.userId);
+    });
+    const topBookmarkedNovels = Array.from(bookmarksByNovel.entries())
+      .map(function (pair) {
+        const nov = novelMap.get(pair[0]);
+        return {
+          novelId: pair[0],
+          novelSlug: nov ? nov.slug : '',
+          novelTitle: nov ? nov.title : 'Удалённая новелла',
+          usersCount: pair[1].size
+        };
+      })
+      .sort(function (a, b) {
+        return (b.usersCount - a.usersCount) || a.novelTitle.localeCompare(b.novelTitle, 'ru');
+      })
+      .slice(0, 15);
+
+    const allSubs = db.subscriptions || [];
+    const subsInPeriod = allSubs.filter(function (s) { return isIsoInBounds(s.startsAt, startMs); });
+    const activeSubUsers = new Set();
+    allSubs.forEach(function (s) {
+      if (s && s.status === 'ACTIVE' && s.expiresAt && new Date(s.expiresAt).getTime() > nowMs) {
+        activeSubUsers.add(s.userId);
+      }
+    });
+
+    const confirmedPaidTxs = (db.transactions || []).filter(function (t) { return t && t.status === 'PAID'; });
+    const confirmedInPeriod = confirmedPaidTxs.filter(function (t) { return isIsoInBounds(t.createdAt, startMs); });
+
+    const todayStartMs = new Date(new Date(nowMs).getFullYear(), new Date(nowMs).getMonth(), new Date(nowMs).getDate(), 0, 0, 0, 0).getTime();
+    const d7StartMs = nowMs - 7 * 24 * 3600 * 1000;
+    const d30StartMs = nowMs - 30 * 24 * 3600 * 1000;
+
+    const newPurchasesToday = confirmedPaidTxs.filter(function (t) { return isIsoInBounds(t.createdAt, todayStartMs); }).length;
+    const newPurchases7d = confirmedPaidTxs.filter(function (t) { return isIsoInBounds(t.createdAt, d7StartMs); }).length;
+    const newPurchases30d = confirmedPaidTxs.filter(function (t) { return isIsoInBounds(t.createdAt, d30StartMs); }).length;
+
+    const revenueInPeriodRub = confirmedInPeriod.reduce(function (sum, t) { return sum + (Number(t.amountRub) || 0); }, 0);
+    const revenueAllTimeRub = confirmedPaidTxs.reduce(function (sum, t) { return sum + (Number(t.amountRub) || 0); }, 0);
+
+    const chart = buildStatsChartBuckets(bounds.period, nowMs, confirmedInPeriod, combinedComments, favsInPeriod);
+
+    return {
+      period: bounds.period,
+      periodLabel: bounds.label,
+      generatedAt: new Date(nowMs).toISOString(),
+      live: live,
+      comments: {
+        total: combinedComments.length,
+        novelCommentsCount: novelComments.length,
+        chapterCommentsCount: chapterComments.length,
+        topNovels: topCommentedNovels
+      },
+      bookmarks: {
+        uniqueUsersCount: uniqueBookmarkUsers.size,
+        totalBookmarks: favsInPeriod.length,
+        topNovels: topBookmarkedNovels
+      },
+      subscriptions: {
+        totalIssuedInPeriod: subsInPeriod.length,
+        totalIssuedAllTime: allSubs.length,
+        activeCount: activeSubUsers.size,
+        newPurchasesToday: newPurchasesToday,
+        newPurchases7d: newPurchases7d,
+        newPurchases30d: newPurchases30d,
+        confirmedPaymentsInPeriod: confirmedInPeriod.length,
+        confirmedPaymentsAllTime: confirmedPaidTxs.length,
+        revenueInPeriodRub: revenueInPeriodRub,
+        revenueAllTimeRub: revenueAllTimeRub
+      },
+      chart: chart
+    };
+  }
+
   async function mockRequest(rawUrl, options) {
     const opts = Object.assign({ method: 'GET' }, options || {});
     const method = (opts.method || 'GET').toUpperCase();
@@ -6352,7 +7729,8 @@ const ALL_GENRES = [
       me.readerPrefs = {
         fontSize: Math.max(15, Math.min(28, Math.round(Number(body.fontSize) || 19))),
         lineHeight: Math.max(1.3, Math.min(2.3, Number(body.lineHeight) || 1.85)),
-        readerTheme: ['site', 'light', 'dark'].includes(body.readerTheme) ? body.readerTheme : 'site'
+        readerTheme: ['site', 'light', 'dark'].includes(body.readerTheme) ? body.readerTheme : 'site',
+        autoScrollSpeed: Math.max(1, Math.min(10, Math.round(Number(body.autoScrollSpeed) || 3)))
       };
       saveDb(db, { defer: true });
       return { readerPrefs: me.readerPrefs };
@@ -7215,6 +8593,67 @@ const ALL_GENRES = [
       });
       saveDb(db);
       return { home: resolveSettings(db.settings).home };
+    }
+
+    // ---- PRESENCE PING (МИНИМАЛЬНЫЙ УЧЁТ ОНЛАЙН И ТЕКУЩЕЙ ГЛАВЫ БЕЗ ТРЕКИНГА ДЕЙСТВИЙ) ----
+    if (path === '/api/presence/ping' && method === 'POST') {
+      const nowMs = Date.now();
+      const tabId = String(body.tabId || '').trim().slice(0, 64);
+      const clientId = String(body.clientId || '').trim().slice(0, 64);
+      if (!tabId) return { ok: true };
+      const visitorKey = me ? ('user:' + me.id) : (clientId ? ('guest:' + clientId) : ('guest:' + tabId));
+
+      let readingNovelId = null;
+      let readingChapterId = null;
+      const reqChapterId = body.readingChapterId ? String(body.readingChapterId).trim() : '';
+      if (reqChapterId) {
+        const ch = (db.chapters || []).find(function (c) { return c.id === reqChapterId; });
+        const isAdminUser = Boolean(me && me.role === 'ADMIN');
+        if (ch && (isChapterReleased(ch, nowMs) || isAdminUser)) {
+          const effPaid = isChapterEffectivelyPaid(ch, nowMs);
+          const hasAccess = !effPaid || isAdminUser || Boolean(me && getActiveSub(db, me.id));
+          if (hasAccess) {
+            readingNovelId = ch.novelId;
+            readingChapterId = ch.id;
+          }
+        }
+      }
+
+      const tabs = loadPresenceStore(nowMs);
+      tabs[tabId] = {
+        visitorKey: visitorKey,
+        lastSeenAt: nowMs,
+        readingNovelId: readingNovelId,
+        readingChapterId: readingChapterId
+      };
+      savePresenceStore(tabs);
+      return { ok: true };
+    }
+    if (path === '/api/presence/leave' && method === 'POST') {
+      const tabId = String(body.tabId || '').trim().slice(0, 64);
+      if (tabId) {
+        const tabs = loadPresenceStore(Date.now());
+        if (tabs[tabId]) {
+          delete tabs[tabId];
+          savePresenceStore(tabs);
+        }
+      }
+      return { ok: true };
+    }
+
+    // ---- ADMIN SITE STATISTICS (СТРОГАЯ СЕРВЕРНАЯ ПРОВЕРКА ПРАВ ADMIN) ----
+    if (path === '/api/admin/stats/live' && method === 'GET') {
+      needAdmin();
+      const nowMs = Date.now();
+      return {
+        generatedAt: new Date(nowMs).toISOString(),
+        live: computeLivePresenceStats(db, nowMs)
+      };
+    }
+    if (path === '/api/admin/stats' && method === 'GET') {
+      needAdmin();
+      const period = (qs.get('period') || '7d').trim();
+      return computeFullAdminStats(db, period);
     }
 
     throw makeErr(404, 'NOT_FOUND', 'Неизвестный маршрут: ' + path);
@@ -8483,7 +9922,7 @@ const ALL_GENRES = [
           '</div>' +
         '</div>' +
 
-        '<div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить параметры</button></div>' +
+        '<div class="flex justify-end pt-2"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить параметры</button></div>' +
       '</form>';
 
     renderAdminPlanPerksList();
@@ -8547,7 +9986,7 @@ const ALL_GENRES = [
             '<label class="flex items-center gap-2"><input id="adm-b-new" type="checkbox"' + (b.showNew !== false ? ' checked' : '') + ' /> Новинки</label>' +
           '</div>' +
 
-          '<div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить главную</button></div>' +
+          '<div class="flex justify-end pt-2"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить главную</button></div>' +
         '</form>' +
 
         '<div class="lg:col-span-5 editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
@@ -8624,7 +10063,7 @@ const ALL_GENRES = [
           '<textarea id="adm-ann-text" rows="3" maxlength="500" placeholder="Например: Новые главы публикуются по расписанию переводов..." class="editorial-input w-full rounded-xl p-3 text-sm resize-y">' + escapeHtml(a.text || '') + '</textarea>' +
         '</div>' +
 
-        '<div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить объявление</button></div>' +
+        '<div class="flex justify-end pt-2"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить объявление</button></div>' +
       '</form>';
   }
 
@@ -9164,11 +10603,11 @@ const ALL_GENRES = [
     try {
       const raw = window.localStorage.getItem(GUEST_PREFS_KEY);
       if (raw) {
-        cachedGuestPrefs = Object.assign({ fontSize: 19, lineHeight: 1.85, readerTheme: 'site' }, JSON.parse(raw));
+        cachedGuestPrefs = Object.assign({ fontSize: 19, lineHeight: 1.85, readerTheme: 'site', autoScrollSpeed: 3 }, JSON.parse(raw));
         return Object.assign({}, cachedGuestPrefs);
       }
     } catch (_) {}
-    cachedGuestPrefs = { fontSize: 19, lineHeight: 1.85, readerTheme: 'site' };
+    cachedGuestPrefs = { fontSize: 19, lineHeight: 1.85, readerTheme: 'site', autoScrollSpeed: 3 };
     return Object.assign({}, cachedGuestPrefs);
   }
 
@@ -9301,10 +10740,77 @@ const ALL_GENRES = [
     const btn = $('mobile-menu-btn');
     if (!ov || !btn) return;
     const open = typeof force === 'boolean' ? force : ov.classList.contains('hidden');
+    if (open) window.toggleMobileSearch(false);
     ov.classList.toggle('hidden', !open);
     ov.classList.toggle('flex', open);
     btn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  window.toggleMobileSearch = function (force) {
+    const drawer = $('mobile-search-drawer');
+    const btn = $('mobile-search-btn');
+    if (!drawer) return;
+    const open = typeof force === 'boolean' ? force : !drawer.classList.contains('is-open');
+    drawer.classList.toggle('is-open', open);
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (open && $('mobile-search-input')) {
+      if ($('header-search-input') && !$('mobile-search-input').value) {
+        $('mobile-search-input').value = $('header-search-input').value;
+      }
+      window.setTimeout(function () {
+        if ($('mobile-search-input')) $('mobile-search-input').focus();
+      }, 40);
+    }
+  };
+
+  window.handleMobileSearchSubmit = function (e) {
+    e.preventDefault();
+    const q = ($('mobile-search-input') && $('mobile-search-input').value) || '';
+    if ($('header-search-input')) $('header-search-input').value = q;
+    if ($('catalog-search')) $('catalog-search').value = q;
+    window.toggleMobileSearch(false);
+    if (state.route === 'catalog') window.loadCatalog();
+    else window.location.hash = '#catalog';
+  };
+
+  window.handleMobileMenuSearchSubmit = function (e) {
+    e.preventDefault();
+    const q = ($('mobile-menu-search-input') && $('mobile-menu-search-input').value) || '';
+    if ($('header-search-input')) $('header-search-input').value = q;
+    if ($('mobile-search-input')) $('mobile-search-input').value = q;
+    if ($('catalog-search')) $('catalog-search').value = q;
+    window.toggleMobileMenu(false);
+    if (state.route === 'catalog') window.loadCatalog();
+    else window.location.hash = '#catalog';
+  };
+
+  window.toggleMobileReaderPanel = function (panel, force) {
+    const leftCol = $('reader-left-col');
+    const rightCol = $('reader-right-col');
+    const tocBtn = $('reader-mobile-toc-btn');
+    const setBtn = $('reader-mobile-settings-btn');
+    if (!leftCol || !rightCol) return;
+
+    if (panel === 'close') {
+      leftCol.classList.remove('is-mobile-open');
+      rightCol.classList.remove('is-mobile-open');
+      if (tocBtn) { tocBtn.classList.remove('is-open'); tocBtn.setAttribute('aria-expanded', 'false'); }
+      if (setBtn) { setBtn.classList.remove('is-open'); setBtn.setAttribute('aria-expanded', 'false'); }
+      return;
+    }
+
+    const isToc = panel === 'toc';
+    const targetCol = isToc ? leftCol : rightCol;
+    const otherCol = isToc ? rightCol : leftCol;
+    const targetBtn = isToc ? tocBtn : setBtn;
+    const otherBtn = isToc ? setBtn : tocBtn;
+
+    const nextOpen = typeof force === 'boolean' ? force : !targetCol.classList.contains('is-mobile-open');
+    otherCol.classList.remove('is-mobile-open');
+    if (otherBtn) { otherBtn.classList.remove('is-open'); otherBtn.setAttribute('aria-expanded', 'false'); }
+    targetCol.classList.toggle('is-mobile-open', nextOpen);
+    if (targetBtn) { targetBtn.classList.toggle('is-open', nextOpen); targetBtn.setAttribute('aria-expanded', String(nextOpen)); }
   };
 
   /* ======================= НАСТРОЙКИ ГЛАВНОЙ И БЕГУЩАЯ СТРОКА ======================= */
@@ -9544,7 +11050,7 @@ const ALL_GENRES = [
           '</div>' +
           '<a href="#profile?tab=profile" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-card border border-line text-sm font-semibold text-main hover:bg-soft" title="Личный кабинет">' +
             getAvatarHtml('w-7 h-7', 'text-xs') +
-            '<span class="max-w-[120px] truncate">' + escapeHtml(state.user.name) + '</span>' +
+            '<span class="header-user-name max-w-[120px] truncate">' + escapeHtml(state.user.name) + '</span>' +
           '</a>';
       } else {
         host.innerHTML = '<button type="button" onclick="openAuthModal(\'login\')" class="px-5 py-2 rounded-full bg-btn text-btntext text-sm font-semibold">Войти</button>';
@@ -9555,6 +11061,8 @@ const ALL_GENRES = [
     document.body.classList.toggle('copy-protected', !isAdmin);
     if ($('sidebar-admin-link')) $('sidebar-admin-link').classList.toggle('hidden', !isAdmin);
     if ($('mobile-admin-link')) $('mobile-admin-link').classList.toggle('hidden', !isAdmin);
+    if ($('sidebar-stats-link')) $('sidebar-stats-link').classList.toggle('hidden', !isAdmin);
+    if ($('mobile-stats-link')) $('mobile-stats-link').classList.toggle('hidden', !isAdmin);
 
     const catCount = String(state.stats.totalNovels || 0);
     const favCount = String(state.favoriteIds.size || 0);
@@ -9778,14 +11286,17 @@ const ALL_GENRES = [
     const vm = getPlanViewModel();
     if (!vm.perks || !vm.perks.length) return '';
     return (
-      '<div class="abonement-perks-box space-y-3 text-left">' +
-        '<div class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">' + escapeHtml(headingText || 'Что входит в абонемент') + '</div>' +
-        '<ol class="grid sm:grid-cols-2 gap-2.5">' +
+      '<div class="abonement-perks-box text-left">' +
+        '<div class="abonement-perks-header">' +
+          '<div class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">' + escapeHtml(headingText || 'Что входит в абонемент') + '</div>' +
+          '<span class="font-mono text-[11px] text-muted shrink-0">' + vm.perks.length + ' преимуществ</span>' +
+        '</div>' +
+        '<ol class="abonement-perks-grid">' +
           vm.perks.map(function (perk, idx) {
             return (
               '<li class="abonement-perk-item">' +
                 '<span class="abonement-perk-num" aria-hidden="true">' + (idx + 1) + '</span>' +
-                '<span class="text-xs sm:text-sm text-main leading-snug font-medium">' + escapeHtml(perk) + '</span>' +
+                '<span class="text-xs sm:text-sm text-main leading-relaxed font-medium">' + escapeHtml(perk) + '</span>' +
               '</li>'
             );
           }).join('') +
@@ -10451,8 +11962,155 @@ const ALL_GENRES = [
   let progressSaveTimer = null;
   let lastSavedPercent = -1;
 
+  const AUTOSCROLL_PX_PER_SEC = [14, 22, 32, 44, 58, 74, 92, 114, 140, 170];
+  let autoScrollActive = false;
+  let autoScrollRaf = 0;
+  let autoScrollLastTs = 0;
+  let autoScrollCarry = 0;
+
+  function getAutoScrollSpeed() {
+    const raw = state.readerPrefs && Number(state.readerPrefs.autoScrollSpeed);
+    return Math.max(1, Math.min(10, Math.round(raw || 3)));
+  }
+
+  function syncAutoScrollUI() {
+    const spd = getAutoScrollSpeed();
+    if ($('reader-autoscroll-speed-val')) $('reader-autoscroll-speed-val').textContent = spd + ' / 10';
+    if ($('reader-autoscroll-speed-range')) $('reader-autoscroll-speed-range').value = String(spd);
+    if ($('reader-autoscroll-float-speed')) $('reader-autoscroll-float-speed').textContent = spd + '/10';
+    if ($('reader-speed-minus-btn')) $('reader-speed-minus-btn').disabled = spd <= 1;
+    if ($('reader-speed-plus-btn')) $('reader-speed-plus-btn').disabled = spd >= 10;
+
+    const btn = $('reader-autoscroll-btn');
+    if (btn) {
+      btn.classList.toggle('is-running', autoScrollActive);
+      btn.setAttribute('aria-pressed', String(autoScrollActive));
+    }
+    if ($('reader-autoscroll-btn-icon')) $('reader-autoscroll-btn-icon').textContent = autoScrollActive ? '⏸' : '▶';
+    if ($('reader-autoscroll-btn-label')) $('reader-autoscroll-btn-label').textContent = autoScrollActive ? 'Пауза автопрокрутки' : 'Включить автопрокрутку';
+
+    const topBtn = $('reader-top-autoscroll-btn');
+    if (topBtn) {
+      topBtn.textContent = autoScrollActive ? ('⏸ Авто (' + spd + '/10)') : '▶ Автопрокрутка';
+      topBtn.classList.toggle('bg-btn', autoScrollActive);
+      topBtn.classList.toggle('text-btntext', autoScrollActive);
+      topBtn.classList.toggle('bg-card', !autoScrollActive);
+      topBtn.classList.toggle('text-main', !autoScrollActive);
+    }
+
+    const floatBar = $('reader-autoscroll-float');
+    if (floatBar) {
+      floatBar.classList.toggle('hidden', !autoScrollActive || state.route !== 'reader');
+    }
+  }
+
+  function stopReaderAutoScroll(saveAtEnd) {
+    const wasRunning = autoScrollActive;
+    autoScrollActive = false;
+    autoScrollLastTs = 0;
+    autoScrollCarry = 0;
+    if (autoScrollRaf) {
+      window.cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = 0;
+    }
+    document.documentElement.classList.remove('is-autoscrolling');
+    syncAutoScrollUI();
+    if (wasRunning && saveAtEnd && state.user && state.route === 'reader') {
+      window.saveReaderProgressNow(false);
+    }
+  }
+
+  function autoScrollTick(ts) {
+    if (!autoScrollActive || state.route !== 'reader' || state.reader.isLocked || document.hidden) {
+      stopReaderAutoScroll(false);
+      return;
+    }
+    if (!autoScrollLastTs) autoScrollLastTs = ts;
+    const dt = Math.min(0.064, Math.max(0, (ts - autoScrollLastTs) / 1000));
+    autoScrollLastTs = ts;
+
+    const spd = getAutoScrollSpeed();
+    const pxPerSec = AUTOSCROLL_PX_PER_SEC[spd - 1] || 32;
+    autoScrollCarry += pxPerSec * dt;
+
+    const art = $('reader-article');
+    const maxDocY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let stopLimitY = maxDocY;
+    if (art) {
+      const artBottom = window.scrollY + art.getBoundingClientRect().bottom;
+      stopLimitY = Math.min(maxDocY, Math.max(0, artBottom - window.innerHeight + 96));
+    }
+
+    if (window.scrollY >= stopLimitY - 2) {
+      stopReaderAutoScroll(true);
+      return;
+    }
+
+    if (autoScrollCarry >= 1) {
+      const step = Math.floor(autoScrollCarry);
+      autoScrollCarry -= step;
+      const beforeY = window.scrollY;
+      const targetY = Math.min(stopLimitY, beforeY + step);
+      window.scrollTo({ top: targetY, behavior: 'instant' });
+      if (targetY >= stopLimitY - 1 || window.scrollY <= beforeY) {
+        stopReaderAutoScroll(true);
+        return;
+      }
+    }
+
+    autoScrollRaf = window.requestAnimationFrame(autoScrollTick);
+  }
+
+  function startReaderAutoScroll() {
+    if (state.route !== 'reader' || state.reader.isLocked) return;
+    if (autoScrollActive) return;
+    const art = $('reader-article');
+    const maxDocY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let stopLimitY = maxDocY;
+    if (art) {
+      const artBottom = window.scrollY + art.getBoundingClientRect().bottom;
+      stopLimitY = Math.min(maxDocY, Math.max(0, artBottom - window.innerHeight + 96));
+    }
+    if (window.scrollY >= stopLimitY - 2) {
+      window.VL_API.showToast('Вы уже в конце главы');
+      return;
+    }
+    autoScrollActive = true;
+    autoScrollLastTs = 0;
+    autoScrollCarry = 0;
+    document.documentElement.classList.add('is-autoscrolling');
+    syncAutoScrollUI();
+    autoScrollRaf = window.requestAnimationFrame(autoScrollTick);
+  }
+
+  window.toggleReaderAutoScroll = function () {
+    if (autoScrollActive) stopReaderAutoScroll(false);
+    else startReaderAutoScroll();
+  };
+
+  window.updateReaderAutoScrollSpeed = function (val) {
+    const next = Math.max(1, Math.min(10, Math.round(Number(val) || 3)));
+    state.readerPrefs.autoScrollSpeed = next;
+    syncAutoScrollUI();
+    persistReaderPrefs();
+  };
+
+  window.stepReaderAutoScrollSpeed = function (delta) {
+    window.updateReaderAutoScrollSpeed(getAutoScrollSpeed() + Number(delta || 0));
+  };
+
+  // Пауза автопрокрутки при ручной прокрутке колёсиком или пальцем
+  function pauseAutoScrollOnManualInteract(e) {
+    if (!autoScrollActive) return;
+    const t = e && e.target;
+    if (t && t.closest && t.closest('[data-autoscroll-control="true"], #reader-top-autoscroll-btn')) return;
+    stopReaderAutoScroll(false);
+  }
+  window.addEventListener('wheel', pauseAutoScrollOnManualInteract, { passive: true });
+  window.addEventListener('touchstart', pauseAutoScrollOnManualInteract, { passive: true });
+
   function applyReaderPrefsUI() {
-    const p = state.readerPrefs || { fontSize: 19, lineHeight: 1.85, readerTheme: 'site' };
+    const p = state.readerPrefs || { fontSize: 19, lineHeight: 1.85, readerTheme: 'site', autoScrollSpeed: 3 };
     document.documentElement.style.setProperty('--reader-font-size', p.fontSize + 'px');
     document.documentElement.style.setProperty('--reader-line-height', String(p.lineHeight));
     if ($('reader-font-size-val')) $('reader-font-size-val').textContent = p.fontSize + 'px';
@@ -10465,6 +12123,7 @@ const ALL_GENRES = [
     document.querySelectorAll('[data-reader-theme-btn]').forEach(function (btn) {
       btn.classList.toggle('is-active-theme', btn.getAttribute('data-reader-theme-btn') === (p.readerTheme || 'site'));
     });
+    syncAutoScrollUI();
   }
 
   function persistReaderPrefs() {
@@ -10782,6 +12441,8 @@ const ALL_GENRES = [
   };
 
   async function loadReaderChapter(chapterId) {
+    stopReaderAutoScroll(false);
+    window.toggleMobileReaderPanel('close');
     state.reader.chapterId = chapterId;
     lastSavedPercent = -1;
     applyReaderPrefsUI();
@@ -10802,7 +12463,9 @@ const ALL_GENRES = [
     try {
       const data = await request('/api/chapters/' + encodeURIComponent(chapterId));
       state.reader.isLocked = false;
+      state.reader.novelId = data.novel.id;
       state.reader.novelSlug = data.novel.slug;
+      sendPresencePing();
       state.reader.novelTitle = data.novel.title;
       state.reader.prevChapterId = data.nav.prevChapterId;
       state.reader.nextChapterId = data.nav.nextChapterId;
@@ -10913,7 +12576,9 @@ const ALL_GENRES = [
       if (err.status === 403 && err.code === 'SUBSCRIPTION_REQUIRED' && err.data) {
         const d = err.data;
         state.reader.isLocked = true;
+        state.reader.novelId = null;
         state.reader.novelSlug = d.novel.slug;
+        sendPresencePing();
         state.reader.novelTitle = d.novel.title;
         state.reader.prevChapterId = d.nav.prevChapterId;
         state.reader.nextChapterId = d.nav.nextChapterId;
@@ -11162,7 +12827,7 @@ const ALL_GENRES = [
               '<p class="text-[11px] text-muted mt-1">Почту нельзя изменить после регистрации</p>' +
             '</div>' +
           '</div>' +
-          '<div class="flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Сохранить изменения</button></div>' +
+          '<div class="flex justify-end pt-2"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Сохранить изменения</button></div>' +
         '</form>' +
 
         (function () {
@@ -11309,10 +12974,10 @@ const ALL_GENRES = [
     const ldocs = (state.settings && state.settings.legalDocs) || window.VL_API.DEFAULT_LEGAL_DOCS;
     const termsVer = (ldocs.terms && ldocs.terms.version) || '1.0';
     return (
-      '<div class="checkout-legal-box space-y-1.5">' +
+      '<div class="checkout-legal-box space-y-2.5">' +
         '<div><strong class="text-main">Исполнитель:</strong> Чернышева Полина Николаевна · г. Оренбург, ул. Беляевская, д. 33, кв. 4/1 · <a href="mailto:' + escapeHtml(supEmail) + '" class="vl-doc-inline-link">' + escapeHtml(supEmail) + '</a></div>' +
         '<div><strong class="text-main">Условия:</strong> цифровой доступ к платным главам, разовая оплата за выбранный период без скрытого автопродления. Возврат — по ст. 32 ЗоЗПП (п. 4.4 Соглашения).</div>' +
-        '<label id="' + prefix + '-terms-label" class="vl-consent-label mt-2">' +
+        '<label id="' + prefix + '-terms-label" class="vl-consent-label mt-3">' +
           '<span class="vl-checkbox-wrap">' +
             '<input id="' + prefix + '-terms-cb" type="checkbox" class="vl-checkbox-native" />' +
             '<span class="vl-checkbox-box" aria-hidden="true"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>' +
@@ -11564,7 +13229,7 @@ const ALL_GENRES = [
         buildCheckoutTransparencyHtml('modal') +
         '<div class="abonement-checkout-box ' + (vm.isPromoActive ? 'has-promo' : '') + ' rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
           '<div>' +
-            '<div class="flex items-baseline gap-2.5">' +
+            '<div class="flex flex-wrap items-baseline gap-2.5">' +
               '<span class="text-3xl font-extrabold text-main tabular-nums">' + vm.activePrice + ' ₽</span>' +
               '<span class="font-mono text-xs text-muted">/ ' + vm.durationDays + ' дн. (разовый платёж)</span>' +
               (vm.isPromoActive ? '<span class="text-base text-muted line-through tabular-nums">' + vm.regularPrice + ' ₽</span>' : '') +
@@ -11617,6 +13282,7 @@ const ALL_GENRES = [
 
   function openModalEl(modal) {
     if (!modal) return;
+    stopReaderAutoScroll(false);
     if (document.activeElement && !modal.contains(document.activeElement)) {
       modalTriggerStack.set(modal, document.activeElement);
     }
@@ -12003,6 +13669,15 @@ const ALL_GENRES = [
 
   /* ======================= РОУТИНГ ======================= */
   function showPage(pageName, activeNav) {
+    window.toggleMobileSearch(false);
+    if (pageName !== 'reader') {
+      stopReaderAutoScroll(false);
+      window.toggleMobileReaderPanel('close');
+      state.reader.novelId = null;
+    }
+    if (pageName !== 'stats' && window.VL_STATS) {
+      window.VL_STATS.close();
+    }
     state.route = pageName;
     if (pageName !== '404') {
       const siteName = (state.settings && state.settings.home && state.settings.home.siteName) || 'Ведьмина лавка';
@@ -12070,6 +13745,9 @@ const ALL_GENRES = [
     } else if (path === 'admin') {
       showPage('admin', 'admin');
       if (window.VL_ADMIN) window.VL_ADMIN.open();
+    } else if (path === 'stats') {
+      showPage('stats', 'stats');
+      if (window.VL_STATS) window.VL_STATS.open();
     } else if (path === 'reset-password') {
       state.resetToken = qs.get('token') || '';
       showPage('reset-password', '');
@@ -12077,6 +13755,7 @@ const ALL_GENRES = [
       showNotFoundPage();
     }
 
+    sendPresencePing();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -12096,13 +13775,14 @@ const ALL_GENRES = [
     state.nextScheduledAt = data.nextScheduledAt || null;
 
     if (state.user && state.user.readerPrefs) {
-      state.readerPrefs = Object.assign({ fontSize: 19, lineHeight: 1.85, readerTheme: 'site' }, state.user.readerPrefs);
+      state.readerPrefs = Object.assign({ fontSize: 19, lineHeight: 1.85, readerTheme: 'site', autoScrollSpeed: 3 }, state.user.readerPrefs);
     }
 
     syncSiteAssets();
     renderHeaderAuth();
     applyReaderPrefsUI();
     scheduleAutoReleaseCheck();
+    sendPresencePing();
     if (data.bannedNotice) window.openBannedNoticeModal(data.bannedNotice);
   }
 
@@ -12165,12 +13845,18 @@ const ALL_GENRES = [
   startSubTickerInterval();
 
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) {
+    if (document.hidden) {
+      stopReaderAutoScroll(false);
+    } else {
       if (state.nextScheduledAt && Date.now() >= state.nextScheduledAt) {
         scheduleAutoReleaseCheck();
       }
       if (state.user && state.subscription && state.subscription.isActive) {
         syncAnnouncementBar();
+      }
+      sendPresencePing();
+      if (state.route === 'stats' && window.VL_STATS) {
+        pollStatsLiveOnly();
       }
     }
   });
@@ -12204,6 +13890,9 @@ const ALL_GENRES = [
         return;
       }
     }
+    if (autoScrollActive && !typing && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+      stopReaderAutoScroll(false);
+    }
     if (e.key === '/' && !typing && $('header-search-input')) {
       e.preventDefault();
       $('header-search-input').focus();
@@ -12222,6 +13911,7 @@ const ALL_GENRES = [
         }
       }
       window.toggleMobileMenu(false);
+      window.toggleMobileSearch(false);
       window.closeAuthModal();
       window.closeAbonementModal();
       window.closeChangePasswordModal();
@@ -12234,6 +13924,613 @@ const ALL_GENRES = [
       window.toggleChromeHidden();
     }
   });
+
+
+
+  /* ======================= ЛЁГКИЙ HEARTBEAT ОНЛАЙН-ПРИСУТСТВИЯ (БЕЗ ТРЕКИНГА ДЕЙСТВИЙ) ======================= */
+  const PRESENCE_CLIENT_KEY = 'vl_presence_client_v1';
+  const PRESENCE_TAB_KEY = 'vl_presence_tab_v1';
+  let presencePingIntervalId = null;
+
+  function getPresenceClientId() {
+    try {
+      let id = window.localStorage.getItem(PRESENCE_CLIENT_KEY) || '';
+      if (!id) {
+        id = 'cl_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        window.localStorage.setItem(PRESENCE_CLIENT_KEY, id);
+      }
+      return id;
+    } catch (_) {
+      return 'cl_fallback';
+    }
+  }
+
+  function getPresenceTabId() {
+    try {
+      let id = window.sessionStorage.getItem(PRESENCE_TAB_KEY) || '';
+      if (!id) {
+        id = 'tb_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        window.sessionStorage.setItem(PRESENCE_TAB_KEY, id);
+      }
+      return id;
+    } catch (_) {
+      if (!window.__vlTabId) window.__vlTabId = 'tb_' + Math.random().toString(36).slice(2, 10);
+      return window.__vlTabId;
+    }
+  }
+
+  function sendPresencePing() {
+    if (document.hidden) return;
+    const isReading = state.route === 'reader' && !state.reader.isLocked && Boolean(state.reader.chapterId) && Boolean(state.reader.novelId);
+    request('/api/presence/ping', {
+      method: 'POST',
+      body: {
+        tabId: getPresenceTabId(),
+        clientId: getPresenceClientId(),
+        readingNovelId: isReading ? state.reader.novelId : null,
+        readingChapterId: isReading ? state.reader.chapterId : null
+      }
+    }).catch(function () {});
+  }
+
+  function startPresenceHeartbeat() {
+    if (presencePingIntervalId) window.clearInterval(presencePingIntervalId);
+    sendPresencePing();
+    presencePingIntervalId = window.setInterval(function () {
+      if (!document.hidden) sendPresencePing();
+    }, 30000);
+  }
+
+  window.addEventListener('pagehide', function () {
+    request('/api/presence/leave', {
+      method: 'POST',
+      body: { tabId: getPresenceTabId() }
+    }).catch(function () {});
+  });
+
+  /* ======================= РАЗДЕЛ «СТАТИСТИКА САЙТА» (ТОЛЬКО ADMIN) ======================= */
+  const statsState = {
+    period: '7d',
+    chartMetric: 'purchases',
+    data: null,
+    liveTimerId: null
+  };
+
+  function formatRub(val) {
+    return (Number(val) || 0).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function formatTimeHms(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function stopStatsPolling() {
+    if (statsState.liveTimerId) {
+      window.clearInterval(statsState.liveTimerId);
+      statsState.liveTimerId = null;
+    }
+  }
+
+  function startStatsPolling() {
+    stopStatsPolling();
+    statsState.liveTimerId = window.setInterval(function () {
+      if (state.route !== 'stats' || document.hidden) return;
+      pollStatsLiveOnly();
+    }, 7000);
+  }
+
+  function renderStatsAccessDenied() {
+    stopStatsPolling();
+    const controls = $('stats-controls-bar');
+    const liveMeta = $('stats-live-meta');
+    const root = $('stats-root');
+    if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
+    if (liveMeta) { liveMeta.classList.add('hidden'); liveMeta.classList.remove('flex'); }
+    if (!root) return;
+    root.innerHTML =
+      '<div class="empty-state-frame rounded-3xl p-12 text-center space-y-3">' +
+        '<p class="text-lg font-bold text-main">Доступ запрещён</p>' +
+        '<p class="text-sm text-muted">Раздел «Статистика сайта» доступен исключительно администраторам.</p>' +
+        '<a href="#home" class="inline-block px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">На главную</a>' +
+      '</div>';
+  }
+
+  function buildStatsLiveNovelsHtml(live) {
+    const list = (live && live.readingNovels) || [];
+    if (!list.length) {
+      return '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">Сейчас никто не читает новеллы.</div>';
+    }
+    const maxCount = Math.max.apply(null, list.map(function (x) { return x.readersCount || 1; }).concat([1]));
+    return (
+      '<div class="stats-table-wrap">' +
+        '<table class="stats-table">' +
+          '<thead><tr><th>Новелла</th><th style="width:110px;">Читают</th><th style="width:130px;">Доля</th></tr></thead>' +
+          '<tbody>' +
+            list.map(function (item) {
+              const pct = Math.max(8, Math.round((item.readersCount / maxCount) * 100));
+              return (
+                '<tr>' +
+                  '<td><a href="#novel/' + escapeHtml(item.novelSlug) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.novelTitle) + '</a></td>' +
+                  '<td class="font-mono font-bold tabular-nums">' + item.readersCount + '</td>' +
+                  '<td><div class="stats-bar-track"><div class="stats-bar-fill" style="width:' + pct + '%;"></div></div></td>' +
+                '</tr>'
+              );
+            }).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</div>'
+    );
+  }
+
+  function buildStatsLiveChaptersHtml(live) {
+    const list = (live && live.readingChapters) || [];
+    if (!list.length) {
+      return '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">Активных открытых глав в данный момент нет.</div>';
+    }
+    return (
+      '<div class="stats-table-wrap">' +
+        '<table class="stats-table">' +
+          '<thead><tr><th>Глава</th><th>Новелла</th><th style="width:96px;">Читают</th></tr></thead>' +
+          '<tbody>' +
+            list.map(function (item) {
+              return (
+                '<tr>' +
+                  '<td><a href="#chapter/' + escapeHtml(item.chapterId) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.chapterTitle) + '</a></td>' +
+                  '<td class="text-xs text-muted">' + escapeHtml(item.novelTitle) + '</td>' +
+                  '<td class="font-mono font-bold tabular-nums">' + item.readersCount + '</td>' +
+                '</tr>'
+              );
+            }).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</div>'
+    );
+  }
+
+  function buildStatsBarChartHtml(buckets, metric) {
+    const list = Array.isArray(buckets) ? buckets : [];
+    const keyMap = {
+      purchases: { field: 'purchasesCount', title: 'Подтверждённые покупки абонементов', unit: '', alt: false },
+      revenue: { field: 'revenueRub', title: 'Поступления по подтверждённым платежам (₽)', unit: ' ₽', alt: false },
+      comments: { field: 'commentsCount', title: 'Опубликованные комментарии', unit: '', alt: true },
+      bookmarks: { field: 'bookmarksCount', title: 'Добавления в закладки', unit: '', alt: true }
+    };
+    const cfg = keyMap[metric] || keyMap.purchases;
+    const vals = list.map(function (b) { return Number(b[cfg.field]) || 0; });
+    const total = vals.reduce(function (s, v) { return s + v; }, 0);
+    if (!list.length || total === 0) {
+      return (
+        '<div class="stats-chart-box text-center py-8 space-y-1.5">' +
+          '<div class="text-sm font-semibold text-main">' + escapeHtml(cfg.title) + '</div>' +
+          '<div class="text-xs text-muted">За выбранный период данных пока нет (0).</div>' +
+        '</div>'
+      );
+    }
+
+    const maxVal = Math.max.apply(null, vals.concat([1]));
+    const W = 600;
+    const H = 180;
+    const padTop = 24;
+    const padBottom = 26;
+    const padX = 16;
+    const plotH = H - padTop - padBottom;
+    const stepW = (W - padX * 2) / list.length;
+    const barW = Math.max(14, Math.min(44, stepW * 0.56));
+
+    let gridLines = '';
+    for (let g = 0; g <= 3; g++) {
+      const y = Math.round(padTop + (plotH * g) / 3);
+      gridLines += '<line x1="' + padX + '" y1="' + y + '" x2="' + (W - padX) + '" y2="' + y + '" class="stats-chart-grid" />';
+    }
+
+    let barsSvg = '';
+    list.forEach(function (b, idx) {
+      const v = Number(b[cfg.field]) || 0;
+      const barH = v > 0 ? Math.max(4, Math.round((v / maxVal) * plotH)) : 2;
+      const cx = padX + stepW * idx + stepW / 2;
+      const x = Math.round(cx - barW / 2);
+      const y = Math.round(padTop + plotH - barH);
+      const valText = v > 0 ? (v.toLocaleString('ru-RU') + cfg.unit) : '';
+      barsSvg +=
+        '<g>' +
+          '<rect x="' + x + '" y="' + y + '" width="' + Math.round(barW) + '" height="' + barH + '" rx="5" class="stats-chart-bar' + (cfg.alt ? ' stats-chart-bar--alt' : '') + '">' +
+            '<title>' + escapeHtml(b.label) + ': ' + escapeHtml(v.toLocaleString('ru-RU') + cfg.unit) + '</title>' +
+          '</rect>' +
+          (valText ? '<text x="' + Math.round(cx) + '" y="' + Math.max(12, y - 6) + '" text-anchor="middle" class="stats-chart-val">' + escapeHtml(valText) + '</text>' : '') +
+          '<text x="' + Math.round(cx) + '" y="' + (H - 8) + '" text-anchor="middle" class="stats-chart-label">' + escapeHtml(b.label) + '</text>' +
+        '</g>';
+    });
+
+    return (
+      '<div class="stats-chart-box space-y-2">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
+          '<span class="font-semibold text-main">' + escapeHtml(cfg.title) + '</span>' +
+          '<span class="font-mono text-muted">Итого: <strong class="text-main">' + escapeHtml(total.toLocaleString('ru-RU') + cfg.unit) + '</strong></span>' +
+        '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" class="stats-chart-svg" role="img" aria-label="' + escapeHtml(cfg.title) + '">' +
+          gridLines +
+          barsSvg +
+        '</svg>' +
+      '</div>'
+    );
+  }
+
+  function renderStatsDashboard() {
+    const root = $('stats-root');
+    const d = statsState.data;
+    if (!root || !d) return;
+
+    const controls = $('stats-controls-bar');
+    const liveMeta = $('stats-live-meta');
+    if (controls) { controls.classList.remove('hidden'); controls.classList.add('flex'); }
+    if (liveMeta) { liveMeta.classList.remove('hidden'); liveMeta.classList.add('flex'); }
+    if ($('stats-updated-at')) {
+      $('stats-updated-at').textContent = 'Обновлено в ' + formatTimeHms(d.generatedAt);
+    }
+
+    document.querySelectorAll('[data-stats-period]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-stats-period') === statsState.period);
+    });
+
+    const live = d.live || { onlineCount: 0, readingUsersCount: 0, readingNovels: [], readingChapters: [] };
+    const cm = d.comments || { total: 0, novelCommentsCount: 0, chapterCommentsCount: 0, topNovels: [] };
+    const bm = d.bookmarks || { uniqueUsersCount: 0, totalBookmarks: 0, topNovels: [] };
+    const sub = d.subscriptions || {
+      totalIssuedInPeriod: 0, totalIssuedAllTime: 0, activeCount: 0,
+      newPurchasesToday: 0, newPurchases7d: 0, newPurchases30d: 0,
+      confirmedPaymentsInPeriod: 0, revenueInPeriodRub: 0, revenueAllTimeRub: 0
+    };
+
+    const topCommentMax = Math.max.apply(null, (cm.topNovels || []).map(function (x) { return x.commentsCount || 1; }).concat([1]));
+    const topCommentsHtml = (cm.topNovels && cm.topNovels.length)
+      ? '<div class="stats-table-wrap">' +
+          '<table class="stats-table">' +
+            '<thead><tr><th style="width:42px;">#</th><th>Новелла</th><th style="width:105px;">Коммент.</th><th style="width:120px;">Шкала</th></tr></thead>' +
+            '<tbody>' +
+              cm.topNovels.map(function (item, idx) {
+                const pct = Math.max(8, Math.round((item.commentsCount / topCommentMax) * 100));
+                return (
+                  '<tr>' +
+                    '<td class="font-mono text-xs text-muted">' + (idx + 1) + '</td>' +
+                    '<td>' + (item.novelSlug ? '<a href="#novel/' + escapeHtml(item.novelSlug) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.novelTitle) + '</a>' : escapeHtml(item.novelTitle)) + '</td>' +
+                    '<td class="font-mono font-bold tabular-nums">' + item.commentsCount + '</td>' +
+                    '<td><div class="stats-bar-track"><div class="stats-bar-fill" style="width:' + pct + '%;"></div></div></td>' +
+                  '</tr>'
+                );
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>'
+      : '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">За выбранный период опубликованных комментариев нет.</div>';
+
+    const topBookmarkMax = Math.max.apply(null, (bm.topNovels || []).map(function (x) { return x.usersCount || 1; }).concat([1]));
+    const topBookmarksHtml = (bm.topNovels && bm.topNovels.length)
+      ? '<div class="stats-table-wrap">' +
+          '<table class="stats-table">' +
+            '<thead><tr><th style="width:42px;">#</th><th>Новелла</th><th style="width:105px;">В закладках</th><th style="width:120px;">Шкала</th></tr></thead>' +
+            '<tbody>' +
+              bm.topNovels.map(function (item, idx) {
+                const pct = Math.max(8, Math.round((item.usersCount / topBookmarkMax) * 100));
+                return (
+                  '<tr>' +
+                    '<td class="font-mono text-xs text-muted">' + (idx + 1) + '</td>' +
+                    '<td>' + (item.novelSlug ? '<a href="#novel/' + escapeHtml(item.novelSlug) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.novelTitle) + '</a>' : escapeHtml(item.novelTitle)) + '</td>' +
+                    '<td class="font-mono font-bold tabular-nums">' + item.usersCount + '</td>' +
+                    '<td><div class="stats-bar-track"><div class="stats-bar-fill" style="width:' + pct + '%;"></div></div></td>' +
+                  '</tr>'
+                );
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>'
+      : '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">За выбранный период новеллы в закладки не добавлялись.</div>';
+
+    root.innerHTML =
+      '<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">' +
+        '<div class="stats-kpi-card">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-mono text-xs uppercase tracking-wider text-muted">Посетители онлайн</span>' +
+            '<span class="stats-live-dot" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div id="stats-kpi-online" class="stats-kpi-value">' + live.onlineCount + '</div>' +
+          '<div class="text-xs text-muted">Уникальных активных за последние 5 мин (без дублей вкладок)</div>' +
+        '</div>' +
+
+        '<div class="stats-kpi-card">' +
+          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Читают прямо сейчас</span>' +
+          '<div id="stats-kpi-reading" class="stats-kpi-value">' + live.readingUsersCount + '</div>' +
+          '<div id="stats-kpi-reading-sub" class="text-xs text-muted">Новелл: ' + live.readingNovels.length + ' · Глав: ' + live.readingChapters.length + '</div>' +
+        '</div>' +
+
+        '<div class="stats-kpi-card">' +
+          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Комментарии (' + escapeHtml(d.periodLabel) + ')</span>' +
+          '<div class="stats-kpi-value">' + cm.total + '</div>' +
+          '<div class="text-xs text-muted">К новеллам: ' + cm.novelCommentsCount + ' · К главам: ' + cm.chapterCommentsCount + '</div>' +
+        '</div>' +
+
+        '<div class="stats-kpi-card">' +
+          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Закладки (' + escapeHtml(d.periodLabel) + ')</span>' +
+          '<div class="stats-kpi-value">' + bm.uniqueUsersCount + '</div>' +
+          '<div class="text-xs text-muted">Пользователей добавили в закладки (всего записей: ' + bm.totalBookmarks + ')</div>' +
+        '</div>' +
+
+        '<div class="stats-kpi-card">' +
+          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Абонементы (активные / оформлено)</span>' +
+          '<div class="stats-kpi-value">' + sub.activeCount + ' <span class="text-base font-medium text-muted">/ ' + sub.totalIssuedInPeriod + '</span></div>' +
+          '<div class="text-xs text-muted">Действующих сейчас: ' + sub.activeCount + ' · Оформлено за всё время: ' + sub.totalIssuedAllTime + '</div>' +
+        '</div>' +
+
+        '<div class="stats-kpi-card">' +
+          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Поступления (' + escapeHtml(d.periodLabel) + ')</span>' +
+          '<div class="stats-kpi-value">' + escapeHtml(formatRub(sub.revenueInPeriodRub)) + '</div>' +
+          '<div class="text-xs text-muted">Подтверждённых оплат: ' + sub.confirmedPaymentsInPeriod + ' · За всё время: ' + escapeHtml(formatRub(sub.revenueAllTimeRub)) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid lg:grid-cols-2 gap-6 items-start">' +
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+            '<div>' +
+              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">В реальном времени</span>' +
+              '<h2 class="text-xl font-bold text-main mt-1">Читаемые новеллы сейчас</h2>' +
+            '</div>' +
+            '<span id="stats-live-novels-badge" class="chapter-badge chapter-badge--paid">' + live.readingNovels.length + '</span>' +
+          '</div>' +
+          '<div id="stats-live-novels-host">' + buildStatsLiveNovelsHtml(live) + '</div>' +
+        '</div>' +
+
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+            '<div>' +
+              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">В реальном времени</span>' +
+              '<h2 class="text-xl font-bold text-main mt-1">Читаемые главы сейчас</h2>' +
+            '</div>' +
+            '<span id="stats-live-chapters-badge" class="chapter-badge chapter-badge--paid">' + live.readingChapters.length + '</span>' +
+          '</div>' +
+          '<div id="stats-live-chapters-host">' + buildStatsLiveChaptersHtml(live) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-5">' +
+        '<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-line">' +
+          '<div>' +
+            '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">Подтверждённые платежи и динамика</span>' +
+            '<h2 class="text-xl sm:text-2xl font-bold text-main mt-1">Абонементы и активность</h2>' +
+          '</div>' +
+          '<div class="admin-tabs-bar" role="tablist" aria-label="Показатель графика">' +
+            '<button type="button" onclick="switchStatsChartMetric(\'purchases\')" class="admin-tab-btn ' + (statsState.chartMetric === 'purchases' ? 'is-active' : '') + '">Покупки</button>' +
+            '<button type="button" onclick="switchStatsChartMetric(\'revenue\')" class="admin-tab-btn ' + (statsState.chartMetric === 'revenue' ? 'is-active' : '') + '">Выручка (₽)</button>' +
+            '<button type="button" onclick="switchStatsChartMetric(\'comments\')" class="admin-tab-btn ' + (statsState.chartMetric === 'comments' ? 'is-active' : '') + '">Комментарии</button>' +
+            '<button type="button" onclick="switchStatsChartMetric(\'bookmarks\')" class="admin-tab-btn ' + (statsState.chartMetric === 'bookmarks' ? 'is-active' : '') + '">Закладки</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="stats-submetric-row">' +
+          '<div class="stats-submetric-tile space-y-1">' +
+            '<div class="font-mono text-xs text-muted">Новых покупок за сегодня</div>' +
+            '<div class="font-mono text-2xl font-bold text-main tabular-nums">' + sub.newPurchasesToday + '</div>' +
+          '</div>' +
+          '<div class="stats-submetric-tile space-y-1">' +
+            '<div class="font-mono text-xs text-muted">Новых покупок за 7 дней</div>' +
+            '<div class="font-mono text-2xl font-bold text-main tabular-nums">' + sub.newPurchases7d + '</div>' +
+          '</div>' +
+          '<div class="stats-submetric-tile space-y-1">' +
+            '<div class="font-mono text-xs text-muted">Новых покупок за 30 дней</div>' +
+            '<div class="font-mono text-2xl font-bold text-main tabular-nums">' + sub.newPurchases30d + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div id="stats-chart-host">' + buildStatsBarChartHtml(d.chart, statsState.chartMetric) + '</div>' +
+      '</div>' +
+
+      '<div class="grid lg:grid-cols-2 gap-6 items-start">' +
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+            '<div>' +
+              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">' + escapeHtml(d.periodLabel) + '</span>' +
+              '<h2 class="text-xl font-bold text-main mt-1">Самые комментируемые новеллы</h2>' +
+            '</div>' +
+            '<span class="chapter-badge chapter-badge--free">' + cm.total + '</span>' +
+          '</div>' +
+          topCommentsHtml +
+        '</div>' +
+
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+            '<div>' +
+              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">' + escapeHtml(d.periodLabel) + '</span>' +
+              '<h2 class="text-xl font-bold text-main mt-1">Популярные новеллы по закладкам</h2>' +
+            '</div>' +
+            '<span class="chapter-badge chapter-badge--free">' + bm.totalBookmarks + '</span>' +
+          '</div>' +
+          topBookmarksHtml +
+        '</div>' +
+      '</div>';
+  }
+
+  async function pollStatsLiveOnly() {
+    if (state.route !== 'stats') {
+      stopStatsPolling();
+      return;
+    }
+    try {
+      const res = await request('/api/admin/stats/live');
+      const live = res.live || { onlineCount: 0, readingUsersCount: 0, readingNovels: [], readingChapters: [] };
+      if (statsState.data) {
+        statsState.data.live = live;
+        statsState.data.generatedAt = res.generatedAt;
+      }
+      if ($('stats-kpi-online')) $('stats-kpi-online').textContent = String(live.onlineCount);
+      if ($('stats-kpi-reading')) $('stats-kpi-reading').textContent = String(live.readingUsersCount);
+      if ($('stats-kpi-reading-sub')) $('stats-kpi-reading-sub').textContent = 'Новелл: ' + live.readingNovels.length + ' · Глав: ' + live.readingChapters.length;
+      if ($('stats-live-novels-badge')) $('stats-live-novels-badge').textContent = String(live.readingNovels.length);
+      if ($('stats-live-chapters-badge')) $('stats-live-chapters-badge').textContent = String(live.readingChapters.length);
+      if ($('stats-live-novels-host')) $('stats-live-novels-host').innerHTML = buildStatsLiveNovelsHtml(live);
+      if ($('stats-live-chapters-host')) $('stats-live-chapters-host').innerHTML = buildStatsLiveChaptersHtml(live);
+      if ($('stats-updated-at')) $('stats-updated-at').textContent = 'Обновлено в ' + formatTimeHms(res.generatedAt);
+    } catch (err) {
+      if (err && (err.status === 401 || err.status === 403)) {
+        renderStatsAccessDenied();
+      }
+    }
+  }
+
+  async function loadSiteStats(showSkeleton) {
+    const root = $('stats-root');
+    if (!root) return;
+    if (showSkeleton) {
+      root.innerHTML =
+        '<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4" aria-label="Загрузка статистики">' +
+          '<div class="vl-skeleton h-24 w-full"></div>' +
+          '<div class="vl-skeleton h-24 w-full"></div>' +
+          '<div class="vl-skeleton h-24 w-full"></div>' +
+        '</div>';
+    }
+    try {
+      const data = await request('/api/admin/stats?period=' + encodeURIComponent(statsState.period));
+      statsState.data = data;
+      renderStatsDashboard();
+      startStatsPolling();
+    } catch (err) {
+      if (err && (err.status === 401 || err.status === 403)) {
+        renderStatsAccessDenied();
+        return;
+      }
+      root.innerHTML = '<div class="rounded-3xl bg-card border border-line p-8 text-sm text-red-500">' + escapeHtml(err.message || 'Ошибка загрузки статистики') + '</div>';
+    }
+  }
+
+  window.switchStatsPeriod = function (period) {
+    const valid = ['now', 'today', '7d', '30d', 'all'];
+    statsState.period = valid.includes(period) ? period : '7d';
+    loadSiteStats(false);
+  };
+
+  window.switchStatsChartMetric = function (metric) {
+    if (!['purchases', 'revenue', 'comments', 'bookmarks'].includes(metric)) return;
+    statsState.chartMetric = metric;
+    if (statsState.data) renderStatsDashboard();
+  };
+
+  window.refreshSiteStats = function () {
+    loadSiteStats(false);
+  };
+
+  window.VL_STATS = {
+    open: function () { loadSiteStats(true); },
+    close: stopStatsPolling,
+    refresh: function () { if (state.route === 'stats') loadSiteStats(false); }
+  };
+
+  window.addEventListener('storage', function (e) {
+    if (!e || state.route !== 'stats') return;
+    if (e.key === 'vl_active_presence_v1') {
+      pollStatsLiveOnly();
+    } else if (e.key === 'vl_mvp_preview_db_v2') {
+      loadSiteStats(false);
+    }
+  });
+
+  /* ======================= УМНОЕ ВЫРАВНИВАНИЕ КОРОТКИХ ТЕКСТОВ ======================= */
+  let textBalanceRaf = 0;
+
+  function applySmartShortTextBalance(rootNode) {
+    const scope = (rootNode && rootNode.querySelectorAll) ? rootNode : document;
+
+    // 1. Заголовки — аккуратная балансировка переносов (без скачков)
+    scope.querySelectorAll('h1, h2, h3').forEach(function (h) {
+      if (h.closest('#view-admin')) return;
+      const t = (h.textContent || '').trim();
+      if (t.length > 0 && t.length <= 130) {
+        h.classList.add('vl-text-balanced');
+      }
+    });
+
+    // 2. Описания новелл и героя
+    scope.querySelectorAll('.novel-desc-block').forEach(function (box) {
+      const p = box.querySelector('.novel-desc-text');
+      if (!p) return;
+      const t = (p.textContent || '').trim();
+      const lineBreaks = (t.match(/\n/g) || []).length;
+      const isShort = t.length > 0 && t.length <= 220 && lineBreaks <= 2;
+      box.classList.toggle('vl-desc-short', isShort);
+      p.classList.toggle('vl-text-balanced', isShort);
+      p.classList.toggle('vl-text-pretty', !isShort && t.length <= 500);
+    });
+
+    const heroDesc = $('hero-main-desc');
+    if (heroDesc) {
+      const t = (heroDesc.textContent || '').trim();
+      heroDesc.classList.toggle('vl-text-balanced', t.length > 0 && t.length <= 220);
+      heroDesc.classList.toggle('vl-text-pretty', t.length > 220);
+    }
+
+    // 3. Пустые состояния и информационные плашки
+    scope.querySelectorAll('.empty-state-frame').forEach(function (box) {
+      box.classList.add('vl-empty-balanced');
+    });
+    scope.querySelectorAll('#page-404-message, #banned-notice-desc, .chapter-content-warning__body p').forEach(function (p) {
+      const t = (p.textContent || '').trim();
+      p.classList.toggle('vl-text-balanced', t.length > 0 && t.length <= 180);
+      p.classList.toggle('vl-text-pretty', t.length > 180);
+    });
+
+    // 4. Блок преимуществ абонемента: выравнивание маркера для коротких пунктов
+    scope.querySelectorAll('.abonement-perk-item').forEach(function (item) {
+      const label = item.querySelector('span:last-child');
+      if (!label) return;
+      const t = (label.textContent || '').trim();
+      item.classList.toggle('vl-perk-short', t.length > 0 && t.length <= 82);
+      if (t.length > 82) label.classList.add('vl-text-pretty');
+    });
+
+    // 5. Читалка: мягкое оформление ТОЛЬКО для очень коротких глав (не затрагивает длинные тексты!)
+    const readerArt = $('reader-article');
+    if (readerArt) {
+      const bodyWrap = readerArt.querySelector('.reader-article-body');
+      if (!bodyWrap || state.reader.isLocked) {
+        readerArt.classList.remove('vl-chapter-short');
+      } else {
+        const paras = bodyWrap.querySelectorAll('p');
+        const hasFigures = Boolean(bodyWrap.querySelector('figure, img'));
+        const totalChars = (bodyWrap.textContent || '').trim().length;
+        const isVeryShortChapter = !hasFigures && paras.length > 0 && paras.length <= 4 && totalChars > 0 && totalChars <= 520;
+        readerArt.classList.toggle('vl-chapter-short', isVeryShortChapter);
+      }
+    }
+  }
+
+  function scheduleSmartShortTextBalance() {
+    if (textBalanceRaf) return;
+    textBalanceRaf = window.requestAnimationFrame(function () {
+      textBalanceRaf = 0;
+      applySmartShortTextBalance(document);
+    });
+  }
+
+  function initSmartShortTextObserver() {
+    applySmartShortTextBalance(document);
+    if (typeof window.MutationObserver !== 'function') return;
+    const observer = new window.MutationObserver(function (mutations) {
+      for (let i = 0; i < mutations.length; i++) {
+        if (mutations[i].type === 'childList' && mutations[i].addedNodes && mutations[i].addedNodes.length) {
+          scheduleSmartShortTextBalance();
+          return;
+        }
+      }
+    });
+    const mainRoot = $('main-root') || document.body;
+    observer.observe(mainRoot, { childList: true, subtree: true });
+    ['auth-modal', 'abonement-modal', 'banned-notice-modal', 'cookie-banner'].forEach(function (id) {
+      const node = $(id);
+      if (node) observer.observe(node, { childList: true, subtree: true });
+    });
+  }
 
   window.VL_APP = {
     state,
@@ -12256,6 +14553,9 @@ const ALL_GENRES = [
     }
     initCustomSelects(document);
     initCookieBanner();
+    initSmartShortTextObserver();
+    startPresenceHeartbeat();
+    if (window.VL_UI) window.VL_UI.balanceShortTexts = scheduleSmartShortTextBalance;
     window.addEventListener('hashchange', handleRoute);
     handleRoute();
   }
