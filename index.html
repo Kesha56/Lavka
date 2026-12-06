@@ -5325,6 +5325,123 @@ h3:not(.font-mono) {
   gap: 0.35rem;
   margin-top: 0.42rem;
 }
+.vl-mail-combo.is-direct-email .vl-mail-domain-wrap {
+  display: none;
+}
+.vl-mail-combo.is-direct-email .vl-mail-local-input {
+  padding-right: 0.9rem;
+}
+
+/* Разделитель и кнопка входа через ВКонтакте (VK ID) */
+.vl-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: lowercase;
+}
+.vl-auth-divider::before,
+.vl-auth-divider::after {
+  content: '';
+  flex: 1 1 0%;
+  height: 1px;
+  background-color: var(--border);
+}
+.vl-vk-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  min-height: 46px;
+  border-radius: 9999px;
+  background-color: #0077FF;
+  color: #FFFFFF;
+  border: 1px solid #0066E0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -10px rgba(0, 119, 255, 0.55);
+  transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+.vl-vk-btn:hover {
+  background-color: #0066E0;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px rgba(0, 119, 255, 0.65);
+}
+.vl-vk-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+.vl-vk-btn-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.vl-vk-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1.15rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .vl-vk-hero-card {
+  background-color: rgba(11, 13, 26, 0.44);
+}
+.vl-vk-badge-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background-color: #0077FF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px -8px rgba(0, 119, 255, 0.55);
+}
+.vl-vk-quick-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+[data-theme="dark"] .vl-vk-quick-btn {
+  background-color: rgba(11, 13, 26, 0.42);
+}
+.vl-vk-quick-btn:hover {
+  border-color: #0077FF;
+  background-color: var(--bg-section);
+}
+.vl-vk-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 119, 255, 0.12);
+  border: 1px solid rgba(0, 119, 255, 0.35);
+  color: #0066E0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+[data-theme="dark"] .vl-vk-profile-pill {
+  background-color: rgba(0, 119, 255, 0.22);
+  border-color: rgba(113, 178, 255, 0.45);
+  color: #8FC2FF;
+}
 @media (max-width: 479.98px) {
   .vl-mail-domain-btn {
     min-width: 118px;
@@ -6272,13 +6389,25 @@ h3:not(.font-mono) {
           <input id="login-password" type="password" required autocomplete="current-password" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <p id="auth-login-error" class="hidden text-xs text-red-500 font-medium"></p>
-        <div class="pt-2">
+        <div class="pt-2 space-y-3">
           <button type="submit" class="w-full py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Войти</button>
+          <div class="vl-auth-divider"><span>или</span></div>
+          <button type="button" onclick="openVkAuthMode()" class="vl-vk-btn">
+            <svg class="vl-vk-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"></path></svg>
+            <span>Войти через ВКонтакте</span>
+          </button>
         </div>
       </form>
 
       <!-- Регистрация -->
       <form id="auth-form-register" onsubmit="handleAuthRegister(event)" class="hidden space-y-4 pt-1">
+        <div class="space-y-3">
+          <button type="button" onclick="openVkAuthMode()" class="vl-vk-btn">
+            <svg class="vl-vk-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"></path></svg>
+            <span>Продолжить через ВКонтакте</span>
+          </button>
+          <div class="vl-auth-divider"><span>или по почте</span></div>
+        </div>
         <div class="space-y-4">
           <div>
             <label for="reg-name" class="block text-xs font-semibold text-main mb-1.5">Имя читателя</label>
@@ -6299,7 +6428,7 @@ h3:not(.font-mono) {
                 autocorrect="off"
                 spellcheck="false"
                 required
-                maxlength="64"
+                maxlength="120"
                 placeholder="ваш_логин"
                 aria-label="Имя почтового ящика до знака @"
                 oninput="handleRegEmailLocalInput(this)"
@@ -6418,6 +6547,89 @@ h3:not(.font-mono) {
         <div class="pt-2 space-y-3">
           <button type="submit" class="w-full py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Отправить ссылку</button>
           <div class="text-center"><button type="button" onclick="setAuthModalMode('login')" class="text-xs text-muted hover:text-main underline">← Вернуться ко входу</button></div>
+        </div>
+      </form>
+
+      <!-- Вход / регистрация через ВКонтакте (VK ID) -->
+      <form id="auth-form-vk" onsubmit="handleAuthVk(event)" class="hidden space-y-4 pt-1">
+        <div class="vl-vk-hero-card">
+          <span class="vl-vk-badge-circle" aria-hidden="true">
+            <svg class="vl-vk-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"></path></svg>
+          </span>
+          <div class="min-w-0 space-y-0.5">
+            <div class="text-sm font-bold text-main">Авторизация через VK ID</div>
+            <p class="text-[11px] text-muted leading-snug">Быстрый вход и регистрация без пароля по профилю ВКонтакте.</p>
+          </div>
+        </div>
+
+        <div id="vk-saved-accounts-wrap" class="hidden space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Сохранённые профили ВК</div>
+          <div id="vk-saved-accounts-list" class="space-y-1.5"></div>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="vk-profile-input" class="block text-xs font-semibold text-main mb-1.5">Профиль ВКонтакте (ID, ник или ссылка)</label>
+            <input id="vk-profile-input" type="text" required minlength="2" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="vk.com/id123456 или ваш_ник" oninput="handleVkProfileInput()" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div id="vk-name-field-wrap">
+            <label for="vk-name-input" class="block text-xs font-semibold text-main mb-1.5">Имя читателя на сайте</label>
+            <input id="vk-name-input" type="text" minlength="2" maxlength="60" placeholder="Например, Кира" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div id="vk-consents-wrap" class="space-y-2.5">
+          <div class="age-warning-box age-warning-box--compact" role="note" aria-label="Предупреждение 18+">
+            <span class="age-badge-18">18+</span>
+            <p class="text-[11px] text-muted leading-relaxed">
+              Сайт «Ведьмина лавка» предназначен исключительно для лиц, достигших 18 лет. Продолжая вход через ВКонтакте, вы подтверждаете совершеннолетие.
+            </p>
+          </div>
+
+          <label id="vk-consent-pd-label" class="vl-consent-label">
+            <span class="vl-checkbox-wrap">
+              <input id="vk-consent-pd" type="checkbox" onchange="syncVkConsentUI()" class="vl-checkbox-native" />
+              <span class="vl-checkbox-box" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+              </span>
+            </span>
+            <span class="text-xs text-main leading-relaxed">
+              Я даю <button type="button" onclick="openLegalModalFromReg(event, 'consent')" class="vl-doc-inline-link">Согласие на обработку персональных данных</button>.
+            </span>
+          </label>
+
+          <label id="vk-consent-age-label" class="vl-consent-label">
+            <span class="vl-checkbox-wrap">
+              <input id="vk-consent-age" type="checkbox" onchange="syncVkConsentUI()" class="vl-checkbox-native" />
+              <span class="vl-checkbox-box" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+              </span>
+            </span>
+            <span class="text-xs text-main leading-relaxed">
+              Я подтверждаю, что мне исполнилось 18 лет, и принимаю <button type="button" onclick="openLegalModalFromReg(event, 'terms')" class="vl-doc-inline-link">Пользовательское соглашение</button>, <button type="button" onclick="openLegalModalFromReg(event, 'privacy')" class="vl-doc-inline-link">Политику обработки персональных данных</button> и <button type="button" onclick="openLegalModalFromReg(event, 'rules')" class="vl-doc-inline-link">Правила сайта</button>.
+            </span>
+          </label>
+
+          <label class="vl-consent-label">
+            <span class="vl-checkbox-wrap">
+              <input id="vk-consent-promo" type="checkbox" class="vl-checkbox-native" />
+              <span class="vl-checkbox-box" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+              </span>
+            </span>
+            <span class="text-xs text-muted leading-relaxed">
+              Согласен(на) получать информационные и акционные уведомления (необязательно).
+            </span>
+          </label>
+        </div>
+
+        <p id="auth-vk-error" class="hidden text-xs text-red-500 font-medium"></p>
+        <div class="pt-1 space-y-3">
+          <button id="vk-submit-btn" type="submit" class="vl-vk-btn">
+            <svg class="vl-vk-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"></path></svg>
+            <span id="vk-submit-label">Войти через ВКонтакте</span>
+          </button>
+          <div class="text-center"><button type="button" onclick="setAuthModalMode('login')" class="text-xs text-muted hover:text-main underline">← Вернуться ко входу по почте</button></div>
         </div>
       </form>
     </div>
@@ -6851,7 +7063,8 @@ h3:not(.font-mono) {
   /* ======================= КРИПТОГРАФИЯ (SHA-256), CSRF, RATE LIMIT И ЖУРНАЛ ======================= */
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const ALLOWED_REGISTER_DOMAINS = ['@mail.ru', '@inbox.ru', '@bk.ru', '@list.ru', '@internet.ru'];
-  const MAIL_LOCAL_RE = /^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?$/i;
+  const EXTRA_ALLOWED_DOMAINS = ['@gmail.com'];
+  const MAIL_LOCAL_RE = /^[a-z0-9](?:[a-z0-9._+-]{0,62}[a-z0-9])?$/i;
   function isAllowedRegisterEmail(email) {
     const clean = String(email || '').trim().toLowerCase();
     if (!EMAIL_RE.test(clean) || clean.length > 120) return false;
@@ -6860,7 +7073,14 @@ h3:not(.font-mono) {
     const local = clean.slice(0, atIdx);
     const domain = clean.slice(atIdx);
     if (!MAIL_LOCAL_RE.test(local) || local.indexOf('..') !== -1) return false;
-    return ALLOWED_REGISTER_DOMAINS.includes(domain);
+    return ALLOWED_REGISTER_DOMAINS.includes(domain) || EXTRA_ALLOWED_DOMAINS.includes(domain);
+  }
+  function normalizeVkHandle(raw) {
+    let s = String(raw || '').trim().toLowerCase();
+    s = s.replace(/^https?:\/\//, '').replace(/^(?:m\.|www\.)?vk\.(?:com|ru)\//, '');
+    s = s.split(/[?#\/]/)[0].replace(/^@+/, '').trim();
+    if (!/^[a-z0-9_.-]{2,40}$/.test(s)) return '';
+    return s;
   }
   const PROTECTED_ADMINS = [
     {
@@ -8360,6 +8580,8 @@ const ALL_GENRES = [
       bannerUrl: resolveMediaUrl(u.bannerUrl || ''),
       bannerPositionY: typeof u.bannerPositionY === 'number' && !isNaN(u.bannerPositionY) ? Math.max(0, Math.min(100, Math.round(u.bannerPositionY))) : 50,
       role: u.role,
+      authProvider: u.authProvider || 'EMAIL',
+      vkId: u.vkId || '',
       readerPrefs: u.readerPrefs || { fontSize: 19, lineHeight: 1.85, readerTheme: 'site' },
       notificationPrefs: Object.assign({ replies: true, newChapters: true, subscriptionExpiry: true, promoOffers: false }, u.notificationPrefs || {}),
       consents: u.consents || null,
@@ -9469,6 +9691,98 @@ const ALL_GENRES = [
       saveDb(db);
       setSessionUserId(user.id);
       return { user: sanitizeUser(user), subscription: { isActive: false, expiresAt: null } };
+    }
+    if (path === '/api/auth/vk/profiles' && method === 'GET') {
+      const profiles = (db.users || [])
+        .filter(function (u) { return u && u.vkId && u.authProvider === 'VK'; })
+        .slice(0, 6)
+        .map(function (u) {
+          return {
+            vkId: u.vkId,
+            name: u.name || u.vkId,
+            avatarUrl: resolveMediaUrl(u.avatarUrl || '')
+          };
+        });
+      return { profiles: profiles };
+    }
+    if (path === '/api/auth/vk' && method === 'POST') {
+      checkRateLimit('auth_vk', 8, 5 * 60 * 1000, 'Слишком много попыток входа через ВКонтакте');
+      const vkId = normalizeVkHandle(body.vkId);
+      if (!vkId) {
+        throw makeErr(400, 'INVALID_VK_ID', 'Укажите корректный ID, короткое имя или ссылку на профиль ВКонтакте (например, id123456)');
+      }
+      const existing = (db.users || []).find(function (u) { return u && u.vkId === vkId; });
+      if (existing) {
+        const activeBan = getActiveBan(db, existing);
+        if (activeBan) {
+          appendSecurityLog(db, 'LOGIN_BLOCKED_BAN', 'Попытка входа через ВК в заблокированный аккаунт', existing.email);
+          saveDb(db, { defer: true });
+          throw makeErr(403, 'USER_BANNED', 'Ваш аккаунт заблокирован', {
+            reason: activeBan.reason,
+            expiresAt: activeBan.expiresAt,
+            supportEmail: (db.settings && db.settings.supportEmail) || DEFAULT_SUPPORT_EMAIL
+          });
+        }
+        appendSecurityLog(db, 'LOGIN_VK', 'Успешный вход через ВКонтакте (' + vkId + ')', existing.email);
+        saveDb(db);
+        setSessionUserId(existing.id);
+        const activeSub = getActiveSub(db, existing.id);
+        return {
+          user: sanitizeUser(existing),
+          subscription: { isActive: Boolean(activeSub), expiresAt: activeSub ? activeSub.expiresAt : null },
+          isNew: false
+        };
+      }
+
+      const name = String(body.name || '').trim();
+      if (name.length < 2 || name.length > 60) {
+        throw makeErr(400, 'INVALID_NAME', 'Укажите имя читателя от 2 до 60 символов');
+      }
+      if (body.consentPersonalData !== true || body.consentAgeAndTerms !== true) {
+        throw makeErr(400, 'CONSENT_REQUIRED', 'Для регистрации через ВКонтакте необходимо подтвердить возраст 18+ и дать согласие');
+      }
+      const nowIso = new Date().toISOString();
+      const ldocs = (db.settings && db.settings.legalDocs) || DEFAULT_LEGAL_DOCS;
+      const docVersions = {
+        consent: (ldocs.consent && ldocs.consent.version) || '1.0',
+        terms: (ldocs.terms && ldocs.terms.version) || '1.0',
+        rules: (ldocs.rules && ldocs.rules.version) || '1.0',
+        privacy: (ldocs.privacy && ldocs.privacy.version) || '1.0'
+      };
+      const promoOptIn = body.promoOptIn === true;
+      let vkEmail = vkId + '@vk.id';
+      if (db.users.some(function (u) { return u.email === vkEmail; })) {
+        vkEmail = vkId + '_' + randomHex(2) + '@vk.id';
+      }
+      const user = {
+        id: 'u_vk_' + Date.now() + '_' + randomHex(4),
+        email: vkEmail,
+        name: name,
+        authProvider: 'VK',
+        vkId: vkId,
+        avatarUrl: '',
+        bannerUrl: '',
+        bannerPositionY: 50,
+        role: 'USER',
+        ban: null,
+        readerPrefs: { fontSize: 19, lineHeight: 1.85, readerTheme: 'site' },
+        notificationPrefs: { replies: true, newChapters: true, subscriptionExpiry: true, promoOffers: promoOptIn },
+        consents: {
+          personalDataConsent: true,
+          age18Confirmed: true,
+          termsAndRulesAccepted: true,
+          promoOptIn: promoOptIn,
+          docVersions: docVersions,
+          acceptedAt: nowIso
+        },
+        createdAt: nowIso
+      };
+      await setUserPasswordHashed(user, 'vk_' + randomHex(16));
+      db.users.unshift(user);
+      appendSecurityLog(db, 'REGISTER_VK', 'Регистрация через ВКонтакте (' + vkId + ')', vkEmail);
+      saveDb(db);
+      setSessionUserId(user.id);
+      return { user: sanitizeUser(user), subscription: { isActive: false, expiresAt: null }, isNew: true };
     }
     if (path === '/api/auth/login' && method === 'POST') {
       const email = String(body.email || '').trim().toLowerCase();
@@ -11111,6 +11425,7 @@ const ALL_GENRES = [
     DEFAULT_SUPPORT_EMAIL: DEFAULT_SUPPORT_EMAIL,
     ALLOWED_REGISTER_DOMAINS: ALLOWED_REGISTER_DOMAINS,
     isAllowedRegisterEmail: isAllowedRegisterEmail,
+    normalizeVkHandle: normalizeVkHandle,
     DEFAULT_LEGAL_DOCS: DEFAULT_LEGAL_DOCS,
     request: mockRequest,
     upload: mockUpload,
@@ -16285,9 +16600,10 @@ const ALL_GENRES = [
             '<div class="space-y-1.5">' +
               '<div class="flex flex-wrap items-center gap-2.5">' +
                 '<h2 class="text-2xl font-extrabold text-main">' + escapeHtml(u.name) + '</h2>' +
+                (u.authProvider === 'VK' ? '<span class="vl-vk-profile-pill">ВКонтакте</span>' : '') +
                 (state.subscription && state.subscription.isActive ? getSubMoonBadgeHtml({ labeled: true, title: 'Активный абонемент' }) : '') +
               '</div>' +
-              '<p class="font-mono text-xs text-muted">' + escapeHtml(u.email) + '</p>' +
+              '<p class="font-mono text-xs text-muted">' + escapeHtml(u.authProvider === 'VK' && u.vkId ? ('vk.com/' + u.vkId) : u.email) + '</p>' +
               '<div class="flex flex-wrap gap-2 pt-1.5">' +
                 '<button type="button" onclick="uploadUserAvatar()" class="px-4 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Сменить аватар</button>' +
                 (u.avatarUrl ? '<button type="button" onclick="removeUserAvatar()" class="px-3.5 py-1.5 rounded-full bg-soft border border-line text-xs text-main hover:bg-sage">Удалить аватар</button>' : '') +
@@ -16296,7 +16612,7 @@ const ALL_GENRES = [
           '</div>' +
 
           '<div class="flex flex-wrap items-center gap-2.5 shrink-0">' +
-            '<button type="button" onclick="openChangePasswordModal()" class="px-5 py-2.5 rounded-full bg-soft border border-line text-xs sm:text-sm font-semibold text-main hover:bg-sage">Сменить пароль</button>' +
+            (u.authProvider === 'VK' ? '' : '<button type="button" onclick="openChangePasswordModal()" class="px-5 py-2.5 rounded-full bg-soft border border-line text-xs sm:text-sm font-semibold text-main hover:bg-sage">Сменить пароль</button>') +
             '<button type="button" onclick="handleLogout()" class="px-5 py-2.5 rounded-full bg-page border border-line text-xs sm:text-sm font-semibold text-muted hover:text-main">Выйти</button>' +
           '</div>' +
         '</div>' +
@@ -16308,9 +16624,9 @@ const ALL_GENRES = [
           '<div class="grid sm:grid-cols-2 gap-4">' +
             '<div><label for="prof-name" class="block text-xs font-semibold text-main mb-1">Имя</label><input id="prof-name" type="text" required minlength="2" maxlength="60" value="' + escapeHtml(u.name) + '" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" /></div>' +
             '<div>' +
-              '<label for="prof-email" class="block text-xs font-semibold text-main mb-1">Email</label>' +
-              '<input id="prof-email" type="email" value="' + escapeHtml(u.email) + '" readonly disabled aria-readonly="true" class="editorial-input editorial-input--locked w-full rounded-xl px-3.5 py-2.5 text-sm" />' +
-              '<p class="text-[11px] text-muted mt-1">Почту нельзя изменить после регистрации</p>' +
+              '<label for="prof-email" class="block text-xs font-semibold text-main mb-1">' + (u.authProvider === 'VK' ? 'Профиль ВКонтакте' : 'Email') + '</label>' +
+              '<input id="prof-email" type="text" value="' + escapeHtml(u.authProvider === 'VK' && u.vkId ? ('vk.com/' + u.vkId) : u.email) + '" readonly disabled aria-readonly="true" class="editorial-input editorial-input--locked w-full rounded-xl px-3.5 py-2.5 text-sm" />' +
+              '<p class="text-[11px] text-muted mt-1">' + (u.authProvider === 'VK' ? 'Авторизация привязана к ВКонтакте' : 'Почту нельзя изменить после регистрации') + '</p>' +
             '</div>' +
           '</div>' +
           '<div class="flex justify-end pt-2"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Сохранить изменения</button></div>' +
@@ -16747,12 +17063,14 @@ const ALL_GENRES = [
 
   /* ======================= АВТОРИЗАЦИЯ И СБРОС ПАРОЛЯ ======================= */
   window.setAuthModalMode = function (mode) {
-    const m = ['login', 'register', 'forgot'].includes(mode) ? mode : 'login';
-    if ($('auth-tabs-row')) $('auth-tabs-row').classList.toggle('hidden', m === 'forgot');
+    const m = ['login', 'register', 'forgot', 'vk'].includes(mode) ? mode : 'login';
+    if ($('auth-tabs-row')) $('auth-tabs-row').classList.toggle('hidden', m === 'forgot' || m === 'vk');
     if ($('auth-modal-title')) {
       $('auth-modal-title').textContent = m === 'forgot'
         ? 'Восстановление пароля'
-        : (m === 'register' ? 'Регистрация' : 'Вход в «Ведьмину лавку»');
+        : (m === 'vk'
+          ? 'Вход через ВКонтакте'
+          : (m === 'register' ? 'Регистрация' : 'Вход в «Ведьмину лавку»'));
     }
     document.querySelectorAll('[data-auth-mode]').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-auth-mode') === m);
@@ -16760,6 +17078,7 @@ const ALL_GENRES = [
     if ($('auth-form-login')) $('auth-form-login').classList.toggle('hidden', m !== 'login');
     if ($('auth-form-register')) $('auth-form-register').classList.toggle('hidden', m !== 'register');
     if ($('auth-form-forgot')) $('auth-form-forgot').classList.toggle('hidden', m !== 'forgot');
+    if ($('auth-form-vk')) $('auth-form-vk').classList.toggle('hidden', m !== 'vk');
   };
 
 
@@ -17043,16 +17362,19 @@ const ALL_GENRES = [
     const box = $('reg-email-preview');
     const combo = $('reg-mail-combo');
     if (!box) return;
-    const local = (($('reg-email-local') && $('reg-email-local').value) || '').trim();
+    const rawVal = (($('reg-email-local') && $('reg-email-local').value) || '').trim();
     const domain = ($('reg-email-domain') && $('reg-email-domain').value) || '@mail.ru';
+    const hasAt = rawVal.indexOf('@') !== -1;
+    if (combo) combo.classList.toggle('is-direct-email', hasAt);
     if (errorHint) {
       if (combo) combo.classList.add('is-invalid');
       box.innerHTML = '<span class="text-red-500 font-medium">' + escapeHtml(errorHint) + '</span>';
       return;
     }
     if (combo) combo.classList.remove('is-invalid');
-    if (local) {
-      box.innerHTML = '<span>Ваш адрес для входа: <strong class="font-mono text-main">' + escapeHtml(local.toLowerCase() + domain) + '</strong></span>';
+    if (rawVal) {
+      const fullPreview = hasAt ? rawVal.toLowerCase() : (rawVal.toLowerCase() + domain);
+      box.innerHTML = '<span>Ваш адрес для входа: <strong class="font-mono text-main">' + escapeHtml(fullPreview) + '</strong></span>';
     } else {
       box.innerHTML = '<span>Доступно: @mail.ru, @inbox.ru, @bk.ru, @list.ru, @internet.ru</span>';
     }
@@ -17086,29 +17408,191 @@ const ALL_GENRES = [
   window.handleRegEmailLocalInput = function (inp) {
     if (!inp) return;
     const raw = String(inp.value || '');
-    if (raw.indexOf('@') !== -1) {
-      const atIdx = raw.indexOf('@');
-      const localPart = raw.slice(0, atIdx).replace(/\s+/g, '');
-      const domPart = ('@' + raw.slice(atIdx + 1).replace(/\s+/g, '')).toLowerCase();
-      inp.value = localPart;
-      if (REG_ALLOWED_DOMAINS.includes(domPart)) {
-        window.selectRegEmailDomain(domPart);
-        return;
-      } else if (domPart.length > 1) {
-        updateRegEmailPreview('Домен ' + domPart + ' не поддерживается — выберите домен Mail.ru справа');
-        return;
-      }
-    }
     const sanitized = raw.replace(/\s+/g, '');
     if (sanitized !== raw) inp.value = sanitized;
+    const atIdx = sanitized.indexOf('@');
+    if (atIdx !== -1) {
+      const localPart = sanitized.slice(0, atIdx);
+      const domPart = ('@' + sanitized.slice(atIdx + 1)).toLowerCase();
+      if (REG_ALLOWED_DOMAINS.includes(domPart)) {
+        inp.value = localPart;
+        window.selectRegEmailDomain(domPart);
+        return;
+      }
+      closeRegDomainMenu();
+      updateRegEmailPreview('');
+      return;
+    }
     updateRegEmailPreview('');
   };
 
   function buildRegFullEmail() {
-    const local = (($('reg-email-local') && $('reg-email-local').value) || '').trim().toLowerCase();
+    const rawVal = (($('reg-email-local') && $('reg-email-local').value) || '').trim().toLowerCase();
+    if (!rawVal) return '';
+    if (rawVal.indexOf('@') !== -1) return rawVal;
     const domain = (($('reg-email-domain') && $('reg-email-domain').value) || '@mail.ru').trim().toLowerCase();
-    return local ? (local + domain) : '';
+    return rawVal + domain;
   }
+
+  let cachedVkProfiles = [];
+
+  function syncVkFormModeForHandle() {
+    const raw = ($('vk-profile-input') && $('vk-profile-input').value) || '';
+    const norm = window.VL_API && typeof window.VL_API.normalizeVkHandle === 'function'
+      ? window.VL_API.normalizeVkHandle(raw)
+      : '';
+    const matched = norm ? cachedVkProfiles.find(function (p) { return p.vkId === norm; }) : null;
+    if ($('vk-name-field-wrap')) $('vk-name-field-wrap').classList.toggle('hidden', Boolean(matched));
+    if ($('vk-consents-wrap')) $('vk-consents-wrap').classList.toggle('hidden', Boolean(matched));
+    if ($('vk-submit-label')) {
+      $('vk-submit-label').textContent = matched
+        ? ('Войти как ' + matched.name)
+        : 'Продолжить через ВКонтакте';
+    }
+  }
+
+  window.handleVkProfileInput = function () {
+    const errEl = $('auth-vk-error');
+    if (errEl) errEl.classList.add('hidden');
+    syncVkFormModeForHandle();
+  };
+
+  window.syncVkConsentUI = function () {
+    const pd = $('vk-consent-pd');
+    const age = $('vk-consent-age');
+    if ($('vk-consent-pd-label')) $('vk-consent-pd-label').classList.toggle('is-invalid', false);
+    if ($('vk-consent-age-label')) $('vk-consent-age-label').classList.toggle('is-invalid', false);
+    if (pd && pd.checked && age && age.checked) {
+      const errEl = $('auth-vk-error');
+      if (errEl && errEl.textContent.indexOf('18+') !== -1) errEl.classList.add('hidden');
+    }
+  };
+
+  window.quickLoginVkProfile = async function (vkId) {
+    const errEl = $('auth-vk-error');
+    if (errEl) errEl.classList.add('hidden');
+    try {
+      await request('/api/auth/vk', {
+        method: 'POST',
+        body: { vkId: vkId }
+      });
+      window.closeAuthModal();
+      await refreshBootstrap();
+      handleRoute();
+      window.VL_API.showToast('Вы вошли через ВКонтакте');
+    } catch (err) {
+      if (errEl) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
+    }
+  };
+
+  window.openVkAuthMode = async function () {
+    if ($('vk-consent-pd')) $('vk-consent-pd').checked = false;
+    if ($('vk-consent-age')) $('vk-consent-age').checked = false;
+    if ($('vk-consent-promo')) $('vk-consent-promo').checked = false;
+    if ($('vk-consent-pd-label')) $('vk-consent-pd-label').classList.remove('is-invalid');
+    if ($('vk-consent-age-label')) $('vk-consent-age-label').classList.remove('is-invalid');
+    if ($('auth-vk-error')) $('auth-vk-error').classList.add('hidden');
+    window.setAuthModalMode('vk');
+    try {
+      const res = await request('/api/auth/vk/profiles');
+      cachedVkProfiles = (res && Array.isArray(res.profiles)) ? res.profiles : [];
+    } catch (_) {
+      cachedVkProfiles = [];
+    }
+    const wrap = $('vk-saved-accounts-wrap');
+    const list = $('vk-saved-accounts-list');
+    if (wrap && list) {
+      if (cachedVkProfiles.length) {
+        wrap.classList.remove('hidden');
+        list.innerHTML = cachedVkProfiles.map(function (p) {
+          const safeId = escapeHtml(p.vkId).replace(/'/g, '&#39;');
+          const initial = (String(p.name || 'В').trim().charAt(0) || 'В').toUpperCase();
+          return (
+            '<button type="button" onclick="quickLoginVkProfile(\'' + safeId + '\')" class="vl-vk-quick-btn">' +
+              '<span class="flex items-center gap-2.5 min-w-0">' +
+                '<span class="user-avatar-ring w-7 h-7 text-xs">' + (p.avatarUrl ? '<img src="' + escapeHtml(p.avatarUrl) + '" alt="" class="w-full h-full object-cover" />' : escapeHtml(initial)) + '</span>' +
+                '<span class="min-w-0">' +
+                  '<span class="block text-xs font-bold text-main truncate">' + escapeHtml(p.name) + '</span>' +
+                  '<span class="block font-mono text-[11px] text-muted truncate">vk.com/' + escapeHtml(p.vkId) + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="font-mono text-xs font-semibold text-main shrink-0">Войти →</span>' +
+            '</button>'
+          );
+        }).join('');
+      } else {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+      }
+    }
+    syncVkFormModeForHandle();
+  };
+
+  window.handleAuthVk = async function (e) {
+    e.preventDefault();
+    const errEl = $('auth-vk-error');
+    if (errEl) errEl.classList.add('hidden');
+
+    const rawHandle = ($('vk-profile-input') && $('vk-profile-input').value) || '';
+    const norm = window.VL_API && typeof window.VL_API.normalizeVkHandle === 'function'
+      ? window.VL_API.normalizeVkHandle(rawHandle)
+      : '';
+    if (!norm) {
+      if (errEl) {
+        errEl.textContent = 'Укажите корректный ID, короткое имя или ссылку на профиль ВКонтакте';
+        errEl.classList.remove('hidden');
+      }
+      if ($('vk-profile-input')) $('vk-profile-input').focus();
+      return;
+    }
+
+    const isExisting = cachedVkProfiles.some(function (p) { return p.vkId === norm; });
+    const nameVal = (($('vk-name-input') && $('vk-name-input').value) || '').trim();
+    if (!isExisting) {
+      if (nameVal.length < 2) {
+        if (errEl) {
+          errEl.textContent = 'Укажите имя читателя (от 2 символов)';
+          errEl.classList.remove('hidden');
+        }
+        if ($('vk-name-input')) $('vk-name-input').focus();
+        return;
+      }
+      const pdCb = $('vk-consent-pd');
+      const ageCb = $('vk-consent-age');
+      const pdOk = Boolean(pdCb && pdCb.checked);
+      const ageOk = Boolean(ageCb && ageCb.checked);
+      if ($('vk-consent-pd-label')) $('vk-consent-pd-label').classList.toggle('is-invalid', !pdOk);
+      if ($('vk-consent-age-label')) $('vk-consent-age-label').classList.toggle('is-invalid', !ageOk);
+      if (!pdOk || !ageOk) {
+        if (errEl) {
+          errEl.textContent = 'Для регистрации необходимо подтвердить возраст 18+ и дать согласие';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+    }
+
+    try {
+      const res = await request('/api/auth/vk', {
+        method: 'POST',
+        body: {
+          vkId: norm,
+          name: nameVal,
+          consentPersonalData: true,
+          consentAgeAndTerms: true,
+          promoOptIn: Boolean($('vk-consent-promo') && $('vk-consent-promo').checked)
+        }
+      });
+      if ($('vk-profile-input')) $('vk-profile-input').value = '';
+      if ($('vk-name-input')) $('vk-name-input').value = '';
+      window.closeAuthModal();
+      await refreshBootstrap();
+      handleRoute();
+      window.VL_API.showToast(res && res.isNew ? 'Аккаунт ВКонтакте создан! Добро пожаловать' : 'Вы вошли через ВКонтакте');
+    } catch (err) {
+      if (errEl) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
+    }
+  };
 
   document.addEventListener('click', function (e) {
     const combo = $('reg-mail-combo');
