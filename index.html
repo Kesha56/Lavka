@@ -442,6 +442,7 @@ img, video {
   .sm\:p-8 { padding: 2rem; }
   .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
   .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .sm\:py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .sm\:py-16 { padding-top: 4rem; padding-bottom: 4rem; }
   .sm\:py-20 { padding-top: 5rem; padding-bottom: 5rem; }
@@ -4548,6 +4549,605 @@ h3:not(.font-mono) {
   }
 }
 
+
+/* =========================================================================
+   НОВЫЕ РАЗДЕЛЫ: КАЛЕНДАРЬ РЕЛИЗОВ, МОДЕРАЦИЯ, ТЕГИ, ТЕХРАБОТЫ, БЭКАП
+   ========================================================================= */
+
+/* Поверх заглушки техработ всегда можно открыть окно входа */
+#auth-modal {
+  z-index: 66 !important;
+}
+
+/* Недостающие утилиты */
+.cursor-pointer { cursor: pointer; }
+.group:hover .group-hover\:underline { text-decoration-line: underline; }
+.max-h-\[520px\] { max-height: 520px; }
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+
+/* =========================================================================
+   ОБНОВЛЁННОЕ МОБИЛЬНОЕ МЕНЮ (SAGE & ROSE / MIDNIGHT MAGIC)
+   ========================================================================= */
+.mobile-menu-drawer {
+  background-color: var(--bg-page);
+  padding: 0 !important;
+  overscroll-behavior: contain;
+}
+.mobile-menu-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  background-color: var(--bg-section);
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.mobile-menu-close-btn:hover {
+  background-color: var(--rose-light);
+  border-color: var(--rose-main);
+}
+[data-theme="dark"] .mobile-menu-close-btn:hover {
+  background-color: var(--bg-sage);
+  border-color: var(--accent);
+}
+.mobile-menu-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem 1.1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.mobile-menu-user-card {
+  border-radius: 1.35rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 6px 18px -12px var(--card-shadow-hover);
+}
+.mobile-menu-search-card {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.36rem 0.32rem 0.95rem;
+  border-radius: 9999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.mobile-menu-search-card:focus-within {
+  border-color: var(--rose-main);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+[data-theme="dark"] .mobile-menu-search-card:focus-within {
+  border-color: var(--accent);
+}
+.mobile-menu-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  font-size: 16px;
+  padding: 0.35rem 0;
+  outline: none;
+}
+.mobile-menu-search-input::placeholder {
+  color: var(--text-muted);
+}
+.mobile-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.mobile-menu-group-card {
+  border-radius: 1.35rem;
+  background-color: var(--bg-section);
+  border: 1px solid var(--border);
+  padding: 0.42rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-theme="dark"] .mobile-menu-group-card {
+  background-color: var(--bg-section);
+}
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.82rem;
+  border-radius: 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+}
+.mobile-nav-link:hover {
+  background-color: var(--bg-card);
+}
+.mobile-nav-link-left {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  min-width: 0;
+}
+.mobile-nav-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  color: var(--rose-deep);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .mobile-nav-icon-box {
+  background-color: var(--bg-card);
+  color: var(--moon-blue);
+}
+.mobile-nav-icon-box svg {
+  width: 17px;
+  height: 17px;
+}
+.mobile-nav-link.is-active-nav,
+.mobile-nav-link[aria-current="page"] {
+  background-color: var(--rose-light);
+  border-color: var(--rose-main);
+  color: var(--text-main);
+  font-weight: 700;
+  box-shadow: 0 6px 14px -10px var(--btn-shadow);
+}
+[data-theme="dark"] .mobile-nav-link.is-active-nav,
+[data-theme="dark"] .mobile-nav-link[aria-current="page"] {
+  background-color: var(--bg-card);
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+.mobile-nav-link.is-active-nav .mobile-nav-icon-box,
+.mobile-nav-link[aria-current="page"] .mobile-nav-icon-box {
+  background-color: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+.mobile-nav-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.16rem 0.56rem;
+  border-radius: 9999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.mobile-nav-link.is-active-nav .mobile-nav-pill,
+.mobile-nav-link[aria-current="page"] .mobile-nav-pill {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: transparent;
+  color: var(--rose-deep);
+}
+[data-theme="dark"] .mobile-nav-link.is-active-nav .mobile-nav-pill,
+[data-theme="dark"] .mobile-nav-link[aria-current="page"] .mobile-nav-pill {
+  background-color: rgba(113, 149, 213, 0.24);
+  color: var(--moon-blue);
+}
+.mobile-nav-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+.mobile-menu-footer {
+  padding: 0.9rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
+  background-color: var(--bg-section);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.mobile-theme-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.mobile-theme-toggle-btn:hover {
+  border-color: var(--rose-main);
+}
+[data-theme="dark"] .mobile-theme-toggle-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Кнопка жалобы под комментарием */
+.comment-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: color 0.16s ease;
+}
+.comment-report-btn:hover {
+  color: var(--rose-deep);
+}
+[data-theme="dark"] .comment-report-btn:hover {
+  color: var(--gold);
+}
+
+/* Массовые действия с главами (админ-панель) */
+.bulk-chapters-bar {
+  border-radius: 1.25rem;
+  background-color: var(--bg-section);
+  border: 1.5px solid var(--rose-main);
+  padding: 0.9rem 1rem;
+  box-shadow: 0 10px 24px -14px var(--btn-shadow);
+  animation: pageFadeIn 0.18s ease;
+}
+[data-theme="dark"] .bulk-chapters-bar {
+  background-color: var(--bg-page);
+  border-color: var(--accent);
+}
+.bulk-ch-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.bulk-ch-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--rose-deep);
+  cursor: pointer;
+}
+[data-theme="dark"] .bulk-ch-check input {
+  accent-color: var(--accent);
+}
+
+/* Карточки модерации и жалоб */
+.mod-item-card {
+  border-radius: 1.25rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  padding: 1rem 1.15rem;
+  transition: border-color 0.18s ease;
+}
+[data-theme="dark"] .mod-item-card {
+  background-color: rgba(11, 13, 26, 0.42);
+}
+.mod-item-card.is-open-report {
+  border-color: var(--rose-main);
+  border-left: 4px solid var(--rose-deep);
+}
+[data-theme="dark"] .mod-item-card.is-open-report {
+  border-color: rgba(216, 193, 140, 0.55);
+  border-left-color: var(--gold);
+}
+.mod-quote-box {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.85rem;
+  background-color: var(--bg-section);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .mod-quote-box {
+  background-color: var(--bg-card);
+}
+
+/* Редактор жанров и тегов */
+.taxonomy-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.95rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .taxonomy-item-row {
+  background-color: rgba(11, 13, 26, 0.42);
+}
+
+/* =========================================================================
+   КАЛЕНДАРЬ РЕЛИЗОВ В ЛИЧНОМ КАБИНЕТЕ (НЕДЕЛЯ, КОЛЛЕКЦИЯ ПОЛЬЗОВАТЕЛЯ)
+   ========================================================================= */
+.release-cal-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem 1.6rem;
+}
+.release-cal-week-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .release-cal-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .release-cal-week-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.release-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-radius: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.15rem 1.2rem;
+  min-width: 0;
+  transition: border-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+.release-day-card.has-events {
+  border-color: var(--rose-main);
+  box-shadow: 0 8px 24px -16px var(--btn-shadow);
+}
+[data-theme="dark"] .release-day-card.has-events {
+  border-color: rgba(216, 193, 140, 0.55);
+}
+.release-day-card.is-today {
+  background-color: var(--bg-section);
+  border-width: 1.5px;
+  border-color: var(--rose-deep);
+}
+[data-theme="dark"] .release-day-card.is-today {
+  background-color: var(--bg-card);
+  border-color: var(--gold);
+}
+.release-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+.release-day-weekday {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+.release-day-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.release-day-today-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.58rem;
+  border-radius: 9999px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.release-event-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: 1.1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.release-event-card:hover {
+  border-color: var(--rose-main);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .release-event-card {
+  background-color: rgba(11, 13, 26, 0.5);
+}
+[data-theme="dark"] .release-event-card:hover {
+  border-color: var(--accent);
+}
+.release-event-thumb {
+  width: 44px;
+  height: 58px;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--rose-deep);
+}
+[data-theme="dark"] .release-event-thumb {
+  color: var(--gold);
+}
+.release-event-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.release-day-empty {
+  padding: 1rem 0.75rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--border);
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================================
+   РЕЖИМ ТЕХНИЧЕСКИХ РАБОТ (АДМИН-ПЛАШКА И ЗАГЛУШКА ДЛЯ ЧИТАТЕЛЕЙ)
+   ========================================================================= */
+.maintenance-admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.6rem 1.25rem;
+  background-color: var(--rose-light);
+  border-bottom: 1px solid var(--rose-deep);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+[data-theme="dark"] .maintenance-admin-bar {
+  background-color: rgba(216, 193, 140, 0.16);
+  border-bottom-color: rgba(216, 193, 140, 0.5);
+  color: var(--gold);
+}
+.maintenance-admin-bar.hidden {
+  display: none;
+}
+
+.maintenance-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: var(--bg-page);
+  overflow-y: auto;
+}
+.maintenance-screen.is-open {
+  display: flex;
+  animation: pageFadeIn 0.22s ease;
+}
+.maintenance-screen-card {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 2rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rose-main);
+  padding: 2rem 1.6rem;
+  text-align: center;
+  box-shadow: 0 24px 60px -24px var(--card-shadow-hover);
+  margin: auto;
+}
+@media (min-width: 640px) {
+  .maintenance-screen-card {
+    padding: 2.75rem 2.5rem;
+  }
+}
+[data-theme="dark"] .maintenance-screen-card {
+  border-color: rgba(216, 193, 140, 0.45);
+}
+.maintenance-moon-ornament {
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--rose-light);
+  border: 1.5px solid var(--rose-main);
+  color: var(--rose-deep);
+}
+[data-theme="dark"] .maintenance-moon-ornament {
+  background-color: rgba(216, 193, 140, 0.14);
+  border-color: rgba(216, 193, 140, 0.55);
+  color: var(--gold);
+}
+
+/* Резервное копирование */
+.backup-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+@media (min-width: 640px) {
+  .backup-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.backup-stat-tile {
+  padding: 0.85rem 0.95rem;
+  border-radius: 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .backup-stat-tile {
+  background-color: rgba(11, 13, 26, 0.42);
+}
+
+@media (max-width: 639.98px) {
+  .release-cal-hero {
+    padding: 1.15rem 1.05rem;
+    border-radius: 1.35rem;
+  }
+  .release-day-card {
+    padding: 1rem;
+  }
+  .bulk-chapters-bar {
+    padding: 0.8rem;
+  }
+  .maintenance-screen-card {
+    padding: 1.55rem 1.2rem;
+    border-radius: 1.5rem;
+  }
+  #report-comment-modal > .editorial-surface {
+    padding: 1.25rem 1.1rem;
+    max-height: 90dvh;
+    border-radius: 1.35rem;
+  }
+}
+
 /* Скелетон-размеры */
 .w-1\/2 { width: 50%; }
 .w-2\/3 { width: 66.666667%; }
@@ -4569,6 +5169,7 @@ h3:not(.font-mono) {
   <!-- Скрытые input для загрузки изображений (одиночная и множественная) -->
   <input id="global-image-file-input" type="file" accept="image/png, image/jpeg, image/webp, image/gif" class="hidden" aria-hidden="true" />
   <input id="global-multi-image-file-input" type="file" accept="image/png, image/jpeg, image/webp, image/gif" multiple class="hidden" aria-hidden="true" />
+  <input id="admin-backup-file-input" type="file" accept="application/json,.json" class="hidden" aria-hidden="true" />
 
   <!-- =======================================================================
        ФИКСИРОВАННАЯ ШАПКА (ОРИГИНАЛЬНЫЙ ДИЗАЙН)
@@ -4581,7 +5182,7 @@ h3:not(.font-mono) {
           <img id="brand-logo-dark" src="logo-dark.png" alt="" width="44" height="44" class="brand-logo-img brand-logo-img--dark" decoding="async" onerror="this.style.display='none'" />
         </span>
         <span data-brand-name class="brand-title-fx font-mono font-semibold text-base sm:text-xl tracking-tight">Ведьмина лавка</span>
-        <span class="brand-hover-tip" role="tooltip">Главы выходят быстрее, чем в ТГ и ВК</span>
+        <span id="brand-hover-tip" class="brand-hover-tip" role="tooltip">Главы выходят быстрее, чем в ТГ и ВК</span>
       </a>
 
       <form id="header-search-form" onsubmit="handleHeaderSearchSubmit(event)" class="flex-1 max-w-2xl" role="search">
@@ -4672,47 +5273,160 @@ h3:not(.font-mono) {
   </header>
 
   <!-- ПОЛНОЭКРАННОЕ МОБИЛЬНОЕ МЕНЮ -->
-  <div id="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Мобильное меню" class="fixed inset-0 z-50 hidden bg-page text-main flex-col justify-between p-6 overflow-y-auto">
-    <div class="flex items-center justify-between pb-4 border-b border-line">
-      <a href="#home" data-route="home" onclick="toggleMobileMenu(false)" class="brand-link">
+  <div id="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Мобильное меню" class="mobile-menu-drawer fixed inset-0 z-50 hidden text-main flex-col">
+    <div class="mobile-menu-header">
+      <a href="#home" data-route="home" onclick="toggleMobileMenu(false)" class="brand-link min-w-0">
         <span class="brand-logo-badge">
           <img src="image_a9e0b1.jpg" alt="" width="44" height="44" loading="lazy" class="brand-logo-img brand-logo-img--light" decoding="async" onerror="this.style.display='none'" />
           <img src="logo-dark.png" alt="" width="44" height="44" loading="lazy" class="brand-logo-img brand-logo-img--dark" decoding="async" onerror="this.style.display='none'" />
         </span>
-        <span data-brand-name class="brand-title-fx font-mono font-semibold text-lg">Ведьмина лавка</span>
+        <span class="min-w-0">
+          <span data-brand-name class="brand-title-fx font-semibold text-base block truncate">Ведьмина лавка</span>
+          <span class="font-mono text-[11px] text-muted block truncate">Магическая библиотека</span>
+        </span>
       </a>
-      <button type="button" onclick="toggleMobileMenu(false)" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">Закрыть</button>
+      <button type="button" onclick="toggleMobileMenu(false)" aria-label="Закрыть меню" class="mobile-menu-close-btn">✕</button>
     </div>
 
-    <form onsubmit="handleMobileMenuSearchSubmit(event)" class="mt-5" role="search">
-      <div class="relative">
-        <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="mobile-menu-body">
+      <div id="mobile-menu-user-card" class="mobile-menu-user-card"></div>
+
+      <form onsubmit="handleMobileMenuSearchSubmit(event)" class="mobile-menu-search-card" role="search">
+        <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M21 21l-4.35-4.35"></path>
         </svg>
         <input
           id="mobile-menu-search-input"
           type="search"
-          placeholder="Поиск новеллы..."
+          placeholder="Найти новеллу..."
           aria-label="Поиск новеллы"
-          class="editorial-input w-full rounded-full pl-11 pr-4 py-2.5 text-sm"
+          class="mobile-menu-search-input"
         />
-      </div>
-    </form>
+        <button type="submit" class="px-4 py-2 rounded-full bg-btn text-btntext text-xs font-semibold shrink-0">Найти</button>
+      </form>
 
-    <nav class="flex flex-col gap-1.5 my-5" aria-label="Мобильная навигация">
-      <a href="#home" data-route="home" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Главная</span><span class="font-mono text-xs">01</span></a>
-      <a href="#catalog" data-route="catalog" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Каталог (<span id="mobile-catalog-count">0</span>)</span><span class="font-mono text-xs">02</span></a>
-      <a href="#profile?tab=collection" data-route="collection" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Моя коллекция (<span id="mobile-lib-count">0</span>)</span><span class="font-mono text-xs">03</span></a>
-      <a href="#profile?tab=history" data-route="history" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>История чтения</span><span class="font-mono text-xs">04</span></a>
-      <a href="#profile?tab=profile" data-route="profile" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Личный кабинет</span><span class="font-mono text-xs">05</span></a>
-      <a href="#profile?tab=subscription" data-route="subscription" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Абонемент</span><span class="font-mono text-xs">06</span></a>
-      <a id="mobile-admin-link" href="#admin" data-route="admin" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Админ-панель</span><span class="font-mono text-xs">ADM</span></a>
-      <a id="mobile-stats-link" href="#stats" data-route="stats" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Статистика сайта</span><span class="font-mono text-xs">STAT</span></a>
-    </nav>
+      <nav class="space-y-4" aria-label="Мобильная навигация">
+        <div class="mobile-menu-group">
+          <div class="section-eyebrow font-mono text-[11px] uppercase tracking-wider text-muted px-1">Библиотека</div>
+          <div class="mobile-menu-group-card">
+            <a href="#home" data-route="home" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6"></path></svg>
+                </span>
+                <span class="truncate">Главная</span>
+              </span>
+              <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
 
-    <div class="pt-4 border-t border-line flex items-center justify-end gap-2">
-      <button type="button" onclick="toggleTheme()" class="px-4 py-2 rounded-full bg-card border border-line text-xs font-medium text-main hover:bg-sage">Сменить тему</button>
+            <a href="#catalog" data-route="catalog" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A1.5 1.5 0 0 1 5.5 3H8v18H5.5A1.5 1.5 0 0 1 4 19.5z"></path><path d="M8 3h4v18H8z"></path><path d="M12 5l4.2-1.1a1 1 0 0 1 1.2.72L20 19.3a1 1 0 0 1-.72 1.2L15 21.5 12 5z"></path></svg>
+                </span>
+                <span class="truncate">Книжные полки</span>
+              </span>
+              <span id="mobile-catalog-count" class="mobile-nav-pill">0</span>
+            </a>
+
+            <a href="#profile?tab=collection" data-route="collection" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <span class="truncate">Моя коллекция</span>
+              </span>
+              <span id="mobile-lib-count" class="mobile-nav-pill">0</span>
+            </a>
+
+            <a href="#profile?tab=calendar" data-route="calendar" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+                </span>
+                <span class="truncate">Календарь релизов</span>
+              </span>
+              <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
+
+            <a href="#profile?tab=history" data-route="history" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"></path><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"></path></svg>
+                </span>
+                <span class="truncate">История чтения</span>
+              </span>
+              <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="mobile-menu-group">
+          <div class="section-eyebrow font-mono text-[11px] uppercase tracking-wider text-muted px-1">Кабинет</div>
+          <div class="mobile-menu-group-card">
+            <a href="#profile?tab=profile" data-route="profile" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg>
+                </span>
+                <span class="truncate">Мой профиль</span>
+              </span>
+              <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
+
+            <a href="#profile?tab=subscription" data-route="subscription" onclick="toggleMobileMenu(false)" class="mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"></path></svg>
+                </span>
+                <span class="truncate">Абонемент</span>
+              </span>
+              <svg class="mobile-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div id="mobile-admin-section" class="hidden mobile-menu-group">
+          <div class="section-eyebrow font-mono text-[11px] uppercase tracking-wider text-muted px-1">Управление</div>
+          <div class="mobile-menu-group-card">
+            <a id="mobile-admin-link" href="#admin" data-route="admin" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </span>
+                <span class="truncate">Админ-панель</span>
+              </span>
+              <span class="mobile-nav-pill">ADM</span>
+            </a>
+
+            <a id="mobile-stats-link" href="#stats" data-route="stats" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link">
+              <span class="mobile-nav-link-left">
+                <span class="mobile-nav-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20v-4"></path></svg>
+                </span>
+                <span class="truncate">Статистика сайта</span>
+              </span>
+              <span class="mobile-nav-pill">STAT</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="mobile-menu-footer">
+      <button type="button" onclick="toggleMobileMenu(false); continueLastReading();" class="w-full py-2.5 px-4 rounded-full bg-btn text-btntext text-sm font-semibold inline-flex items-center justify-center gap-2">
+        <span>Продолжить чтение</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <button type="button" onclick="toggleTheme()" class="mobile-theme-toggle-btn">
+        <span class="inline-flex items-center gap-2.5 min-w-0">
+          <svg id="mobile-theme-icon-moon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="mobile-theme-icon-sun" class="w-4 h-4 shrink-0 hidden text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <span id="mobile-theme-label" class="truncate">Светлая тема</span>
+        </span>
+        <span class="font-mono text-xs text-muted shrink-0">Сменить</span>
+      </button>
     </div>
   </div>
 
@@ -4828,6 +5542,18 @@ h3:not(.font-mono) {
 
     <!-- ОСНОВНАЯ ЧАСТЬ -->
     <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Плашка режима техработ (видна только администраторам) -->
+      <div id="maintenance-admin-bar" class="maintenance-admin-bar hidden" role="status">
+        <div class="flex items-center gap-2 min-w-0">
+          <span aria-hidden="true">⚠</span>
+          <span class="truncate">Активен режим технических работ — читатели сейчас видят заглушку</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openAdminSystemFromBar()" class="px-3 py-1 rounded-full bg-card border border-line text-xs font-semibold text-main hover:bg-soft">Настройки</button>
+          <button type="button" onclick="quickDisableMaintenance()" class="px-3.5 py-1 rounded-full bg-btn text-btntext text-xs font-semibold">Отключить</button>
+        </div>
+      </div>
+
       <!-- Бегущая строка объявлений (управляется из админки) -->
       <div id="announcement-bar" class="announcement-bar hidden" role="status" aria-live="polite">
         <div id="announcement-track" class="announcement-track font-mono text-xs font-medium"></div>
@@ -4855,10 +5581,10 @@ h3:not(.font-mono) {
                   </p>
                   <div class="flex flex-wrap items-center gap-3.5 pt-3">
                     <a href="#catalog" class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-btn text-btntext font-semibold text-sm sm:text-base">
-                      <span>Книжные полки</span><span class="arrow-shift" aria-hidden="true">→</span>
+                      <span id="hero-btn-catalog-label">Книжные полки</span><span class="arrow-shift" aria-hidden="true">→</span>
                     </a>
                     <button type="button" onclick="continueLastReading()" class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-card border border-line text-main font-semibold text-sm sm:text-base hover:bg-soft">
-                      <span>Продолжить чтение</span><span class="arrow-shift-up" aria-hidden="true">↗</span>
+                      <span id="hero-btn-continue-label">Продолжить чтение</span><span class="arrow-shift-up" aria-hidden="true">↗</span>
                     </button>
                   </div>
                 </div>
@@ -5092,6 +5818,7 @@ h3:not(.font-mono) {
               <div id="cabinet-tabs-host" class="admin-tabs-bar" role="tablist" aria-label="Разделы личного кабинета">
                 <button type="button" data-cab-tab="profile" onclick="switchCabinetTab('profile')" class="admin-tab-btn is-active">Мой профиль</button>
                 <button type="button" data-cab-tab="collection" onclick="switchCabinetTab('collection')" class="admin-tab-btn">Моя коллекция</button>
+                <button type="button" data-cab-tab="calendar" onclick="switchCabinetTab('calendar')" class="admin-tab-btn">Календарь релизов</button>
                 <button type="button" data-cab-tab="history" onclick="switchCabinetTab('history')" class="admin-tab-btn">История чтения</button>
                 <button type="button" data-cab-tab="continue" onclick="switchCabinetTab('continue')" class="admin-tab-btn">Продолжить чтение</button>
                 <button type="button" data-cab-tab="subscription" onclick="switchCabinetTab('subscription')" class="admin-tab-btn">Абонемент</button>
@@ -5113,11 +5840,14 @@ h3:not(.font-mono) {
               <div id="admin-tabs-host" class="admin-tabs-bar" role="tablist" aria-label="Разделы админ-панели">
                 <button type="button" data-adm-tab="novels" onclick="switchAdminSection('novels')" class="admin-tab-btn is-active">Новеллы и обложки</button>
                 <button type="button" data-adm-tab="chapters" onclick="switchAdminSection('chapters')" class="admin-tab-btn">Главы и доступ</button>
+                <button type="button" data-adm-tab="moderation" onclick="switchAdminSection('moderation')" class="admin-tab-btn">Модерация и рассылки <span id="admin-reports-tab-badge" class="admin-tab-badge font-mono hidden">0</span></button>
+                <button type="button" data-adm-tab="taxonomy" onclick="switchAdminSection('taxonomy')" class="admin-tab-btn">Жанры</button>
                 <button type="button" data-adm-tab="users" onclick="switchAdminSection('users')" class="admin-tab-btn">Пользователи</button>
                 <button type="button" data-adm-tab="plan" onclick="switchAdminSection('plan')" class="admin-tab-btn">Абонемент</button>
-                <button type="button" data-adm-tab="home" onclick="switchAdminSection('home')" class="admin-tab-btn">Главная</button>
+                <button type="button" data-adm-tab="home" onclick="switchAdminSection('home')" class="admin-tab-btn">Главная и интерфейс</button>
                 <button type="button" data-adm-tab="announcement" onclick="switchAdminSection('announcement')" class="admin-tab-btn">Объявления</button>
                 <button type="button" data-adm-tab="legal" onclick="switchAdminSection('legal')" class="admin-tab-btn">Документы и контакты</button>
+                <button type="button" data-adm-tab="system" onclick="switchAdminSection('system')" class="admin-tab-btn">Система и бэкап</button>
               </div>
             </div>
 
@@ -5212,7 +5942,7 @@ h3:not(.font-mono) {
                   </span>
                   <span data-brand-name class="brand-title-fx font-mono font-semibold text-base">Ведьмина лавка</span>
                 </a>
-                <p class="text-xs text-muted">Уютная магическая библиотека переводов новелл · 2026</p>
+                <p id="footer-tagline" class="text-xs text-muted">Уютная магическая библиотека переводов новелл · 2026</p>
               </div>
 
               <nav class="flex flex-wrap items-center gap-4 text-sm text-muted" aria-label="Навигация в подвале">
@@ -5238,7 +5968,7 @@ h3:not(.font-mono) {
             <!-- Блок 2: Социальные сети -->
             <div class="space-y-3">
               <div class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">Мы в соцсетях</div>
-              <div class="flex flex-wrap gap-2.5">
+              <div id="footer-socials-host" class="flex flex-wrap gap-2.5">
                 <a href="https://boosty.to/56780-0" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
                   <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M13 2L4.5 13.5h6L9 22l10.5-12h-6L13 2z"></path>
@@ -5640,6 +6370,81 @@ h3:not(.font-mono) {
       </div>
     </div>
   </aside>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЖАЛОБЫ НА КОММЕНТАРИЙ -->
+  <div id="report-comment-modal" class="priority-modal-backdrop fixed inset-0 hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="editorial-surface w-full max-w-md rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-5 my-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="report-modal-title" class="text-lg font-bold text-main">Пожаловаться на комментарий</h2>
+        <button type="button" onclick="closeReportCommentModal()" aria-label="Закрыть окно жалобы" class="font-mono text-xs px-2.5 py-1 rounded-full bg-soft text-muted hover:text-main">✕</button>
+      </div>
+      <div id="report-target-preview" class="mod-quote-box text-xs"></div>
+      <form onsubmit="submitReportComment(event)" class="space-y-4">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-main">Выберите причину</div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="vl-consent-label items-center">
+              <input type="radio" name="report-reason" value="СПОЙЛЕР" checked />
+              <span class="text-xs font-semibold text-main">Спойлер</span>
+            </label>
+            <label class="vl-consent-label items-center">
+              <input type="radio" name="report-reason" value="СПАМ" />
+              <span class="text-xs font-semibold text-main">Спам / реклама</span>
+            </label>
+            <label class="vl-consent-label items-center">
+              <input type="radio" name="report-reason" value="ОСКОРБЛЕНИЯ" />
+              <span class="text-xs font-semibold text-main">Оскорбления</span>
+            </label>
+            <label class="vl-consent-label items-center">
+              <input type="radio" name="report-reason" value="НАРУШЕНИЕ_ПРАВИЛ" />
+              <span class="text-xs font-semibold text-main">Другое нарушение</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label for="report-details" class="block text-xs font-semibold text-main mb-1">Пояснение (необязательно)</label>
+          <textarea id="report-details" rows="2" maxlength="300" placeholder="Кратко опишите проблему для модератора..." class="editorial-input w-full rounded-xl p-3 text-sm resize-y"></textarea>
+        </div>
+        <p id="report-modal-err" class="hidden text-xs text-red-500 font-medium"></p>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeReportCommentModal()" class="px-4 py-2.5 rounded-full bg-soft border border-line text-xs font-semibold text-main">Отмена</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold">Отправить жалобу</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ПОЛНОЭКРАННАЯ ЗАГЛУШКА РЕЖИМА ТЕХНИЧЕСКИХ РАБОТ (ДЛЯ ЧИТАТЕЛЕЙ И ГОСТЕЙ) -->
+  <div id="maintenance-screen" class="maintenance-screen" role="dialog" aria-modal="true" aria-labelledby="maintenance-screen-title">
+    <div class="maintenance-screen-card space-y-6">
+      <div class="flex items-center justify-center gap-3">
+        <span class="brand-logo-badge" aria-hidden="true">
+          <img src="image_a9e0b1.jpg" alt="" width="44" height="44" class="brand-logo-img brand-logo-img--light" decoding="async" onerror="this.style.display='none'" />
+          <img src="logo-dark.png" alt="" width="44" height="44" class="brand-logo-img brand-logo-img--dark" decoding="async" onerror="this.style.display='none'" />
+        </span>
+        <span data-brand-name class="brand-title-fx font-mono font-semibold text-lg">Ведьмина лавка</span>
+      </div>
+
+      <div class="maintenance-moon-ornament" aria-hidden="true">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+      </div>
+
+      <div class="space-y-3">
+        <div class="section-eyebrow font-mono text-xs uppercase tracking-widest text-muted justify-center">Технические работы</div>
+        <h1 id="maintenance-screen-title" class="text-2xl sm:text-4xl font-extrabold heading-tight text-main">Идёт обновление библиотеки</h1>
+        <p id="maintenance-screen-message" class="text-sm sm:text-base text-muted leading-relaxed max-w-lg mx-auto">Мы аккуратно расставляем новые тома и улучшаем «Ведьмину лавку». Совсем скоро сайт снова откроется для чтения!</p>
+        <div id="maintenance-screen-eta" class="hidden pt-1"></div>
+      </div>
+
+      <div id="maintenance-screen-socials" class="flex flex-wrap items-center justify-center gap-2.5 pt-1"></div>
+
+      <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs">
+        <button type="button" onclick="toggleTheme()" class="px-4 py-2 rounded-full bg-soft border border-line font-semibold text-main hover:bg-sage">Сменить тему</button>
+        <a id="maintenance-support-link" href="mailto:support@vedminalavka.ru" class="footer-mail-link">support@vedminalavka.ru</a>
+        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-full bg-page border border-line font-mono text-xs text-muted hover:text-main">Вход для администрации</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ПОЛНОРАЗМЕРНЫЙ ПРОСМОТР ИЛЛЮСТРАЦИЙ (LIGHTBOX) -->
   <div id="illustration-lightbox" class="vl-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр иллюстрации">
@@ -6408,6 +7213,48 @@ const ALL_GENRES = [
     'Контрактный брак'
   ];
 
+  const DEFAULT_TAGS = [
+    'Сильная героиня',
+    'Слоубёрн',
+    'Хэппи-энд',
+    'Злодейка',
+    'Магия и алхимия',
+    'Дворцовые интриги',
+    'Месть',
+    'Брак по расчёту',
+    'Тайны прошлого',
+    'Тёмный герой',
+    'Вторая жизнь',
+    'Юмор'
+  ];
+
+  const DEFAULT_INTERFACE_TEXTS = {
+    brandTooltip: 'Главы выходят быстрее, чем в ТГ и ВК',
+    footerTagline: 'Уютная магическая библиотека переводов новелл · 2026',
+    heroCatalogBtn: 'Книжные полки',
+    heroContinueBtn: 'Продолжить чтение'
+  };
+
+  const DEFAULT_SOCIAL_LINKS = {
+    boosty: 'https://boosty.to/56780-0',
+    vk: 'https://vk.ru/club206402914',
+    telegram: 'https://t.me/forwhat2024'
+  };
+
+  const DEFAULT_MAINTENANCE = {
+    enabled: false,
+    title: 'Идёт обновление библиотеки',
+    message: 'Мы аккуратно расставляем новые тома и улучшаем «Ведьмину лавку». Совсем скоро сайт снова откроется для чтения!',
+    etaText: ''
+  };
+
+  const REPORT_REASON_LABELS = {
+    'СПОЙЛЕР': 'Спойлер',
+    'СПАМ': 'Спам / реклама',
+    'ОСКОРБЛЕНИЯ': 'Оскорбления',
+    'НАРУШЕНИЕ_ПРАВИЛ': 'Нарушение правил'
+  };
+
   const FORMAT_LABELS = {
     SHORT: 'Короткий роман',
     LONG: 'Длинный роман'
@@ -6685,6 +7532,7 @@ const ALL_GENRES = [
         author: 'Редакция «Ведьминой лавки»',
         description: 'Перевод новеллы «' + item.title + '» в жанре «' + item.genre + '». Вы можете редактировать описание, обложку и главы в админ-панели.',
         genres: [item.genre],
+        tags: [],
         format: idx % 3 === 0 ? 'SHORT' : 'LONG',
         status: item.status,
         coverUrl: '',
@@ -6726,6 +7574,13 @@ const ALL_GENRES = [
       settings: {
         supportEmail: DEFAULT_SUPPORT_EMAIL,
         legalDocs: cloneDefaultLegalDocs(),
+        taxonomy: {
+          genres: ALL_GENRES.slice(),
+          tags: DEFAULT_TAGS.slice()
+        },
+        interfaceTexts: Object.assign({}, DEFAULT_INTERFACE_TEXTS),
+        socialLinks: Object.assign({}, DEFAULT_SOCIAL_LINKS),
+        maintenance: Object.assign({}, DEFAULT_MAINTENANCE),
         announcement: {
           enabled: true,
           text: 'Добро пожаловать в «Ведьмину лавку» · Новые главы публикуются по расписанию переводов · Оплата абонемента доступна по СБП и карте'
@@ -6781,6 +7636,8 @@ const ALL_GENRES = [
       favorites: [],
       comments: [],
       chapterReviews: [],
+      reports: [],
+      broadcasts: [],
       notifications: [],
       progress: [],
       novelReads: [],
@@ -6893,6 +7750,52 @@ const ALL_GENRES = [
     }
     if (!Array.isArray(db.securityLog)) {
       db.securityLog = [];
+      changed = true;
+    }
+    if (!Array.isArray(db.reports)) {
+      db.reports = [];
+      changed = true;
+    }
+    if (!Array.isArray(db.broadcasts)) {
+      db.broadcasts = [];
+      changed = true;
+    }
+    (db.novels || []).forEach(function (n) {
+      if (!Array.isArray(n.tags)) {
+        n.tags = [];
+        changed = true;
+      }
+    });
+    if (!db.settings.taxonomy || typeof db.settings.taxonomy !== 'object') {
+      db.settings.taxonomy = { genres: ALL_GENRES.slice(), tags: DEFAULT_TAGS.slice() };
+      changed = true;
+    } else {
+      if (!Array.isArray(db.settings.taxonomy.genres) || !db.settings.taxonomy.genres.length) {
+        db.settings.taxonomy.genres = ALL_GENRES.slice();
+        changed = true;
+      }
+      if (!Array.isArray(db.settings.taxonomy.tags)) {
+        db.settings.taxonomy.tags = DEFAULT_TAGS.slice();
+        changed = true;
+      }
+    }
+    if (!db.settings.interfaceTexts || typeof db.settings.interfaceTexts !== 'object') {
+      db.settings.interfaceTexts = Object.assign({}, DEFAULT_INTERFACE_TEXTS);
+      changed = true;
+    } else {
+      Object.keys(DEFAULT_INTERFACE_TEXTS).forEach(function (k) {
+        if (db.settings.interfaceTexts[k] === undefined) {
+          db.settings.interfaceTexts[k] = DEFAULT_INTERFACE_TEXTS[k];
+          changed = true;
+        }
+      });
+    }
+    if (!db.settings.socialLinks || typeof db.settings.socialLinks !== 'object') {
+      db.settings.socialLinks = Object.assign({}, DEFAULT_SOCIAL_LINKS);
+      changed = true;
+    }
+    if (!db.settings.maintenance || typeof db.settings.maintenance !== 'object') {
+      db.settings.maintenance = Object.assign({}, DEFAULT_MAINTENANCE);
       changed = true;
     }
     const beforeLen = (db.users || []).length;
@@ -7172,7 +8075,8 @@ const ALL_GENRES = [
       title: n.title,
       author: n.author,
       description: n.description,
-      genres: n.genres,
+      genres: n.genres || [],
+      tags: Array.isArray(n.tags) ? n.tags : [],
       format: fmt,
       formatLabel: FORMAT_LABELS[fmt],
       status: n.status,
@@ -7769,7 +8673,7 @@ const ALL_GENRES = [
       const latestUpdates = db.chapters
         .filter(function (c) { return pubMap.has(c.novelId) && isChapterReleased(c, now); })
         .sort(function (a, b) { return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(); })
-        .slice(0, 12)
+        .slice(0, 5)
         .map(function (c) {
           const n = pubMap.get(c.novelId);
           return {
@@ -7867,7 +8771,10 @@ const ALL_GENRES = [
         popular: popular,
         newest: newest,
         latestUpdates: latestUpdates,
-        nextScheduledAt: nextScheduledAt
+        nextScheduledAt: nextScheduledAt,
+        openReportsCount: (activeMe && activeMe.role === 'ADMIN')
+          ? (db.reports || []).filter(function (r) { return r && r.status === 'OPEN'; }).length
+          : 0
       };
     }
 
@@ -7878,10 +8785,16 @@ const ALL_GENRES = [
       const format = (qs.get('format') || '').trim();
       const status = (qs.get('status') || '').trim();
       const pub = db.novels.filter(function (n) { return n.isPublished; });
-      const genreSet = new Set(ALL_GENRES);
-      pub.forEach(function (n) { (n.genres || []).forEach(function (g) { if (g) genreSet.add(g); }); });
+      const tax = (db.settings && db.settings.taxonomy) || { genres: ALL_GENRES };
+      const genreSet = new Set(Array.isArray(tax.genres) ? tax.genres : ALL_GENRES);
+      pub.forEach(function (n) {
+        (n.genres || []).forEach(function (g) { if (g) genreSet.add(g); });
+      });
       const filtered = pub.filter(function (n) {
-        if (q && n.title.toLowerCase().indexOf(q) === -1) return false;
+        if (q) {
+          const hay = (n.title + ' ' + (n.genres || []).join(' ')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
         if (genre && genre !== 'all' && !(n.genres || []).includes(genre)) return false;
         if (format && format !== 'all' && (n.format || 'LONG') !== format) return false;
         if (status && status !== 'all' && n.status !== status) return false;
@@ -7911,7 +8824,7 @@ const ALL_GENRES = [
           const freeAt = getScheduledFreeAt(c, now);
           return {
             id: c.id, chapterNumber: c.chapterNumber, sortOrder: c.sortOrder, title: c.title,
-            isPaid: effPaid, freeAt: freeAt, canRead: !effPaid || hasAccess,
+            isPaid: effPaid, freeAt: freeAt, canRead: Boolean(me) && (!effPaid || hasAccess), requiresAuth: !me,
             isRead: Boolean(prog && (prog.isCompleted || prog.scrollPercent >= 85)),
             scrollPercent: prog ? prog.scrollPercent : 0, publishedAt: c.publishedAt
           };
@@ -7948,7 +8861,8 @@ const ALL_GENRES = [
       return {
         novel: {
           id: n.id, slug: n.slug, title: n.title, author: n.author, description: n.description,
-          genres: n.genres,
+          genres: n.genres || [],
+          tags: Array.isArray(n.tags) ? n.tags : [],
           format: n.format || 'LONG',
           formatLabel: FORMAT_LABELS[n.format || 'LONG'] || 'Длинный роман',
           status: n.status, statusLabel: STATUS_LABELS[n.status] || 'Выходит',
@@ -8059,11 +8973,32 @@ const ALL_GENRES = [
       const nav = { prevChapterId: idx > 0 ? allCh[idx - 1].id : null, nextChapterId: idx < allCh.length - 1 ? allCh[idx + 1].id : null };
       const effPaid = isChapterEffectivelyPaid(ch, now);
       const freeAt = getScheduledFreeAt(ch, now);
-      const hasAccess = !effPaid || isAdmin || Boolean(me && getActiveSub(db, me.id));
+
+      if (!me) {
+        throw makeErr(401, 'AUTH_REQUIRED', 'Чтение глав доступно только зарегистрированным читателям', {
+          requiresAuth: true,
+          novel: { id: novel.id, slug: novel.slug, title: novel.title },
+          chapter: { id: ch.id, chapterNumber: ch.chapterNumber, title: ch.title, isPaid: effPaid, freeAt: freeAt, index: idx + 1, totalChapters: allCh.length },
+          nav: nav,
+          toc: allCh.map(function (c) { return { id: c.id, chapterNumber: c.chapterNumber, title: c.title, isPaid: isChapterEffectivelyPaid(c, now) }; })
+        });
+      }
+
+      const activeBan = getActiveBan(db, me);
+      if (activeBan) {
+        setSessionUserId('');
+        throw makeErr(403, 'USER_BANNED', 'Ваш аккаунт заблокирован', {
+          reason: activeBan.reason,
+          expiresAt: activeBan.expiresAt,
+          supportEmail: (db.settings && db.settings.supportEmail) || DEFAULT_SUPPORT_EMAIL
+        });
+      }
+
+      const hasAccess = !effPaid || isAdmin || Boolean(getActiveSub(db, me.id));
 
       if (!hasAccess) {
         throw makeErr(403, 'SUBSCRIPTION_REQUIRED', 'Эта глава доступна читателям с активным абонементом', {
-          requiresAuth: !me,
+          requiresAuth: false,
           novel: { id: novel.id, slug: novel.slug, title: novel.title },
           chapter: { id: ch.id, chapterNumber: ch.chapterNumber, title: ch.title, isPaid: true, freeAt: freeAt, index: idx + 1, totalChapters: allCh.length },
           nav: nav,
@@ -8613,6 +9548,8 @@ const ALL_GENRES = [
       needAdmin();
       const rawGenres = Array.isArray(body.genres) ? body.genres : String(body.genres || '').split(',');
       const genres = rawGenres.map(function (g) { return String(g || '').trim(); }).filter(Boolean);
+      const rawTags = Array.isArray(body.tags) ? body.tags : [];
+      const tags = Array.from(new Set(rawTags.map(function (t) { return String(t || '').trim().slice(0, 40); }).filter(Boolean)));
       const fmt = FORMAT_LABELS[body.format] ? body.format : 'LONG';
       let baseSlug = slugify(body.title);
       let uniqueSlug = baseSlug;
@@ -8623,7 +9560,7 @@ const ALL_GENRES = [
       const n = {
         id: 'nov_' + Date.now(), slug: uniqueSlug, title: String(body.title || '').trim(),
         author: String(body.author || 'Автор не указан').trim(), description: String(body.description || '').trim(),
-        genres: genres.length ? genres : ['Романтическое фэнтези'], format: fmt, status: body.status || 'ONGOING',
+        genres: genres.length ? genres : ['Романтическое фэнтези'], tags: tags, format: fmt, status: body.status || 'ONGOING',
         coverUrl: '', coverNsfw: Boolean(body.coverNsfw), illustrations: [], isPublished: body.isPublished !== false, isNew: Boolean(body.isNew), isPopular: Boolean(body.isPopular),
         createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
       };
@@ -8650,6 +9587,10 @@ const ALL_GENRES = [
         if (body.genres !== undefined) {
           const rawGenres = Array.isArray(body.genres) ? body.genres : String(body.genres || '').split(',');
           n.genres = rawGenres.map(function (g) { return String(g || '').trim(); }).filter(Boolean);
+        }
+        if (body.tags !== undefined) {
+          const rawTags = Array.isArray(body.tags) ? body.tags : [];
+          n.tags = Array.from(new Set(rawTags.map(function (t) { return String(t || '').trim().slice(0, 40); }).filter(Boolean)));
         }
         n.updatedAt = new Date().toISOString();
         saveDb(db);
@@ -9075,6 +10016,632 @@ const ALL_GENRES = [
       return { home: resolveSettings(db.settings).home };
     }
 
+    // ---- USER WEEKLY RELEASE CALENDAR (ТОЛЬКО КОЛЛЕКЦИЯ ПОЛЬЗОВАТЕЛЯ, 7 ДНЕЙ) ----
+    if (path === '/api/user/release-calendar' && method === 'GET') {
+      needAuth();
+      const nowMs = Date.now();
+      const favIds = new Set(db.favorites.filter(function (f) { return f.userId === me.id; }).map(function (f) { return f.novelId; }));
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const startMs = todayStart.getTime();
+      const endMs = startMs + 7 * 24 * 3600 * 1000;
+
+      const weekdaysRu = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+      const monthsGenRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+      const pad2 = function (x) { return String(x).padStart(2, '0'); };
+
+      const days = [];
+      for (let d = 0; d < 7; d++) {
+        const dt = new Date(startMs + d * 24 * 3600 * 1000);
+        days.push({
+          dayIndex: d,
+          dateKey: dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()),
+          weekdayLabel: weekdaysRu[dt.getDay()],
+          dateLabel: dt.getDate() + ' ' + monthsGenRu[dt.getMonth()],
+          isToday: d === 0,
+          isTomorrow: d === 1,
+          events: []
+        });
+      }
+      const dayByKey = new Map(days.map(function (d) { return [d.dateKey, d]; }));
+      const toKey = function (dt) {
+        return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+      };
+
+      const pubNovelsMap = new Map(
+        db.novels.filter(function (n) { return n.isPublished && favIds.has(n.id); }).map(function (n) { return [n.id, n]; })
+      );
+
+      let totalEvents = 0;
+      if (pubNovelsMap.size > 0) {
+        (db.chapters || []).forEach(function (ch) {
+          if (!ch || !ch.isPublished || !pubNovelsMap.has(ch.novelId)) return;
+          const nov = pubNovelsMap.get(ch.novelId);
+          const pubTs = ch.publishedAt ? new Date(ch.publishedAt).getTime() : NaN;
+          if (!isNaN(pubTs) && pubTs >= startMs && pubTs < endMs) {
+            const dt = new Date(pubTs);
+            const bucket = dayByKey.get(toKey(dt));
+            if (bucket) {
+              const alreadyOut = pubTs <= nowMs;
+              const effPaid = isChapterEffectivelyPaid(ch, Math.max(nowMs, pubTs));
+              bucket.events.push({
+                eventType: alreadyOut ? 'released_today' : 'scheduled_release',
+                ts: pubTs,
+                timeLabel: pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()),
+                novelId: nov.id,
+                novelSlug: nov.slug,
+                novelTitle: nov.title,
+                coverUrl: resolveMediaUrl(nov.coverUrl || ''),
+                chapterId: ch.id,
+                chapterNumber: ch.chapterNumber,
+                chapterTitle: ch.title,
+                isPaid: effPaid,
+                canOpen: alreadyOut
+              });
+              totalEvents += 1;
+            }
+          }
+          if (ch.isPaid && ch.freeAt) {
+            const freeTs = new Date(ch.freeAt).getTime();
+            if (!isNaN(freeTs) && freeTs > nowMs && freeTs >= startMs && freeTs < endMs) {
+              const dt2 = new Date(freeTs);
+              const bucket2 = dayByKey.get(toKey(dt2));
+              if (bucket2) {
+                bucket2.events.push({
+                  eventType: 'free_unlock',
+                  ts: freeTs,
+                  timeLabel: pad2(dt2.getHours()) + ':' + pad2(dt2.getMinutes()),
+                  novelId: nov.id,
+                  novelSlug: nov.slug,
+                  novelTitle: nov.title,
+                  coverUrl: resolveMediaUrl(nov.coverUrl || ''),
+                  chapterId: ch.id,
+                  chapterNumber: ch.chapterNumber,
+                  chapterTitle: ch.title,
+                  isPaid: false,
+                  canOpen: isChapterReleased(ch, nowMs)
+                });
+                totalEvents += 1;
+              }
+            }
+          }
+        });
+      }
+
+      days.forEach(function (day) {
+        day.events.sort(function (a, b) { return a.ts - b.ts; });
+      });
+
+      const firstD = days[0];
+      const lastD = days[days.length - 1];
+      return {
+        hasFavorites: pubNovelsMap.size > 0,
+        favoritesCount: pubNovelsMap.size,
+        totalEvents: totalEvents,
+        weekRangeLabel: firstD.dateLabel + ' — ' + lastD.dateLabel,
+        days: days
+      };
+    }
+
+    // ---- USER REPORT ON COMMENT / CHAPTER REVIEW ----
+    if (path === '/api/reports' && method === 'POST') {
+      needAuth();
+      checkRateLimit('report_' + me.id, 6, 10 * 60 * 1000, 'Слишком много жалоб за короткое время');
+      const targetType = body.targetType === 'chapter' ? 'chapter' : 'novel';
+      const targetId = String(body.targetId || '').trim();
+      const reason = REPORT_REASON_LABELS[body.reason] ? body.reason : 'НАРУШЕНИЕ_ПРАВИЛ';
+      const details = String(body.details || '').trim().slice(0, 300);
+      if (!targetId) throw makeErr(400, 'INVALID_TARGET', 'Не указан комментарий');
+      if (!Array.isArray(db.reports)) db.reports = [];
+
+      const duplicate = db.reports.find(function (r) {
+        return r.status === 'OPEN' && r.targetType === targetType && r.targetId === targetId && r.reporterUserId === me.id;
+      });
+      if (duplicate) throw makeErr(409, 'ALREADY_REPORTED', 'Вы уже отправляли жалобу на этот комментарий');
+
+      let cmt = null;
+      let nov = null;
+      let ch = null;
+      if (targetType === 'novel') {
+        cmt = (db.comments || []).find(function (c) { return c.id === targetId; });
+        if (!cmt) throw makeErr(404, 'NOT_FOUND', 'Комментарий не найден');
+        nov = db.novels.find(function (n) { return n.id === cmt.novelId; });
+      } else {
+        cmt = (db.chapterReviews || []).find(function (r) { return r.id === targetId; });
+        if (!cmt) throw makeErr(404, 'NOT_FOUND', 'Комментарий к главе не найден');
+        ch = db.chapters.find(function (c) { return c.id === cmt.chapterId; });
+        nov = db.novels.find(function (n) { return n.id === (cmt.novelId || (ch && ch.novelId)); });
+      }
+      if (cmt.userId === me.id) throw makeErr(400, 'SELF_REPORT', 'Нельзя пожаловаться на собственный комментарий');
+
+      const author = db.users.find(function (u) { return u.id === cmt.userId; });
+      const rec = {
+        id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        targetType: targetType,
+        targetId: targetId,
+        novelId: nov ? nov.id : (cmt.novelId || ''),
+        novelSlug: nov ? nov.slug : '',
+        novelTitle: nov ? nov.title : 'Новелла',
+        chapterId: ch ? ch.id : (cmt.chapterId || ''),
+        chapterTitle: ch ? ch.title : '',
+        authorUserId: cmt.userId || '',
+        authorName: author ? author.name : (cmt.authorName || 'Читатель'),
+        authorEmail: author ? author.email : '',
+        commentText: String(cmt.text || '').slice(0, 600),
+        reporterUserId: me.id,
+        reporterName: me.name,
+        reason: reason,
+        reasonLabel: REPORT_REASON_LABELS[reason],
+        details: details,
+        status: 'OPEN',
+        createdAt: new Date().toISOString(),
+        resolvedAt: null,
+        resolvedBy: null
+      };
+      db.reports.unshift(rec);
+      saveDb(db);
+      return { ok: true, report: rec };
+    }
+
+    // ---- ADMIN: BULK CHAPTER ACTIONS ----
+    if (path === '/api/admin/chapters/bulk' && method === 'POST') {
+      needAdmin();
+      const novelId = String(body.novelId || '').trim();
+      const ids = Array.isArray(body.chapterIds) ? body.chapterIds.map(String) : [];
+      const action = String(body.action || '').trim();
+      if (!ids.length) throw makeErr(400, 'NO_SELECTION', 'Выберите хотя бы одну главу');
+      const idSet = new Set(ids);
+      const targets = db.chapters.filter(function (c) { return c.novelId === novelId && idSet.has(c.id); });
+      if (!targets.length) throw makeErr(404, 'NOT_FOUND', 'Выбранные главы не найдены');
+
+      const nowIso = new Date().toISOString();
+      if (action === 'set_free') {
+        targets.forEach(function (c) { c.isPaid = false; c.freeAt = null; });
+      } else if (action === 'set_paid') {
+        targets.forEach(function (c) { c.isPaid = true; });
+      } else if (action === 'set_free_at') {
+        const freeIso = parseOptionalDateInput(body.freeAt);
+        targets.forEach(function (c) {
+          c.isPaid = true;
+          c.freeAt = freeIso;
+        });
+      } else if (action === 'publish_now') {
+        targets.forEach(function (c) {
+          c.isPublished = true;
+          c.publishedAt = nowIso;
+        });
+      } else if (action === 'shift_schedule') {
+        const shiftHours = Number(body.shiftHours);
+        if (!shiftHours || isNaN(shiftHours) || Math.abs(shiftHours) > 24 * 365) {
+          throw makeErr(400, 'INVALID_SHIFT', 'Укажите корректный сдвиг в часах');
+        }
+        const deltaMs = shiftHours * 3600 * 1000;
+        targets.forEach(function (c) {
+          const base = c.publishedAt ? new Date(c.publishedAt).getTime() : Date.now();
+          c.publishedAt = new Date((isNaN(base) ? Date.now() : base) + deltaMs).toISOString();
+          c.isPublished = true;
+        });
+      } else if (action === 'set_hidden') {
+        targets.forEach(function (c) { c.isPublished = false; });
+      } else if (action === 'set_visible') {
+        targets.forEach(function (c) { c.isPublished = true; });
+      } else if (action === 'delete') {
+        for (const ch of targets) {
+          for (const ci of (ch.images || [])) { await deleteImageAsset(ci.imageUrl); }
+        }
+        db.chapters = db.chapters.filter(function (c) { return !(c.novelId === novelId && idSet.has(c.id)); });
+        db.chapterReviews = (db.chapterReviews || []).filter(function (r) { return !idSet.has(r.chapterId); });
+        db.progress = (db.progress || []).filter(function (p) { return !idSet.has(p.chapterId); });
+      } else {
+        throw makeErr(400, 'INVALID_ACTION', 'Неизвестное массовое действие');
+      }
+
+      const nov = db.novels.find(function (n) { return n.id === novelId; });
+      if (nov) nov.updatedAt = nowIso;
+      appendSecurityLog(db, 'BULK_CHAPTERS', 'Массовое действие "' + action + '" для глав: ' + targets.length, me.email);
+      saveDb(db);
+      return { ok: true, affectedCount: targets.length };
+    }
+
+    // ---- ADMIN: MODERATION (COMMENTS FEED, REPORTS QUEUE, BROADCASTS) ----
+    if (path === '/api/admin/moderation' && method === 'GET') {
+      needAdmin();
+      const q = (qs.get('q') || '').trim().toLowerCase();
+      const cType = (qs.get('type') || 'all').trim();
+      const reportFilter = (qs.get('reportStatus') || 'OPEN').trim();
+
+      const novelMap = new Map((db.novels || []).map(function (n) { return [n.id, n]; }));
+      const chapterMap = new Map((db.chapters || []).map(function (c) { return [c.id, c]; }));
+      const userMap = new Map((db.users || []).map(function (u) { return [u.id, u]; }));
+
+      const feed = [];
+      if (cType === 'all' || cType === 'novel') {
+        (db.comments || []).forEach(function (c) {
+          const nov = novelMap.get(c.novelId);
+          const u = userMap.get(c.userId);
+          feed.push({
+            id: c.id,
+            targetType: 'novel',
+            novelId: c.novelId,
+            novelSlug: nov ? nov.slug : '',
+            novelTitle: nov ? nov.title : 'Удалённая новелла',
+            chapterId: '',
+            chapterTitle: '',
+            href: nov ? ('#novel/' + nov.slug) : '#catalog',
+            userId: c.userId,
+            authorName: u ? u.name : (c.authorName || 'Читатель'),
+            authorEmail: u ? u.email : '',
+            authorRole: u ? u.role : 'USER',
+            authorBanned: Boolean(u && getActiveBan(db, u)),
+            text: c.text || '',
+            isReply: Boolean(c.parentId),
+            createdAt: c.createdAt
+          });
+        });
+      }
+      if (cType === 'all' || cType === 'chapter') {
+        (db.chapterReviews || []).forEach(function (r) {
+          const ch = chapterMap.get(r.chapterId);
+          const nov = novelMap.get(r.novelId || (ch && ch.novelId));
+          const u = userMap.get(r.userId);
+          feed.push({
+            id: r.id,
+            targetType: 'chapter',
+            novelId: nov ? nov.id : (r.novelId || ''),
+            novelSlug: nov ? nov.slug : '',
+            novelTitle: nov ? nov.title : 'Удалённая новелла',
+            chapterId: r.chapterId,
+            chapterTitle: ch ? ch.title : 'Удалённая глава',
+            href: ch ? ('#chapter/' + ch.id) : (nov ? ('#novel/' + nov.slug) : '#catalog'),
+            userId: r.userId,
+            authorName: u ? u.name : (r.authorName || 'Читатель'),
+            authorEmail: u ? u.email : '',
+            authorRole: u ? u.role : 'USER',
+            authorBanned: Boolean(u && getActiveBan(db, u)),
+            text: r.text || '',
+            isReply: Boolean(r.parentId),
+            createdAt: r.createdAt
+          });
+        });
+      }
+
+      const filteredFeed = feed.filter(function (item) {
+        if (!q) return true;
+        return (
+          (item.text || '').toLowerCase().indexOf(q) !== -1 ||
+          (item.authorName || '').toLowerCase().indexOf(q) !== -1 ||
+          (item.authorEmail || '').toLowerCase().indexOf(q) !== -1 ||
+          (item.novelTitle || '').toLowerCase().indexOf(q) !== -1
+        );
+      }).sort(function (a, b) {
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      }).slice(0, 120);
+
+      const allReports = (db.reports || []).map(function (r) {
+        const u = userMap.get(r.authorUserId);
+        const stillExists = r.targetType === 'novel'
+          ? (db.comments || []).some(function (c) { return c.id === r.targetId; })
+          : (db.chapterReviews || []).some(function (c) { return c.id === r.targetId; });
+        return Object.assign({}, r, {
+          reasonLabel: REPORT_REASON_LABELS[r.reason] || r.reasonLabel || r.reason,
+          authorBanned: Boolean(u && getActiveBan(db, u)),
+          authorRole: u ? u.role : 'USER',
+          commentStillExists: stillExists,
+          href: r.targetType === 'chapter' && r.chapterId ? ('#chapter/' + r.chapterId) : (r.novelSlug ? ('#novel/' + r.novelSlug) : '#catalog')
+        });
+      });
+
+      const openReportsCount = allReports.filter(function (r) { return r.status === 'OPEN'; }).length;
+      const visibleReports = reportFilter === 'ALL'
+        ? allReports
+        : allReports.filter(function (r) { return r.status === 'OPEN'; });
+
+      return {
+        comments: filteredFeed,
+        totalCommentsCount: (db.comments || []).length + (db.chapterReviews || []).length,
+        reports: visibleReports.slice(0, 100),
+        openReportsCount: openReportsCount,
+        broadcasts: (db.broadcasts || []).slice(0, 20),
+        novels: (db.novels || []).map(function (n) {
+          return { id: n.id, slug: n.slug, title: n.title };
+        })
+      };
+    }
+
+    m = path.match(/^\/api\/admin\/reports\/([^/]+)\/resolve$/);
+    if (m && method === 'POST') {
+      needAdmin();
+      const repId = decodeURIComponent(m[1]);
+      const action = String(body.action || 'dismiss');
+      const rep = (db.reports || []).find(function (r) { return r.id === repId; });
+      if (!rep) throw makeErr(404, 'NOT_FOUND', 'Жалоба не найдена');
+      const nowIso = new Date().toISOString();
+
+      if (action === 'delete_comment') {
+        if (rep.targetType === 'novel') {
+          db.comments = (db.comments || []).filter(function (c) { return c.id !== rep.targetId && c.parentId !== rep.targetId; });
+        } else {
+          db.chapterReviews = (db.chapterReviews || []).filter(function (r) { return r.id !== rep.targetId && r.parentId !== rep.targetId; });
+        }
+        (db.reports || []).forEach(function (r) {
+          if (r.targetType === rep.targetType && r.targetId === rep.targetId && r.status === 'OPEN') {
+            r.status = 'RESOLVED';
+            r.resolvedAt = nowIso;
+            r.resolvedBy = me.email;
+          }
+        });
+        appendSecurityLog(db, 'MOD_DELETE_COMMENT', 'Удалён комментарий по жалобе (' + rep.authorName + ')', me.email);
+      } else {
+        rep.status = 'DISMISSED';
+        rep.resolvedAt = nowIso;
+        rep.resolvedBy = me.email;
+      }
+      saveDb(db);
+      return { ok: true };
+    }
+
+    if (path === '/api/admin/broadcast' && method === 'POST') {
+      needAdmin();
+      const audience = ['all', 'subscribers', 'novel_fans'].includes(body.audience) ? body.audience : 'all';
+      const novelId = String(body.novelId || '').trim();
+      const title = String(body.title || '').trim().slice(0, 120);
+      const message = String(body.message || '').trim().slice(0, 400);
+      if (!title || !message) throw makeErr(400, 'INVALID_BROADCAST', 'Заполните заголовок и текст уведомления');
+
+      let targetUsers = (db.users || []).filter(function (u) { return !getActiveBan(db, u); });
+      let nov = null;
+      if (audience === 'subscribers') {
+        targetUsers = targetUsers.filter(function (u) { return Boolean(getActiveSub(db, u.id)); });
+      } else if (audience === 'novel_fans') {
+        nov = db.novels.find(function (n) { return n.id === novelId; });
+        if (!nov) throw makeErr(400, 'NOVEL_REQUIRED', 'Выберите новеллу для рассылки');
+        const fanIds = new Set((db.favorites || []).filter(function (f) { return f.novelId === nov.id; }).map(function (f) { return f.userId; }));
+        targetUsers = targetUsers.filter(function (u) { return fanIds.has(u.id); });
+      }
+
+      const rawHref = String(body.href || '').trim();
+      const href = rawHref ? sanitizeSafeHref(rawHref, '#home') : (nov ? ('#novel/' + nov.slug) : '#home');
+      const nowIso = new Date().toISOString();
+      if (!Array.isArray(db.notifications)) db.notifications = [];
+      targetUsers.forEach(function (u) {
+        db.notifications.unshift({
+          id: 'ntf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          userId: u.id,
+          type: 'adminBroadcast',
+          title: title,
+          message: message,
+          href: href,
+          isRead: false,
+          createdAt: nowIso
+        });
+      });
+
+      const logRec = {
+        id: 'bc_' + Date.now(),
+        audience: audience,
+        novelId: nov ? nov.id : '',
+        novelTitle: nov ? nov.title : '',
+        title: title,
+        message: message,
+        href: href,
+        recipientsCount: targetUsers.length,
+        sentBy: me.email,
+        createdAt: nowIso
+      };
+      if (!Array.isArray(db.broadcasts)) db.broadcasts = [];
+      db.broadcasts.unshift(logRec);
+      if (db.broadcasts.length > 50) db.broadcasts.length = 50;
+      appendSecurityLog(db, 'ADMIN_BROADCAST', 'Рассылка "' + title + '" (получателей: ' + targetUsers.length + ')', me.email);
+      saveDb(db);
+      return { ok: true, sentCount: targetUsers.length, broadcast: logRec };
+    }
+
+    // ---- ADMIN: TAXONOMY (GENRES & TAGS EDITOR) ----
+    if (path === '/api/admin/taxonomy' && method === 'GET') {
+      needAdmin();
+      const tax = (db.settings && db.settings.taxonomy) || { genres: ALL_GENRES.slice(), tags: DEFAULT_TAGS.slice() };
+      const genreCounts = {};
+      const tagCounts = {};
+      (db.novels || []).forEach(function (n) {
+        (n.genres || []).forEach(function (g) { genreCounts[g] = (genreCounts[g] || 0) + 1; });
+        (n.tags || []).forEach(function (t) { tagCounts[t] = (tagCounts[t] || 0) + 1; });
+      });
+      return {
+        genres: Array.isArray(tax.genres) ? tax.genres : ALL_GENRES.slice(),
+        tags: Array.isArray(tax.tags) ? tax.tags : DEFAULT_TAGS.slice(),
+        genreCounts: genreCounts,
+        tagCounts: tagCounts
+      };
+    }
+    if (path === '/api/admin/taxonomy/item') {
+      needAdmin();
+      const kind = body.kind === 'tags' ? 'tags' : 'genres';
+      if (!db.settings.taxonomy) db.settings.taxonomy = { genres: ALL_GENRES.slice(), tags: DEFAULT_TAGS.slice() };
+      const list = Array.isArray(db.settings.taxonomy[kind]) ? db.settings.taxonomy[kind] : [];
+
+      if (method === 'POST') {
+        const name = String(body.name || '').trim().slice(0, 48);
+        if (name.length < 2) throw makeErr(400, 'INVALID_NAME', 'Название должно содержать минимум 2 символа');
+        if (list.some(function (x) { return x.toLowerCase() === name.toLowerCase(); })) {
+          throw makeErr(409, 'DUPLICATE', 'Такой пункт уже есть в списке');
+        }
+        list.push(name);
+        db.settings.taxonomy[kind] = list;
+        saveDb(db);
+        return { ok: true, list: list };
+      }
+      if (method === 'PATCH') {
+        const oldName = String(body.oldName || '').trim();
+        const newName = String(body.newName || '').trim().slice(0, 48);
+        if (newName.length < 2) throw makeErr(400, 'INVALID_NAME', 'Новое название должно содержать минимум 2 символа');
+        const idx = list.indexOf(oldName);
+        if (idx === -1) throw makeErr(404, 'NOT_FOUND', 'Элемент не найден');
+        if (list.some(function (x, i) { return i !== idx && x.toLowerCase() === newName.toLowerCase(); })) {
+          throw makeErr(409, 'DUPLICATE', 'Такое название уже существует');
+        }
+        list[idx] = newName;
+        db.settings.taxonomy[kind] = list;
+        (db.novels || []).forEach(function (n) {
+          const arr = Array.isArray(n[kind]) ? n[kind] : [];
+          if (arr.includes(oldName)) {
+            n[kind] = Array.from(new Set(arr.map(function (v) { return v === oldName ? newName : v; })));
+          }
+        });
+        saveDb(db);
+        return { ok: true, list: list };
+      }
+      if (method === 'DELETE') {
+        const name = String(body.name || '').trim();
+        if (kind === 'genres' && list.length <= 1) {
+          throw makeErr(400, 'LAST_GENRE', 'Должен оставаться хотя бы один жанр');
+        }
+        db.settings.taxonomy[kind] = list.filter(function (x) { return x !== name; });
+        const fallbackGenre = db.settings.taxonomy.genres[0] || 'Фэнтези';
+        (db.novels || []).forEach(function (n) {
+          if (!Array.isArray(n[kind])) return;
+          n[kind] = n[kind].filter(function (v) { return v !== name; });
+          if (kind === 'genres' && !n.genres.length) n.genres = [fallbackGenre];
+        });
+        saveDb(db);
+        return { ok: true, list: db.settings.taxonomy[kind] };
+      }
+    }
+    if (path === '/api/admin/taxonomy/reset' && method === 'POST') {
+      needAdmin();
+      const kind = body.kind === 'tags' ? 'tags' : 'genres';
+      if (!db.settings.taxonomy) db.settings.taxonomy = { genres: ALL_GENRES.slice(), tags: DEFAULT_TAGS.slice() };
+      const defaults = kind === 'tags' ? DEFAULT_TAGS : ALL_GENRES;
+      const merged = Array.from(new Set(defaults.concat(db.settings.taxonomy[kind] || [])));
+      db.settings.taxonomy[kind] = merged;
+      saveDb(db);
+      return { ok: true, list: merged };
+    }
+
+    // ---- ADMIN: INTERFACE TEXTS & SOCIAL LINKS ----
+    if (path === '/api/admin/settings/interface' && method === 'PUT') {
+      needAdmin();
+      const texts = body.interfaceTexts || {};
+      const links = body.socialLinks || {};
+      const cleanUrl = function (raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        if (!/^https?:\/\//i.test(s)) throw makeErr(400, 'INVALID_URL', 'Ссылка должна начинаться с https:// или http://');
+        return s.slice(0, 300);
+      };
+      db.settings.interfaceTexts = {
+        brandTooltip: String(texts.brandTooltip || '').trim().slice(0, 120),
+        footerTagline: String(texts.footerTagline || '').trim().slice(0, 160),
+        heroCatalogBtn: String(texts.heroCatalogBtn || '').trim().slice(0, 48) || DEFAULT_INTERFACE_TEXTS.heroCatalogBtn,
+        heroContinueBtn: String(texts.heroContinueBtn || '').trim().slice(0, 48) || DEFAULT_INTERFACE_TEXTS.heroContinueBtn
+      };
+      db.settings.socialLinks = {
+        boosty: cleanUrl(links.boosty),
+        vk: cleanUrl(links.vk),
+        telegram: cleanUrl(links.telegram)
+      };
+      saveDb(db);
+      return { settings: resolveSettings(db.settings) };
+    }
+
+    // ---- ADMIN: MAINTENANCE MODE ----
+    if (path === '/api/admin/settings/maintenance' && method === 'PUT') {
+      needAdmin();
+      const enabled = Boolean(body.enabled);
+      db.settings.maintenance = {
+        enabled: enabled,
+        title: String(body.title || DEFAULT_MAINTENANCE.title).trim().slice(0, 120) || DEFAULT_MAINTENANCE.title,
+        message: String(body.message || DEFAULT_MAINTENANCE.message).trim().slice(0, 500) || DEFAULT_MAINTENANCE.message,
+        etaText: String(body.etaText || '').trim().slice(0, 120)
+      };
+      appendSecurityLog(db, 'MAINTENANCE_MODE', enabled ? 'Включён режим технических работ' : 'Режим технических работ отключён', me.email);
+      saveDb(db);
+      return { maintenance: db.settings.maintenance };
+    }
+
+    // ---- ADMIN: BACKUP SUMMARY / EXPORT / IMPORT ----
+    if (path === '/api/admin/backup/summary' && method === 'GET') {
+      needAdmin();
+      let approxKb = 0;
+      try { approxKb = Math.round(new Blob([JSON.stringify(db)]).size / 1024); } catch (_) {}
+      return {
+        summary: {
+          novelsCount: (db.novels || []).length,
+          chaptersCount: (db.chapters || []).length,
+          usersCount: (db.users || []).length,
+          commentsCount: (db.comments || []).length + (db.chapterReviews || []).length,
+          reportsCount: (db.reports || []).length,
+          approxKb: approxKb
+        },
+        maintenance: (db.settings && db.settings.maintenance) || DEFAULT_MAINTENANCE
+      };
+    }
+    if (path === '/api/admin/backup/export' && method === 'GET') {
+      needAdmin();
+      const includeUsers = qs.get('includeUsers') === '1';
+      const clone = JSON.parse(JSON.stringify(db));
+      const data = {
+        settings: clone.settings,
+        plan: clone.plan,
+        novels: clone.novels || [],
+        chapters: clone.chapters || [],
+        comments: clone.comments || [],
+        chapterReviews: clone.chapterReviews || [],
+        reports: clone.reports || [],
+        broadcasts: clone.broadcasts || []
+      };
+      if (includeUsers) {
+        data.users = clone.users || [];
+        data.favorites = clone.favorites || [];
+        data.progress = clone.progress || [];
+        data.subscriptions = clone.subscriptions || [];
+        data.transactions = clone.transactions || [];
+        data.notifications = clone.notifications || [];
+      }
+      appendSecurityLog(db, 'BACKUP_EXPORT', 'Выгружена резервная копия (' + (includeUsers ? 'полная' : 'контент и настройки') + ')', me.email);
+      saveDb(db, { defer: true });
+      return {
+        backup: {
+          format: 'vedmina-lavka-backup',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          includeUsers: includeUsers,
+          data: data
+        }
+      };
+    }
+    if (path === '/api/admin/backup/import' && method === 'POST') {
+      needAdmin();
+      const payload = body && body.backup ? body.backup : body;
+      if (!payload || payload.format !== 'vedmina-lavka-backup' || !payload.data || !Array.isArray(payload.data.novels) || !Array.isArray(payload.data.chapters)) {
+        throw makeErr(400, 'INVALID_BACKUP', 'Файл не является корректной резервной копией «Ведьминой лавки»');
+      }
+      const d = payload.data;
+      if (d.settings && typeof d.settings === 'object') db.settings = Object.assign({}, db.settings, d.settings);
+      if (d.plan && typeof d.plan === 'object') db.plan = Object.assign({}, db.plan, d.plan);
+      db.novels = d.novels;
+      db.chapters = d.chapters;
+      if (Array.isArray(d.comments)) db.comments = d.comments;
+      if (Array.isArray(d.chapterReviews)) db.chapterReviews = d.chapterReviews;
+      if (Array.isArray(d.reports)) db.reports = d.reports;
+      if (Array.isArray(d.broadcasts)) db.broadcasts = d.broadcasts;
+      if (Array.isArray(d.users) && d.users.length) {
+        db.users = d.users;
+        if (Array.isArray(d.favorites)) db.favorites = d.favorites;
+        if (Array.isArray(d.progress)) db.progress = d.progress;
+        if (Array.isArray(d.subscriptions)) db.subscriptions = d.subscriptions;
+        if (Array.isArray(d.transactions)) db.transactions = d.transactions;
+        if (Array.isArray(d.notifications)) db.notifications = d.notifications;
+      }
+      migrateDbFields(db);
+      appendSecurityLog(db, 'BACKUP_IMPORT', 'Восстановлена резервная копия (новелл: ' + db.novels.length + ', глав: ' + db.chapters.length + ')', me.email);
+      saveDb(db);
+      return {
+        ok: true,
+        novelsCount: db.novels.length,
+        chaptersCount: db.chapters.length
+      };
+    }
+
     // ---- PRESENCE PING (МИНИМАЛЬНЫЙ УЧЁТ ОНЛАЙН И ТЕКУЩЕЙ ГЛАВЫ БЕЗ ТРЕКИНГА ДЕЙСТВИЙ) ----
     if (path === '/api/presence/ping' && method === 'POST') {
       const nowMs = Date.now();
@@ -9287,6 +10854,11 @@ const ALL_GENRES = [
     getCsrfToken: getCsrfToken,
     sanitizeSafeHref: sanitizeSafeHref,
     ALL_GENRES: ALL_GENRES,
+    DEFAULT_TAGS: DEFAULT_TAGS,
+    DEFAULT_INTERFACE_TEXTS: DEFAULT_INTERFACE_TEXTS,
+    DEFAULT_SOCIAL_LINKS: DEFAULT_SOCIAL_LINKS,
+    DEFAULT_MAINTENANCE: DEFAULT_MAINTENANCE,
+    REPORT_REASON_LABELS: REPORT_REASON_LABELS,
     FORMAT_LABELS: FORMAT_LABELS,
     STATUS_LABELS: STATUS_LABELS
   };
@@ -9294,12 +10866,18 @@ const ALL_GENRES = [
   </script>
   <script>
 (function () {
-  const { escapeHtml, getSubMoonBadgeHtml, formatDate, formatDateTimeRu, toDatetimeLocalValue, isChapterScheduled, isChapterEffectivelyPaid, getScheduledFreeAt, DEFAULT_PLAN_PERKS, request, upload, showToast, ALL_GENRES } = window.VL_API;
+  const {
+    escapeHtml, getSubMoonBadgeHtml, formatDate, formatDateTimeRu, toDatetimeLocalValue,
+    isChapterScheduled, isChapterEffectivelyPaid, getScheduledFreeAt,
+    DEFAULT_PLAN_PERKS, DEFAULT_TAGS, DEFAULT_INTERFACE_TEXTS, DEFAULT_SOCIAL_LINKS, DEFAULT_MAINTENANCE,
+    request, upload, showToast, ALL_GENRES
+  } = window.VL_API;
   const adminState = {
     tab: 'novels',
     novels: [],
     selectedNovelId: '',
     chapters: [],
+    selectedChapterIds: [],
     editingChapterId: '',
     chapterImages: [],
     chapterImgBoxOpen: false,
@@ -9308,6 +10886,13 @@ const ALL_GENRES = [
     userQuery: '',
     plan: null,
     settings: null,
+    taxonomy: { genres: ALL_GENRES.slice(), tags: (DEFAULT_TAGS || []).slice(), genreCounts: {}, tagCounts: {} },
+    modSubTab: 'reports',
+    modQuery: '',
+    modType: 'all',
+    modReportFilter: 'OPEN',
+    modData: null,
+    backupSummary: null,
     activeLegalKey: 'rules',
     banTargetUser: null
   };
@@ -9352,8 +10937,12 @@ const ALL_GENRES = [
 
     try {
       if (adminState.tab === 'novels') {
-        const res = await request('/api/admin/novels');
+        const [res, taxRes] = await Promise.all([
+          request('/api/admin/novels'),
+          request('/api/admin/taxonomy')
+        ]);
         adminState.novels = res.novels || [];
+        adminState.taxonomy = taxRes || adminState.taxonomy;
         renderAdminNovels(root);
       } else if (adminState.tab === 'chapters') {
         const res = await request('/api/admin/novels');
@@ -9367,7 +10956,20 @@ const ALL_GENRES = [
         } else {
           adminState.chapters = [];
         }
+        const validIds = new Set(adminState.chapters.map(function (c) { return c.id; }));
+        adminState.selectedChapterIds = (adminState.selectedChapterIds || []).filter(function (id) { return validIds.has(id); });
         renderAdminChapters(root);
+      } else if (adminState.tab === 'moderation') {
+        const qs = new URLSearchParams();
+        if (adminState.modQuery) qs.set('q', adminState.modQuery);
+        qs.set('type', adminState.modType || 'all');
+        qs.set('reportStatus', adminState.modReportFilter || 'OPEN');
+        adminState.modData = await request('/api/admin/moderation?' + qs.toString());
+        syncAdminReportsBadge(adminState.modData.openReportsCount || 0);
+        renderAdminModeration(root);
+      } else if (adminState.tab === 'taxonomy') {
+        adminState.taxonomy = await request('/api/admin/taxonomy');
+        renderAdminTaxonomy(root);
       } else if (adminState.tab === 'users') {
         const res = await request('/api/admin/users?q=' + encodeURIComponent(adminState.userQuery || ''));
         adminState.users = res.users || [];
@@ -9390,6 +10992,14 @@ const ALL_GENRES = [
         const res = await request('/api/admin/settings');
         adminState.settings = res.settings || {};
         renderAdminLegal(root);
+      } else if (adminState.tab === 'system') {
+        const [sysRes, setRes] = await Promise.all([
+          request('/api/admin/backup/summary'),
+          request('/api/admin/settings')
+        ]);
+        adminState.backupSummary = sysRes.summary || null;
+        adminState.settings = setRes.settings || {};
+        renderAdminSystem(root);
       }
     } catch (err) {
       root.innerHTML = '<div class="rounded-3xl bg-card border border-line p-8 text-sm text-red-500">' + escapeHtml(err.message) + '</div>';
@@ -9401,11 +11011,15 @@ const ALL_GENRES = [
     const selected = adminState.novels.find(function (n) { return n.id === adminState.selectedNovelId; }) || null;
 
     const selectedGenres = selected && Array.isArray(selected.genres) ? selected.genres : ['Романтическое фэнтези'];
-    const allGenresPool = Array.from(new Set((ALL_GENRES || []).concat(selectedGenres)));
+    const baseGenres = (adminState.taxonomy && Array.isArray(adminState.taxonomy.genres) && adminState.taxonomy.genres.length)
+      ? adminState.taxonomy.genres : (ALL_GENRES || []);
+    const allGenresPool = Array.from(new Set(baseGenres.concat(selectedGenres)));
     const genresChipsHtml = allGenresPool.map(function (g) {
       const checked = selectedGenres.includes(g) ? ' checked' : '';
       return '<label class="vl-genre-chip"><input type="checkbox" name="adm-n-genre" value="' + escapeHtml(g) + '"' + checked + ' /><span>' + escapeHtml(g) + '</span></label>';
     }).join('');
+
+
 
     const listHtml = adminState.novels.map(function (n) {
       const active = selected && selected.id === n.id;
@@ -9474,9 +11088,14 @@ const ALL_GENRES = [
           '</div>' +
 
           '<div>' +
-            '<label class="block text-xs font-semibold text-main mb-1.5">Жанры</label>' +
+            '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+              '<label class="block text-xs font-semibold text-main">Жанры</label>' +
+              '<button type="button" onclick="switchAdminSection(\'taxonomy\')" class="font-mono text-[11px] text-muted hover:text-main underline">Настроить список</button>' +
+            '</div>' +
             '<div class="flex flex-wrap gap-2">' + genresChipsHtml + '</div>' +
           '</div>' +
+
+
 
           '<div>' +
             '<label class="block text-xs font-semibold text-main mb-1">Описание</label>' +
@@ -9736,16 +11355,22 @@ const ALL_GENRES = [
           } else {
             accessBadgeHtml = '<span class="chapter-badge chapter-badge--free">Бесплатная</span>';
           }
+          const isChecked = (adminState.selectedChapterIds || []).includes(ch.id);
           return (
             '<div class="rounded-2xl bg-page border border-line p-3.5 flex flex-wrap items-center justify-between gap-2 ' + (editing && editing.id === ch.id ? 'border-accent' : '') + '">' +
-              '<div class="min-w-0 space-y-1">' +
-                '<div class="flex items-center gap-2 flex-wrap">' +
+              '<div class="flex items-start gap-2.5 min-w-0 flex-1">' +
+                '<label class="bulk-ch-check mt-0.5" title="Выбрать главу для массового действия">' +
+                  '<input type="checkbox" onchange="adminToggleSelectChapter(\'' + escapeHtml(ch.id) + '\', this.checked)"' + (isChecked ? ' checked' : '') + ' />' +
+                '</label>' +
+                '<div class="min-w-0 space-y-1 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
                   '<span class="font-mono text-xs text-muted">#' + ch.chapterNumber + '</span>' +
                   '<span class="text-sm font-bold text-main truncate">' + escapeHtml(ch.title) + '</span>' +
                   accessBadgeHtml +
                   (ch.contentWarning ? '<span class="chapter-badge chapter-badge--warning" title="Включено предупреждение о содержании главы">⚠ 18+</span>' : '') +
                 '</div>' +
-                '<div class="flex items-center gap-2 flex-wrap">' + pubBadgeHtml + '</div>' +
+                  '<div class="flex items-center gap-2 flex-wrap">' + pubBadgeHtml + '</div>' +
+                '</div>' +
               '</div>' +
               '<div class="flex items-center flex-wrap gap-1.5 shrink-0">' +
                 '<button type="button" onclick="adminMoveChapter(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + ' class="px-2 py-1 rounded-lg bg-soft border border-line text-xs disabled:opacity-40" title="Выше" aria-label="Переместить главу выше">↑</button>' +
@@ -9774,11 +11399,51 @@ const ALL_GENRES = [
           '<button type="button" onclick="adminStartNewChapter()" class="px-5 py-2.5 rounded-full bg-btn text-btntext text-xs font-semibold shrink-0">+ Добавить главу</button>' +
         '</div>' +
 
-        '<div class="grid lg:grid-cols-12 gap-6 items-start">' +
-          '<div class="lg:col-span-5 editorial-surface rounded-3xl bg-card border border-line p-6 space-y-3">' +
-            '<h2 class="text-base font-bold text-main pb-2 border-b border-line">Порядок и доступ глав (' + adminState.chapters.length + ')</h2>' +
-            '<div class="space-y-2 max-h-[560px] overflow-y-auto">' + chaptersHtml + '</div>' +
-          '</div>' +
+        (function () {
+          const selCount = (adminState.selectedChapterIds || []).length;
+          const allSelected = adminState.chapters.length > 0 && selCount === adminState.chapters.length;
+          const bulkBarHtml = selCount > 0
+            ? '<div class="bulk-chapters-bar space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="font-mono text-xs font-bold text-main">Выбрано глав: ' + selCount + '</span>' +
+                  '<button type="button" onclick="adminSelectAllChapters(false)" class="font-mono text-[11px] text-muted hover:text-main underline">Снять выбор</button>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-1.5">' +
+                  '<button type="button" onclick="adminBulkChaptersAction(\'set_free\')" class="px-3 py-1.5 rounded-full bg-page border border-line text-xs font-semibold text-main hover:bg-sage">Сделать бесплатными</button>' +
+                  '<button type="button" onclick="adminBulkChaptersAction(\'set_paid\')" class="px-3 py-1.5 rounded-full bg-page border border-line text-xs font-semibold text-main hover:bg-sage">Сделать платными</button>' +
+                  '<button type="button" onclick="adminBulkChaptersAction(\'publish_now\')" class="px-3 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Опубликовать сейчас</button>' +
+                  '<button type="button" onclick="adminBulkChaptersAction(\'set_hidden\')" class="px-3 py-1.5 rounded-full bg-page border border-line text-xs font-semibold text-muted hover:text-main">Скрыть</button>' +
+                  '<button type="button" onclick="adminBulkChaptersAction(\'delete\')" class="px-3 py-1.5 rounded-full bg-page border border-line text-xs font-semibold text-red-500">Удалить</button>' +
+                '</div>' +
+                '<div class="pt-2 border-t border-line space-y-2">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<input id="adm-bulk-free-at" type="datetime-local" data-custom-datetime="true" data-placeholder="Общая дата бесплатного открытия" class="editorial-input flex-1 rounded-xl px-3 py-1.5 text-xs font-mono" />' +
+                    '<button type="button" onclick="adminBulkApplyFreeAt()" class="px-3 py-1.5 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage shrink-0">Задать таймер</button>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="font-mono text-[11px] text-muted">Сдвиг графика:</span>' +
+                    '<button type="button" onclick="adminBulkShiftSchedule(-24)" class="px-2.5 py-1 rounded-full bg-page border border-line font-mono text-[11px] text-main hover:bg-sage">−1 дн</button>' +
+                    '<button type="button" onclick="adminBulkShiftSchedule(24)" class="px-2.5 py-1 rounded-full bg-page border border-line font-mono text-[11px] text-main hover:bg-sage">+1 дн</button>' +
+                    '<button type="button" onclick="adminBulkShiftSchedule(72)" class="px-2.5 py-1 rounded-full bg-page border border-line font-mono text-[11px] text-main hover:bg-sage">+3 дн</button>' +
+                    '<button type="button" onclick="adminBulkShiftSchedule(168)" class="px-2.5 py-1 rounded-full bg-page border border-line font-mono text-[11px] text-main hover:bg-sage">+7 дн</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            : '';
+          return (
+            '<div class="grid lg:grid-cols-12 gap-6 items-start">' +
+              '<div class="lg:col-span-5 editorial-surface rounded-3xl bg-card border border-line p-6 space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line">' +
+                  '<h2 class="text-base font-bold text-main">Порядок и доступ глав (' + adminState.chapters.length + ')</h2>' +
+                  (adminState.chapters.length
+                    ? '<label class="inline-flex items-center gap-1.5 font-mono text-xs text-muted cursor-pointer"><input type="checkbox" onchange="adminSelectAllChapters(this.checked)"' + (allSelected ? ' checked' : '') + ' /> Выбрать все</label>'
+                    : '') +
+                '</div>' +
+                bulkBarHtml +
+                '<div class="space-y-2 max-h-[560px] overflow-y-auto">' + chaptersHtml + '</div>' +
+              '</div>'
+          );
+        })() +
 
           '<form onsubmit="adminSaveChapter(event)" class="lg:col-span-7 editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-4">' +
             '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
@@ -10000,6 +11665,7 @@ const ALL_GENRES = [
 
   window.adminChangeChapterNovel = function (novelId) {
     adminState.selectedNovelId = novelId;
+    adminState.selectedChapterIds = [];
     adminState.editingChapterId = '';
     adminState.chapterImages = [];
     adminState._chImgsLoadedFor = '';
@@ -10491,14 +12157,48 @@ const ALL_GENRES = [
           '<div class="flex justify-end pt-2"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить главную</button></div>' +
         '</form>' +
 
-        '<div class="lg:col-span-5 editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
-          '<h2 class="text-lg font-bold text-main pb-3 border-b border-line">Изображения баннера и логотипа</h2>' +
-          '<div class="space-y-3">' +
-            '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Светлый баннер (для всех тем)</span><button type="button" onclick="adminUploadBanner(\'heroBgLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
-            '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Логотип (светлая тема)</span><button type="button" onclick="adminUploadBanner(\'logoLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
-            '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Логотип (тёмная тема)</span><button type="button" onclick="adminUploadBanner(\'logoDark\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
+        '<div class="lg:col-span-5 space-y-6">' +
+          '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+            '<h2 class="text-lg font-bold text-main pb-3 border-b border-line">Изображения баннера и логотипа</h2>' +
+            '<div class="space-y-3">' +
+              '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Светлый баннер (для всех тем)</span><button type="button" onclick="adminUploadBanner(\'heroBgLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
+              '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Логотип (светлая тема)</span><button type="button" onclick="adminUploadBanner(\'logoLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
+              '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Логотип (тёмная тема)</span><button type="button" onclick="adminUploadBanner(\'logoDark\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
+            '</div>' +
+            '<div id="adm-banner-status" class="font-mono text-xs text-muted"></div>' +
           '</div>' +
-          '<div id="adm-banner-status" class="font-mono text-xs text-muted"></div>' +
+
+          (function () {
+            const it = Object.assign({}, DEFAULT_INTERFACE_TEXTS, (adminState.settings && adminState.settings.interfaceTexts) || {});
+            const sl = Object.assign({}, DEFAULT_SOCIAL_LINKS, (adminState.settings && adminState.settings.socialLinks) || {});
+            return (
+              '<form onsubmit="adminSaveInterfaceSettings(event)" class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+                '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+                  '<h2 class="text-lg font-bold text-main">Ссылки и тексты интерфейса</h2>' +
+                  '<span id="adm-ui-status" class="font-mono text-xs text-muted"></span>' +
+                '</div>' +
+
+                '<div class="space-y-3">' +
+                  '<div class="font-mono text-[11px] uppercase tracking-wider text-muted">Тексты интерфейса</div>' +
+                  '<div><label class="block text-xs font-semibold text-main mb-1">Подсказка при наведении на логотип/название</label><input id="adm-ui-tooltip" type="text" maxlength="120" value="' + escapeHtml(it.brandTooltip || '') + '" placeholder="Оставьте пустым, чтобы скрыть" class="editorial-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>' +
+                  '<div><label class="block text-xs font-semibold text-main mb-1">Подпись под логотипом в подвале</label><input id="adm-ui-tagline" type="text" maxlength="160" value="' + escapeHtml(it.footerTagline || '') + '" class="editorial-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>' +
+                  '<div class="grid sm:grid-cols-2 gap-3">' +
+                    '<div><label class="block text-xs font-semibold text-main mb-1">Кнопка «Книжные полки»</label><input id="adm-ui-btn-cat" type="text" required maxlength="48" value="' + escapeHtml(it.heroCatalogBtn || '') + '" class="editorial-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>' +
+                    '<div><label class="block text-xs font-semibold text-main mb-1">Кнопка «Продолжить чтение»</label><input id="adm-ui-btn-cont" type="text" required maxlength="48" value="' + escapeHtml(it.heroContinueBtn || '') + '" class="editorial-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="pt-3 border-t border-line space-y-3">' +
+                  '<div class="font-mono text-[11px] uppercase tracking-wider text-muted">Социальные сети (пустое поле скрывает кнопку)</div>' +
+                  '<div><label class="block text-xs font-semibold text-main mb-1">Boosty URL</label><input id="adm-soc-boosty" type="url" value="' + escapeHtml(sl.boosty || '') + '" placeholder="https://boosty.to/..." class="editorial-input w-full rounded-xl px-3.5 py-2 text-xs font-mono" /></div>' +
+                  '<div><label class="block text-xs font-semibold text-main mb-1">ВКонтакте URL</label><input id="adm-soc-vk" type="url" value="' + escapeHtml(sl.vk || '') + '" placeholder="https://vk.ru/..." class="editorial-input w-full rounded-xl px-3.5 py-2 text-xs font-mono" /></div>' +
+                  '<div><label class="block text-xs font-semibold text-main mb-1">Telegram URL</label><input id="adm-soc-tg" type="url" value="' + escapeHtml(sl.telegram || '') + '" placeholder="https://t.me/..." class="editorial-input w-full rounded-xl px-3.5 py-2 text-xs font-mono" /></div>' +
+                '</div>' +
+
+                '<div class="flex justify-end pt-1"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-xs sm:text-sm font-semibold">Сохранить ссылки и тексты</button></div>' +
+              '</form>'
+            );
+          })() +
         '</div>' +
       '</div>';
   }
@@ -10789,8 +12489,645 @@ const ALL_GENRES = [
     }
   };
 
+
+  /* ======================= МАССОВЫЕ ДЕЙСТВИЯ С ГЛАВАМИ ======================= */
+  window.adminToggleSelectChapter = function (chId, checked) {
+    const set = new Set(adminState.selectedChapterIds || []);
+    if (checked) set.add(chId);
+    else set.delete(chId);
+    adminState.selectedChapterIds = Array.from(set);
+    renderAdminChapters(el('admin-root'));
+  };
+
+  window.adminSelectAllChapters = function (checked) {
+    adminState.selectedChapterIds = checked
+      ? (adminState.chapters || []).map(function (c) { return c.id; })
+      : [];
+    renderAdminChapters(el('admin-root'));
+  };
+
+  window.adminBulkChaptersAction = async function (action, extraPayload) {
+    const ids = adminState.selectedChapterIds || [];
+    if (!ids.length) {
+      showToast('Сначала отметьте галочками нужные главы', true);
+      return;
+    }
+    if (action === 'delete' && !window.confirm('Удалить выбранные главы (' + ids.length + ' шт.) вместе с их комментариями? Действие необратимо.')) {
+      return;
+    }
+    try {
+      const res = await request('/api/admin/chapters/bulk', {
+        method: 'POST',
+        body: Object.assign({
+          novelId: adminState.selectedNovelId,
+          chapterIds: ids,
+          action: action
+        }, extraPayload || {})
+      });
+      if (action === 'delete') {
+        adminState.selectedChapterIds = [];
+        if (ids.includes(adminState.editingChapterId)) adminState.editingChapterId = '';
+      }
+      await window.VL_APP.refreshBootstrap();
+      await renderAdminRoot();
+      showToast('Обновлено глав: ' + (res.affectedCount || ids.length));
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminBulkApplyFreeAt = function () {
+    const val = el('adm-bulk-free-at') ? el('adm-bulk-free-at').value : '';
+    window.adminBulkChaptersAction('set_free_at', { freeAt: val || null });
+  };
+
+  window.adminBulkShiftSchedule = function (hours) {
+    window.adminBulkChaptersAction('shift_schedule', { shiftHours: Number(hours) || 24 });
+  };
+
+  /* ======================= 8. МОДЕРАЦИЯ, ЖАЛОБЫ И РАССЫЛКИ ======================= */
+  function syncAdminReportsBadge(count) {
+    const badge = el('admin-reports-tab-badge');
+    if (!badge) return;
+    const n = Number(count) || 0;
+    badge.textContent = String(n);
+    badge.classList.toggle('hidden', n <= 0);
+  }
+
+  function renderAdminModeration(root) {
+    const d = adminState.modData || { comments: [], totalCommentsCount: 0, reports: [], openReportsCount: 0, broadcasts: [], novels: [] };
+    const subTab = adminState.modSubTab || 'reports';
+
+    const subTabsHtml =
+      '<div class="admin-tabs-bar" role="tablist" aria-label="Подразделы модерации">' +
+        '<button type="button" onclick="adminSwitchModSubTab(\'reports\')" class="admin-tab-btn ' + (subTab === 'reports' ? 'is-active' : '') + '">Очередь жалоб <span class="admin-tab-badge font-mono">' + (d.openReportsCount || 0) + '</span></button>' +
+        '<button type="button" onclick="adminSwitchModSubTab(\'comments\')" class="admin-tab-btn ' + (subTab === 'comments' ? 'is-active' : '') + '">Единая лента комментариев <span class="admin-tab-badge font-mono">' + (d.totalCommentsCount || 0) + '</span></button>' +
+        '<button type="button" onclick="adminSwitchModSubTab(\'broadcast\')" class="admin-tab-btn ' + (subTab === 'broadcast' ? 'is-active' : '') + '">Рассылка в колокольчик</button>' +
+      '</div>';
+
+    let bodyHtml = '';
+
+    if (subTab === 'reports') {
+      const list = d.reports || [];
+      const cardsHtml = list.length
+        ? list.map(function (r) {
+            const isOpen = r.status === 'OPEN';
+            const statusPill = r.status === 'OPEN'
+              ? '<span class="chapter-badge chapter-badge--banned">Открыта</span>'
+              : (r.status === 'RESOLVED'
+                  ? '<span class="chapter-badge chapter-badge--read">Комментарий удалён</span>'
+                  : '<span class="chapter-badge chapter-badge--free">Отклонена</span>');
+            return (
+              '<div class="mod-item-card ' + (isOpen ? 'is-open-report' : '') + ' space-y-3">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    statusPill +
+                    '<span class="chapter-badge chapter-badge--paid">' + escapeHtml(r.reasonLabel || r.reason) + '</span>' +
+                    '<span class="font-mono text-xs text-muted">' + escapeHtml(r.targetType === 'chapter' ? 'К главе' : 'К новелле') + ' · ' + escapeHtml(formatDateTimeRu(r.createdAt)) + '</span>' +
+                  '</div>' +
+                  '<span class="font-mono text-xs text-muted">Жалоба от: <strong class="text-main">' + escapeHtml(r.reporterName || 'Читатель') + '</strong></span>' +
+                '</div>' +
+                '<div class="text-xs text-muted">' +
+                  'Новелла: <strong class="text-main">' + escapeHtml(r.novelTitle) + '</strong>' +
+                  (r.chapterTitle ? (' · Глава: <strong class="text-main">' + escapeHtml(r.chapterTitle) + '</strong>') : '') +
+                  ' · Автор комментария: <strong class="text-main">' + escapeHtml(r.authorName) + '</strong>' +
+                  (r.authorBanned ? ' <span class="chapter-badge chapter-badge--banned">В бане</span>' : '') +
+                '</div>' +
+                '<div class="mod-quote-box whitespace-pre-wrap">' + escapeHtml(r.commentText || '—') + '</div>' +
+                (r.details ? '<div class="text-xs text-muted">Пояснение заявителя: <span class="text-main">' + escapeHtml(r.details) + '</span></div>' : '') +
+                '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+                  '<a href="' + escapeHtml(r.href || '#catalog') + '" class="px-3.5 py-1.5 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage">Перейти ↗</a>' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    (isOpen
+                      ? '<button type="button" onclick="adminResolveReport(\'' + escapeHtml(r.id) + '\', \'delete_comment\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Удалить комментарий</button>' +
+                        '<button type="button" onclick="adminResolveReport(\'' + escapeHtml(r.id) + '\', \'dismiss\')" class="px-3.5 py-1.5 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage">Отклонить жалобу</button>'
+                      : '') +
+                    (r.authorUserId && r.authorRole !== 'ADMIN' && !r.authorBanned
+                      ? '<button type="button" onclick="adminModQuickBan(\'' + escapeHtml(r.authorUserId) + '\', \'' + escapeHtml(r.authorName) + '\', \'' + escapeHtml(r.authorEmail || '') + '\')" class="px-3.5 py-1.5 rounded-full bg-soft border border-line text-xs font-semibold text-red-500">Забанить автора</button>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('')
+        : '<div class="empty-state-frame rounded-2xl p-10 text-center space-y-2">' +
+            '<p class="text-base font-bold text-main">Очередь жалоб пуста</p>' +
+            '<p class="text-xs text-muted">Читатели могут пожаловаться на любой комментарий прямо со страницы новеллы или главы.</p>' +
+          '</div>';
+
+      bodyHtml =
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-4">' +
+          '<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-line">' +
+            '<div>' +
+              '<h2 class="text-lg font-bold text-main">Очередь жалоб читателей</h2>' +
+              '<p class="text-xs text-muted mt-0.5">Быстрый разбор обращений по спойлерам, спаму и нарушениям правил.</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" onclick="adminSetModReportFilter(\'OPEN\')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ' + (adminState.modReportFilter === 'OPEN' ? 'bg-btn text-btntext' : 'bg-soft border border-line text-main') + '">Открытые (' + (d.openReportsCount || 0) + ')</button>' +
+              '<button type="button" onclick="adminSetModReportFilter(\'ALL\')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ' + (adminState.modReportFilter === 'ALL' ? 'bg-btn text-btntext' : 'bg-soft border border-line text-main') + '">Все</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="space-y-3">' + cardsHtml + '</div>' +
+        '</div>';
+    } else if (subTab === 'comments') {
+      const list = d.comments || [];
+      const feedHtml = list.length
+        ? list.map(function (c) {
+            return (
+              '<div class="mod-item-card space-y-2.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex flex-wrap items-center gap-2 min-w-0">' +
+                    '<span class="text-sm font-bold text-main">' + escapeHtml(c.authorName) + '</span>' +
+                    (c.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
+                    (c.authorBanned ? '<span class="chapter-badge chapter-badge--banned">Заблокирован</span>' : '') +
+                    '<span class="chapter-badge chapter-badge--free">' + (c.targetType === 'chapter' ? 'К главе' : 'К новелле') + (c.isReply ? ' · ответ' : '') + '</span>' +
+                    '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(c.createdAt)) + '</span>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                    '<a href="' + escapeHtml(c.href) + '" class="px-3 py-1 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage">Перейти</a>' +
+                    '<button type="button" onclick="adminModDeleteComment(\'' + escapeHtml(c.targetType) + '\', \'' + escapeHtml(c.id) + '\')" class="px-3 py-1 rounded-full bg-soft border border-line text-xs font-semibold text-red-500">Удалить</button>' +
+                    (c.userId && c.authorRole !== 'ADMIN' && !c.authorBanned
+                      ? '<button type="button" onclick="adminModQuickBan(\'' + escapeHtml(c.userId) + '\', \'' + escapeHtml(c.authorName) + '\', \'' + escapeHtml(c.authorEmail || '') + '\')" class="px-3 py-1 rounded-full bg-btn text-btntext text-xs font-semibold">Забанить</button>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="text-xs text-muted truncate">' +
+                  'Новелла: <strong class="text-main">' + escapeHtml(c.novelTitle) + '</strong>' +
+                  (c.chapterTitle ? (' · ' + escapeHtml(c.chapterTitle)) : '') +
+                  (c.authorEmail ? (' · ' + escapeHtml(c.authorEmail)) : '') +
+                '</div>' +
+                '<div class="mod-quote-box whitespace-pre-wrap">' + escapeHtml(c.text) + '</div>' +
+              '</div>'
+            );
+          }).join('')
+        : '<div class="empty-state-frame rounded-2xl p-10 text-center text-sm text-muted">Комментариев по этому фильтру пока нет.</div>';
+
+      bodyHtml =
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-4">' +
+          '<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-line">' +
+            '<div>' +
+              '<h2 class="text-lg font-bold text-main">Единая лента комментариев</h2>' +
+              '<p class="text-xs text-muted mt-0.5">Все комментарии к новеллам и главам в одном месте.</p>' +
+            '</div>' +
+            '<form onsubmit="adminSearchModComments(event)" class="flex flex-wrap items-center gap-2">' +
+              '<input id="adm-mod-q" type="search" value="' + escapeHtml(adminState.modQuery || '') + '" placeholder="Поиск по автору, слову, новелле..." class="editorial-input rounded-full px-4 py-2 text-xs sm:min-w-[240px]" />' +
+              '<select id="adm-mod-type" data-custom-select="pill" onchange="adminSetModType(this.value)" class="editorial-input rounded-full px-3.5 py-2 text-xs">' +
+                '<option value="all"' + (adminState.modType === 'all' ? ' selected' : '') + '>Все типы</option>' +
+                '<option value="novel"' + (adminState.modType === 'novel' ? ' selected' : '') + '>К новеллам</option>' +
+                '<option value="chapter"' + (adminState.modType === 'chapter' ? ' selected' : '') + '>К главам</option>' +
+              '</select>' +
+              '<button type="submit" class="px-4 py-2 rounded-full bg-btn text-btntext text-xs font-semibold">Найти</button>' +
+            '</form>' +
+          '</div>' +
+          '<div class="space-y-3 max-h-[620px] overflow-y-auto">' + feedHtml + '</div>' +
+        '</div>';
+    } else {
+      const novelOpts = (d.novels || []).map(function (n) {
+        return '<option value="' + escapeHtml(n.id) + '">' + escapeHtml(n.title) + '</option>';
+      }).join('');
+      const audLabels = { all: 'Все пользователи', subscribers: 'Только с абонементом', novel_fans: 'Коллекция новеллы' };
+      const historyHtml = (d.broadcasts && d.broadcasts.length)
+        ? d.broadcasts.map(function (b) {
+            return (
+              '<div class="rounded-2xl bg-page border border-line p-3.5 space-y-1.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="text-sm font-bold text-main">' + escapeHtml(b.title) + '</span>' +
+                  '<span class="chapter-badge chapter-badge--read">Получателей: ' + (b.recipientsCount || 0) + '</span>' +
+                '</div>' +
+                '<p class="text-xs text-muted leading-relaxed">' + escapeHtml(b.message) + '</p>' +
+                '<div class="font-mono text-[11px] text-muted">' +
+                  escapeHtml(audLabels[b.audience] || b.audience) +
+                  (b.novelTitle ? (' · «' + escapeHtml(b.novelTitle) + '»') : '') +
+                  ' · ' + escapeHtml(formatDateTimeRu(b.createdAt)) +
+                '</div>' +
+              '</div>'
+            );
+          }).join('')
+        : '<div class="empty-state-frame rounded-2xl p-6 text-center text-xs text-muted">Рассылок пока не было.</div>';
+
+      bodyHtml =
+        '<div class="grid lg:grid-cols-12 gap-6 items-start">' +
+          '<form onsubmit="adminSendBroadcast(event)" class="lg:col-span-7 editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-4">' +
+            '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+              '<div>' +
+                '<h2 class="text-lg font-bold text-main">Отправить уведомление в колокольчик</h2>' +
+                '<p class="text-xs text-muted mt-0.5">Мгновенно появится в иконке уведомлений у выбранной аудитории.</p>' +
+              '</div>' +
+              '<span id="adm-bc-status" class="font-mono text-xs text-muted"></span>' +
+            '</div>' +
+            '<div class="space-y-2">' +
+              '<label for="adm-bc-audience" class="block text-xs font-semibold text-main">Кому отправить</label>' +
+              '<select id="adm-bc-audience" data-custom-select="rect" onchange="adminToggleBroadcastNovelField()" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm">' +
+                '<option value="all">Всем зарегистрированным читателям</option>' +
+                '<option value="subscribers">Только владельцам активного абонемента</option>' +
+                '<option value="novel_fans">Только тем, у кого новелла в коллекции</option>' +
+              '</select>' +
+            '</div>' +
+            '<div id="adm-bc-novel-wrap" class="hidden space-y-1.5">' +
+              '<label for="adm-bc-novel" class="block text-xs font-semibold text-main">Выберите новеллу</label>' +
+              '<select id="adm-bc-novel" data-custom-select="rect" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm">' + novelOpts + '</select>' +
+            '</div>' +
+            '<div>' +
+              '<label for="adm-bc-title" class="block text-xs font-semibold text-main mb-1">Заголовок уведомления</label>' +
+              '<input id="adm-bc-title" type="text" required maxlength="120" placeholder="Например: Вышли сразу 3 новые главы!" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />' +
+            '</div>' +
+            '<div>' +
+              '<label for="adm-bc-message" class="block text-xs font-semibold text-main mb-1">Текст уведомления</label>' +
+              '<textarea id="adm-bc-message" rows="3" required maxlength="400" placeholder="Напишите сообщение для читателей..." class="editorial-input w-full rounded-xl p-3 text-sm resize-y"></textarea>' +
+            '</div>' +
+            '<div>' +
+              '<label for="adm-bc-href" class="block text-xs font-semibold text-main mb-1">Ссылка при клике (необязательно)</label>' +
+              '<input id="adm-bc-href" type="text" maxlength="200" placeholder="#catalog или #profile?tab=subscription" class="editorial-input w-full rounded-xl px-3.5 py-2 text-xs font-mono" />' +
+            '</div>' +
+            '<div class="flex justify-end pt-1"><button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Отправить уведомления</button></div>' +
+          '</form>' +
+
+          '<div class="lg:col-span-5 editorial-surface rounded-3xl bg-card border border-line p-6 space-y-3">' +
+            '<h2 class="text-base font-bold text-main pb-2 border-b border-line">История рассылок (' + (d.broadcasts ? d.broadcasts.length : 0) + ')</h2>' +
+            '<div class="space-y-2.5 max-h-[560px] overflow-y-auto">' + historyHtml + '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    root.innerHTML = '<div class="space-y-5">' + subTabsHtml + bodyHtml + '</div>';
+    if (window.VL_UI) window.VL_UI.initCustomSelects(root);
+  }
+
+  window.adminSwitchModSubTab = function (sub) {
+    adminState.modSubTab = sub || 'reports';
+    renderAdminModeration(el('admin-root'));
+  };
+
+  window.adminSetModReportFilter = function (status) {
+    adminState.modReportFilter = status === 'ALL' ? 'ALL' : 'OPEN';
+    renderAdminRoot();
+  };
+
+  window.adminSetModType = function (t) {
+    adminState.modType = t || 'all';
+    renderAdminRoot();
+  };
+
+  window.adminSearchModComments = function (e) {
+    e.preventDefault();
+    adminState.modQuery = (el('adm-mod-q') && el('adm-mod-q').value || '').trim();
+    renderAdminRoot();
+  };
+
+  window.adminResolveReport = async function (reportId, action) {
+    if (action === 'delete_comment' && !window.confirm('Удалить этот комментарий и закрыть жалобу?')) return;
+    try {
+      await request('/api/admin/reports/' + encodeURIComponent(reportId) + '/resolve', {
+        method: 'POST',
+        body: { action: action }
+      });
+      await window.VL_APP.refreshBootstrap();
+      await renderAdminRoot();
+      showToast(action === 'delete_comment' ? 'Комментарий удалён, жалоба закрыта' : 'Жалоба отклонена');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminModDeleteComment = async function (targetType, id) {
+    if (!window.confirm('Удалить этот комментарий?')) return;
+    try {
+      const url = targetType === 'chapter'
+        ? ('/api/chapter-reviews/' + encodeURIComponent(id))
+        : ('/api/comments/' + encodeURIComponent(id));
+      await request(url, { method: 'DELETE' });
+      await renderAdminRoot();
+      showToast('Комментарий удалён');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminModQuickBan = function (userId, name, email) {
+    if (typeof window.adminOpenBanModal === 'function') {
+      window.adminOpenBanModal(userId, name, email);
+    }
+  };
+
+  window.adminToggleBroadcastNovelField = function () {
+    const sel = el('adm-bc-audience');
+    const wrap = el('adm-bc-novel-wrap');
+    if (wrap && sel) wrap.classList.toggle('hidden', sel.value !== 'novel_fans');
+  };
+
+  window.adminSendBroadcast = async function (e) {
+    e.preventDefault();
+    const audience = el('adm-bc-audience') ? el('adm-bc-audience').value : 'all';
+    const novelId = el('adm-bc-novel') ? el('adm-bc-novel').value : '';
+    const title = (el('adm-bc-title') && el('adm-bc-title').value || '').trim();
+    const message = (el('adm-bc-message') && el('adm-bc-message').value || '').trim();
+    const href = (el('adm-bc-href') && el('adm-bc-href').value || '').trim();
+    try {
+      setStatus('adm-bc-status', 'Отправка...');
+      const res = await request('/api/admin/broadcast', {
+        method: 'POST',
+        body: { audience: audience, novelId: novelId, title: title, message: message, href: href }
+      });
+      await window.VL_APP.refreshBootstrap();
+      await renderAdminRoot();
+      showToast('Уведомление отправлено (получателей: ' + (res.sentCount || 0) + ')');
+    } catch (err) {
+      setStatus('adm-bc-status', err.message, true);
+      showToast(err.message, true);
+    }
+  };
+
+  /* ======================= 9. РЕДАКТОР ЖАНРОВ И ТЕГОВ ======================= */
+  function renderAdminTaxonomy(root) {
+    const tax = adminState.taxonomy || { genres: [], tags: [], genreCounts: {}, tagCounts: {} };
+    const genres = tax.genres || [];
+    const tags = tax.tags || [];
+    const gc = tax.genreCounts || {};
+    const tc = tax.tagCounts || {};
+
+    function buildColumn(kind, title, subtitle, list, counts, placeholder) {
+      const prefix = kind === 'tags' ? '#' : '';
+      const rowsHtml = list.length
+        ? list.map(function (item) {
+            const cnt = counts[item] || 0;
+            const safeVal = escapeHtml(item).replace(/'/g, '&#39;');
+            return (
+              '<div class="taxonomy-item-row">' +
+                '<div class="min-w-0 flex items-center gap-2">' +
+                  '<span class="text-sm font-semibold text-main truncate">' + prefix + escapeHtml(item) + '</span>' +
+                  '<span class="chapter-badge chapter-badge--free shrink-0">новелл: ' + cnt + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" onclick="adminRenameTaxonomyItem(\'' + kind + '\', \'' + safeVal + '\')" class="px-2.5 py-1 rounded-full bg-soft border border-line text-xs font-semibold text-main hover:bg-sage">Переименовать</button>' +
+                  '<button type="button" onclick="adminDeleteTaxonomyItem(\'' + kind + '\', \'' + safeVal + '\')" class="px-2.5 py-1 rounded-full bg-soft border border-line text-xs text-red-500" title="Удалить" aria-label="Удалить">✕</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('')
+        : '<div class="empty-state-frame rounded-2xl p-6 text-center text-xs text-muted">Список пуст.</div>';
+
+      return (
+        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">' +
+            '<div>' +
+              '<h2 class="text-lg font-bold text-main">' + title + ' (' + list.length + ')</h2>' +
+              '<p class="text-xs text-muted mt-0.5">' + subtitle + '</p>' +
+            '</div>' +
+            '<button type="button" onclick="adminResetTaxonomy(\'' + kind + '\')" class="px-3 py-1 rounded-full bg-soft border border-line text-[11px] font-semibold text-muted hover:text-main">Добавить базовые</button>' +
+          '</div>' +
+          '<form onsubmit="adminAddTaxonomyItem(event, \'' + kind + '\')" class="flex gap-2">' +
+            '<input id="adm-tax-new-' + kind + '" type="text" required minlength="2" maxlength="48" placeholder="' + placeholder + '" class="editorial-input flex-1 rounded-xl px-3.5 py-2 text-sm" />' +
+            '<button type="submit" class="px-4 py-2 rounded-full bg-btn text-btntext text-xs font-semibold shrink-0">+ Добавить</button>' +
+          '</form>' +
+          '<div class="space-y-2 max-h-[520px] overflow-y-auto">' + rowsHtml + '</div>' +
+        '</div>'
+      );
+    }
+
+    root.innerHTML =
+      '<div class="max-w-3xl">' +
+        buildColumn('genres', 'Жанры каталога', 'Отображаются в фильтре «Все жанры» и в карточках новелл.', genres, gc, 'Например: Мистика') +
+      '</div>';
+  }
+
+  window.adminAddTaxonomyItem = async function (e, kind) {
+    e.preventDefault();
+    const inp = el('adm-tax-new-' + kind);
+    const name = inp ? inp.value.trim() : '';
+    if (!name) return;
+    try {
+      await request('/api/admin/taxonomy/item', { method: 'POST', body: { kind: kind, name: name } });
+      await renderAdminRoot();
+      showToast((kind === 'tags' ? 'Тег' : 'Жанр') + ' «' + name + '» добавлен');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminRenameTaxonomyItem = async function (kind, oldName) {
+    const next = window.prompt('Новое название для «' + oldName + '» (автоматически обновится во всех новеллах):', oldName);
+    if (next === null) return;
+    const trimmed = next.trim();
+    if (!trimmed || trimmed === oldName) return;
+    try {
+      await request('/api/admin/taxonomy/item', { method: 'PATCH', body: { kind: kind, oldName: oldName, newName: trimmed } });
+      await window.VL_APP.refreshBootstrap();
+      await renderAdminRoot();
+      showToast('Переименовано в «' + trimmed + '»');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminDeleteTaxonomyItem = async function (kind, name) {
+    if (!window.confirm('Удалить «' + name + '» из списка и со всех новелл?')) return;
+    try {
+      await request('/api/admin/taxonomy/item', { method: 'DELETE', body: { kind: kind, name: name } });
+      await window.VL_APP.refreshBootstrap();
+      await renderAdminRoot();
+      showToast('Удалено: ' + name);
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminResetTaxonomy = async function (kind) {
+    try {
+      await request('/api/admin/taxonomy/reset', { method: 'POST', body: { kind: kind } });
+      await renderAdminRoot();
+      showToast('Базовый список восстановлен');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  /* ======================= 10. СОХРАНЕНИЕ ССЫЛОК И ТЕКСТОВ ИНТЕРФЕЙСА ======================= */
+  window.adminSaveInterfaceSettings = async function (e) {
+    e.preventDefault();
+    try {
+      setStatus('adm-ui-status', 'Сохранение...');
+      await request('/api/admin/settings/interface', {
+        method: 'PUT',
+        body: {
+          interfaceTexts: {
+            brandTooltip: el('adm-ui-tooltip') ? el('adm-ui-tooltip').value.trim() : '',
+            footerTagline: el('adm-ui-tagline') ? el('adm-ui-tagline').value.trim() : '',
+            heroCatalogBtn: el('adm-ui-btn-cat') ? el('adm-ui-btn-cat').value.trim() : '',
+            heroContinueBtn: el('adm-ui-btn-cont') ? el('adm-ui-btn-cont').value.trim() : ''
+          },
+          socialLinks: {
+            boosty: el('adm-soc-boosty') ? el('adm-soc-boosty').value.trim() : '',
+            vk: el('adm-soc-vk') ? el('adm-soc-vk').value.trim() : '',
+            telegram: el('adm-soc-tg') ? el('adm-soc-tg').value.trim() : ''
+          }
+        }
+      });
+      await window.VL_APP.refreshBootstrap();
+      setStatus('adm-ui-status', 'Сохранено ✓');
+      showToast('Ссылки и тексты интерфейса обновлены');
+    } catch (err) {
+      setStatus('adm-ui-status', err.message, true);
+      showToast(err.message, true);
+    }
+  };
+
+  /* ======================= 11. СИСТЕМА: РЕЖИМ ТЕХРАБОТ И РЕЗЕРВНОЕ КОПИРОВАНИЕ ======================= */
+  function renderAdminSystem(root) {
+    const m = Object.assign({}, DEFAULT_MAINTENANCE, (adminState.settings && adminState.settings.maintenance) || {});
+    const s = adminState.backupSummary || { novelsCount: 0, chaptersCount: 0, usersCount: 0, commentsCount: 0, approxKb: 0 };
+
+    root.innerHTML =
+      '<div class="grid lg:grid-cols-12 gap-6 items-start">' +
+        '<form onsubmit="adminSaveMaintenance(event)" class="lg:col-span-6 editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-4">' +
+          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
+            '<div>' +
+              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">Доступность сайта</span>' +
+              '<h2 class="text-lg font-bold text-main mt-1">Режим технических работ</h2>' +
+            '</div>' +
+            '<span class="chapter-badge ' + (m.enabled ? 'chapter-badge--banned' : 'chapter-badge--read') + '">' + (m.enabled ? 'Включён' : 'Сайт открыт') + '</span>' +
+          '</div>' +
+
+          '<label class="vl-consent-label items-center">' +
+            '<span class="vl-checkbox-wrap">' +
+              '<input id="adm-maint-enabled" type="checkbox"' + (m.enabled ? ' checked' : '') + ' class="vl-checkbox-native" />' +
+              '<span class="vl-checkbox-box" aria-hidden="true"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>' +
+            '</span>' +
+            '<span class="text-xs sm:text-sm font-semibold text-main leading-snug">Включить заглушку для читателей и гостей (администраторы продолжат видеть сайт)</span>' +
+          '</label>' +
+
+          '<div>' +
+            '<label for="adm-maint-title" class="block text-xs font-semibold text-main mb-1">Заголовок заглушки</label>' +
+            '<input id="adm-maint-title" type="text" required maxlength="120" value="' + escapeHtml(m.title || '') + '" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />' +
+          '</div>' +
+
+          '<div>' +
+            '<label for="adm-maint-msg" class="block text-xs font-semibold text-main mb-1">Сообщение читателям</label>' +
+            '<textarea id="adm-maint-msg" rows="3" required maxlength="500" class="editorial-input w-full rounded-xl p-3 text-sm resize-y">' + escapeHtml(m.message || '') + '</textarea>' +
+          '</div>' +
+
+          '<div>' +
+            '<label for="adm-maint-eta" class="block text-xs font-semibold text-main mb-1">Ориентировочное время открытия (необязательно)</label>' +
+            '<input id="adm-maint-eta" type="text" maxlength="120" value="' + escapeHtml(m.etaText || '') + '" placeholder="Например: Сегодня к 20:00 МСК" class="editorial-input w-full rounded-xl px-3.5 py-2 text-sm" />' +
+          '</div>' +
+
+          '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+            '<span id="adm-maint-status" class="font-mono text-xs text-muted"></span>' +
+            '<button type="submit" class="px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Сохранить режим</button>' +
+          '</div>' +
+        '</form>' +
+
+        '<div class="lg:col-span-6 editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-5">' +
+          '<div class="pb-3 border-b border-line">' +
+            '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">Сохранность данных</span>' +
+            '<h2 class="text-lg font-bold text-main mt-1">Резервное копирование (бэкап)</h2>' +
+          '</div>' +
+
+          '<div class="backup-stat-grid">' +
+            '<div class="backup-stat-tile"><div class="font-mono text-[11px] text-muted">Новелл</div><div class="font-mono text-xl font-bold text-main tabular-nums">' + s.novelsCount + '</div></div>' +
+            '<div class="backup-stat-tile"><div class="font-mono text-[11px] text-muted">Глав</div><div class="font-mono text-xl font-bold text-main tabular-nums">' + s.chaptersCount + '</div></div>' +
+            '<div class="backup-stat-tile"><div class="font-mono text-[11px] text-muted">Пользователей</div><div class="font-mono text-xl font-bold text-main tabular-nums">' + s.usersCount + '</div></div>' +
+            '<div class="backup-stat-tile"><div class="font-mono text-[11px] text-muted">Размер БД</div><div class="font-mono text-xl font-bold text-main tabular-nums">~' + s.approxKb + ' КБ</div></div>' +
+          '</div>' +
+
+          '<div class="p-4 rounded-2xl bg-soft border border-line space-y-3">' +
+            '<div class="text-sm font-bold text-main">Экспорт резервной копии в JSON</div>' +
+            '<label class="inline-flex items-center gap-2 text-xs text-main">' +
+              '<input id="adm-backup-include-users" type="checkbox" checked /> Включить аккаунты, закладки, прогресс и абонементы' +
+            '</label>' +
+            '<p class="text-[11px] text-muted leading-relaxed">В файл попадут новеллы, главы, жанры, настройки интерфейса, тариф, документы и комментарии. Удобно сохранять перед крупными правками и переносом на хостинг.</p>' +
+            '<div><button type="button" onclick="adminExportBackup()" class="px-5 py-2.5 rounded-full bg-btn text-btntext text-xs sm:text-sm font-semibold">↓ Скачать резервную копию (.json)</button></div>' +
+          '</div>' +
+
+          '<div class="p-4 rounded-2xl bg-soft border border-line space-y-3">' +
+            '<div class="text-sm font-bold text-main">Восстановление из файла</div>' +
+            '<p class="text-[11px] text-muted leading-relaxed">Выберите ранее сохранённый <code class="font-mono">.json</code>-файл резервной копии. Защищённые учётные записи администраторов всегда сохраняются.</p>' +
+            '<div class="flex flex-wrap items-center gap-3">' +
+              '<button type="button" onclick="adminTriggerImportBackup()" class="px-5 py-2.5 rounded-full bg-page border border-line text-xs sm:text-sm font-semibold text-main hover:bg-sage">↑ Загрузить и восстановить (.json)</button>' +
+              '<span id="adm-backup-status" class="font-mono text-xs text-muted"></span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  window.adminSaveMaintenance = async function (e) {
+    e.preventDefault();
+    try {
+      setStatus('adm-maint-status', 'Сохранение...');
+      const enabled = Boolean(el('adm-maint-enabled') && el('adm-maint-enabled').checked);
+      await request('/api/admin/settings/maintenance', {
+        method: 'PUT',
+        body: {
+          enabled: enabled,
+          title: el('adm-maint-title') ? el('adm-maint-title').value.trim() : '',
+          message: el('adm-maint-msg') ? el('adm-maint-msg').value.trim() : '',
+          etaText: el('adm-maint-eta') ? el('adm-maint-eta').value.trim() : ''
+        }
+      });
+      await window.VL_APP.refreshBootstrap();
+      await renderAdminRoot();
+      showToast(enabled ? 'Режим техработ включён' : 'Режим техработ отключён');
+    } catch (err) {
+      setStatus('adm-maint-status', err.message, true);
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminExportBackup = async function () {
+    const includeUsers = Boolean(el('adm-backup-include-users') && el('adm-backup-include-users').checked);
+    try {
+      const res = await request('/api/admin/backup/export?includeUsers=' + (includeUsers ? '1' : '0'));
+      const jsonStr = JSON.stringify(res.backup, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+      a.href = url;
+      a.download = 'vedmina-lavka-backup-' + stamp + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+      showToast('Резервная копия скачана');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  };
+
+  window.adminTriggerImportBackup = function () {
+    const inp = el('admin-backup-file-input');
+    if (!inp) return;
+    inp.value = '';
+    inp.onchange = function () {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const nCnt = parsed && parsed.data && Array.isArray(parsed.data.novels) ? parsed.data.novels.length : 0;
+          const cCnt = parsed && parsed.data && Array.isArray(parsed.data.chapters) ? parsed.data.chapters.length : 0;
+          if (!window.confirm('Восстановить данные из файла «' + file.name + '» (новелл: ' + nCnt + ', глав: ' + cCnt + ')? Текущие данные будут заменены.')) {
+            return;
+          }
+          setStatus('adm-backup-status', 'Восстановление...');
+          await request('/api/admin/backup/import', { method: 'POST', body: { backup: parsed } });
+          await window.VL_APP.refreshBootstrap();
+          await renderAdminRoot();
+          showToast('Резервная копия успешно восстановлена');
+        } catch (err) {
+          setStatus('adm-backup-status', err.message || 'Ошибка чтения JSON', true);
+          showToast(err.message || 'Некорректный файл резервной копии', true);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    };
+    inp.click();
+  };
+
   window.VL_ADMIN = {
-    open: renderAdminRoot
+    open: renderAdminRoot,
+    syncReportsBadge: syncAdminReportsBadge
   };
 })();
 
@@ -11221,6 +13558,9 @@ const ALL_GENRES = [
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const btn = $('header-theme-btn');
     if (btn) btn.setAttribute('aria-pressed', String(isDark));
+    if ($('mobile-theme-label')) $('mobile-theme-label').textContent = isDark ? 'Тёмная тема · Midnight' : 'Светлая тема · Sage & Rose';
+    if ($('mobile-theme-icon-moon')) $('mobile-theme-icon-moon').classList.toggle('hidden', isDark);
+    if ($('mobile-theme-icon-sun')) $('mobile-theme-icon-sun').classList.toggle('hidden', !isDark);
   }
 
   window.toggleTheme = function () {
@@ -11475,7 +13815,111 @@ const ALL_GENRES = [
     if (banLink && banLink.textContent !== supEmail) { banLink.href = 'mailto:' + supEmail; banLink.textContent = supEmail; }
     const delLink = $('delete-modal-support-link');
     if (delLink && delLink.textContent !== supEmail) { delLink.href = 'mailto:' + supEmail; delLink.textContent = supEmail; }
+    const maintSup = $('maintenance-support-link');
+    if (maintSup && maintSup.textContent !== supEmail) { maintSup.href = 'mailto:' + supEmail; maintSup.textContent = supEmail; }
+
+    // Тексты интерфейса (подсказка бренда, футер, кнопки баннера)
+    const it = Object.assign({}, window.VL_API.DEFAULT_INTERFACE_TEXTS || {}, (state.settings && state.settings.interfaceTexts) || {});
+    const tipEl = $('brand-hover-tip');
+    if (tipEl) {
+      const tipText = String(it.brandTooltip || '').trim();
+      tipEl.textContent = tipText;
+      tipEl.classList.toggle('hidden', !tipText);
+    }
+    if ($('footer-tagline')) $('footer-tagline').textContent = it.footerTagline || '';
+    if ($('hero-btn-catalog-label')) $('hero-btn-catalog-label').textContent = it.heroCatalogBtn || 'Книжные полки';
+    if ($('hero-btn-continue-label')) $('hero-btn-continue-label').textContent = it.heroContinueBtn || 'Продолжить чтение';
+
+    // Социальные сети (в футере и на экране техработ)
+    const sl = Object.assign({}, window.VL_API.DEFAULT_SOCIAL_LINKS || {}, (state.settings && state.settings.socialLinks) || {});
+    const socialItems = [
+      {
+        key: 'boosty',
+        label: 'Boosty',
+        url: sl.boosty,
+        svg: '<svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5h6L9 22l10.5-12h-6L13 2z"></path></svg>'
+      },
+      {
+        key: 'vk',
+        label: 'ВКонтакте',
+        url: sl.vk,
+        svg: '<svg class="footer-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"></path></svg>'
+      },
+      {
+        key: 'telegram',
+        label: 'Telegram',
+        url: sl.telegram,
+        svg: '<svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l6.8 2.5 2.6 7.2 3.5-4.2 5.4 3.7L21.5 3.5z"></path><path d="M9.3 13.3L21.5 3.5"></path></svg>'
+      }
+    ].filter(function (item) { return Boolean(item.url && /^https?:\/\//i.test(String(item.url).trim())); });
+
+    const socialsHtml = socialItems.length
+      ? socialItems.map(function (item) {
+          return '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="footer-social-btn">' + item.svg + '<span>' + item.label + '</span></a>';
+        }).join('')
+      : '<span class="text-xs text-muted">Ссылки скоро появятся</span>';
+    if ($('footer-socials-host') && $('footer-socials-host').dataset.sig !== socialsHtml) {
+      $('footer-socials-host').dataset.sig = socialsHtml;
+      $('footer-socials-host').innerHTML = socialsHtml;
+    }
+    if ($('maintenance-screen-socials') && $('maintenance-screen-socials').dataset.sig !== socialsHtml) {
+      $('maintenance-screen-socials').dataset.sig = socialsHtml;
+      $('maintenance-screen-socials').innerHTML = socialItems.length ? socialsHtml : '';
+    }
+
+    syncMaintenanceUI();
   }
+
+  function syncMaintenanceUI() {
+    const maint = Object.assign({}, window.VL_API.DEFAULT_MAINTENANCE || {}, (state.settings && state.settings.maintenance) || {});
+    const isAdmin = Boolean(state.user && state.user.role === 'ADMIN');
+    const adminBar = $('maintenance-admin-bar');
+    const screen = $('maintenance-screen');
+
+    if (adminBar) {
+      adminBar.classList.toggle('hidden', !(maint.enabled && isAdmin));
+    }
+    if (screen) {
+      const showOverlay = Boolean(maint.enabled && !isAdmin);
+      screen.classList.toggle('is-open', showOverlay);
+      if (showOverlay) {
+        if ($('maintenance-screen-title')) $('maintenance-screen-title').textContent = maint.title || 'Идёт обновление библиотеки';
+        if ($('maintenance-screen-message')) $('maintenance-screen-message').textContent = maint.message || '';
+        const etaEl = $('maintenance-screen-eta');
+        if (etaEl) {
+          const eta = String(maint.etaText || '').trim();
+          if (eta) {
+            etaEl.innerHTML = '<span class="chapter-badge chapter-badge--paid">Ориентировочно: ' + escapeHtml(eta) + '</span>';
+            etaEl.classList.remove('hidden');
+          } else {
+            etaEl.classList.add('hidden');
+          }
+        }
+      }
+    }
+  }
+
+  window.openAdminSystemFromBar = function () {
+    window.location.hash = '#admin';
+    window.setTimeout(function () {
+      if (typeof window.switchAdminSection === 'function') window.switchAdminSection('system');
+    }, 60);
+  };
+
+  window.quickDisableMaintenance = async function () {
+    try {
+      const cur = (state.settings && state.settings.maintenance) || {};
+      await request('/api/admin/settings/maintenance', {
+        method: 'PUT',
+        body: { enabled: false, title: cur.title || '', message: cur.message || '', etaText: cur.etaText || '' }
+      });
+      await refreshBootstrap();
+      if (state.route === 'admin' && window.VL_ADMIN) window.VL_ADMIN.open();
+      window.VL_API.showToast('Режим техработ отключён — сайт открыт для читателей');
+    } catch (err) {
+      window.VL_API.showToast(err.message, true);
+    }
+  };
 
   function getSupportEmail() {
     return (state.settings && state.settings.supportEmail) || window.VL_API.DEFAULT_SUPPORT_EMAIL || 'support@vedminalavka.ru';
@@ -11563,9 +14007,43 @@ const ALL_GENRES = [
     const isAdmin = Boolean(state.user && state.user.role === 'ADMIN');
     document.body.classList.toggle('copy-protected', !isAdmin);
     if ($('sidebar-admin-link')) $('sidebar-admin-link').classList.toggle('hidden', !isAdmin);
+    if ($('mobile-admin-section')) $('mobile-admin-section').classList.toggle('hidden', !isAdmin);
     if ($('mobile-admin-link')) $('mobile-admin-link').classList.toggle('hidden', !isAdmin);
     if ($('sidebar-stats-link')) $('sidebar-stats-link').classList.toggle('hidden', !isAdmin);
     if ($('mobile-stats-link')) $('mobile-stats-link').classList.toggle('hidden', !isAdmin);
+
+    const mobUserCard = $('mobile-menu-user-card');
+    if (mobUserCard) {
+      if (state.user) {
+        const hasSub = Boolean(state.subscription && state.subscription.isActive);
+        mobUserCard.innerHTML =
+          '<div class="flex items-center justify-between gap-3">' +
+            '<a href="#profile?tab=profile" onclick="toggleMobileMenu(false)" class="flex items-center gap-3 min-w-0 flex-1">' +
+              getAvatarHtml('w-11 h-11', 'text-sm') +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="text-sm font-bold text-main truncate">' + escapeHtml(state.user.name) + '</span>' +
+                  (hasSub ? getSubMoonBadgeHtml({ title: 'Активный абонемент' }) : '') +
+                '</div>' +
+                '<div class="font-mono text-[11px] text-muted truncate">' + (hasSub ? 'Абонемент активен' : escapeHtml(state.user.email)) + '</div>' +
+              '</div>' +
+            '</a>' +
+            '<a href="#profile?tab=profile" onclick="toggleMobileMenu(false)" class="px-3.5 py-1.5 rounded-full bg-page border border-line font-mono text-xs font-semibold text-main shrink-0">Профиль</a>' +
+          '</div>';
+      } else {
+        mobUserCard.innerHTML =
+          '<div class="space-y-3">' +
+            '<div class="space-y-0.5">' +
+              '<div class="text-sm font-bold text-main">Добро пожаловать!</div>' +
+              '<p class="text-xs text-muted leading-snug">Войдите или создайте аккаунт, чтобы читать главы и собирать коллекцию.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<button type="button" onclick="toggleMobileMenu(false); openAuthModal(\'register\')\" class="py-2 px-3 rounded-full bg-btn text-btntext text-xs font-semibold text-center">Регистрация</button>' +
+              '<button type="button" onclick="toggleMobileMenu(false); openAuthModal(\'login\')\" class="py-2 px-3 rounded-full bg-page border border-line text-main text-xs font-semibold text-center">Войти</button>' +
+            '</div>' +
+          '</div>';
+      }
+    }
 
     const catCount = String(state.stats.totalNovels || 0);
     const favCount = String(state.favoriteIds.size || 0);
@@ -11885,8 +14363,9 @@ const ALL_GENRES = [
     // Последние обновления
     if ($('home-block-updates')) $('home-block-updates').classList.toggle('hidden', blocks.showLatestUpdates === false);
     if ($('home-updates-list')) {
-      $('home-updates-list').innerHTML = state.latestUpdates.length
-        ? state.latestUpdates.map(function (u) {
+      const updatesTop5 = (state.latestUpdates || []).slice(0, 5);
+      $('home-updates-list').innerHTML = updatesTop5.length
+        ? updatesTop5.map(function (u) {
             return (
               '<div class="py-4 flex flex-col items-start gap-2.5">' +
                 '<div class="w-full min-w-0">' +
@@ -11958,7 +14437,7 @@ const ALL_GENRES = [
           genreSel.innerHTML = '<option value="all">Все жанры</option>' + res.genres.map(function (g) {
             return '<option value="' + escapeHtml(g) + '">' + escapeHtml(g) + '</option>';
           }).join('');
-          genreSel.value = cur;
+          genreSel.value = res.genres.includes(cur) ? cur : 'all';
         }
       }
 
@@ -12197,9 +14676,14 @@ const ALL_GENRES = [
                             (rep.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
                             '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(rep.createdAt)) + '</span>' +
                           '</div>' +
-                          (rep.canDelete
-                            ? '<button type="button" onclick="handleDeleteNovelComment(\'' + escapeHtml(rep.id) + '\')" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-soft border border-line text-muted hover:text-main shrink-0">Удалить</button>'
-                            : '') +
+                          '<div class="flex items-center gap-2 shrink-0">' +
+                            (state.user && state.user.id !== rep.userId
+                              ? '<button type="button" onclick="openReportCommentModal(\'novel\', \'' + escapeHtml(rep.id) + '\')" class="comment-report-btn" title="Пожаловаться на комментарий">⚑ Пожаловаться</button>'
+                              : '') +
+                            (rep.canDelete
+                              ? '<button type="button" onclick="handleDeleteNovelComment(\'' + escapeHtml(rep.id) + '\')" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-soft border border-line text-muted hover:text-main shrink-0">Удалить</button>'
+                              : '') +
+                          '</div>' +
                         '</div>' +
                         '<p class="comment-text text-sm text-main leading-relaxed whitespace-pre-wrap">' + escapeHtml(rep.text) + '</p>' +
                       '</div>' +
@@ -12224,8 +14708,11 @@ const ALL_GENRES = [
                         : '') +
                     '</div>' +
                     '<p class="comment-text text-sm text-main leading-relaxed whitespace-pre-wrap">' + escapeHtml(c.text) + '</p>' +
-                    '<div class="pt-1">' +
+                    '<div class="pt-1 flex flex-wrap items-center gap-4">' +
                       '<button type="button" onclick="setNovelReplyTarget(\'' + escapeHtml(c.id) + '\')" class="font-mono text-[11px] text-muted hover:text-main font-semibold">↩ Ответить</button>' +
+                      (state.user && state.user.id !== c.userId
+                        ? '<button type="button" onclick="openReportCommentModal(\'novel\', \'' + escapeHtml(c.id) + '\')" class="comment-report-btn">⚑ Пожаловаться</button>'
+                        : '') +
                     '</div>' +
                     replyFormHtml +
                   '</div>' +
@@ -12241,8 +14728,23 @@ const ALL_GENRES = [
     }
 
     // Вкладка «Главы» (по умолчанию)
+    const guestBannerHtml = !state.user
+      ? '<div class="rounded-2xl bg-section border border-line p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 mb-3">' +
+          '<div class="space-y-0.5 min-w-0">' +
+            '<div class="text-sm font-bold text-main">Чтение глав доступно после регистрации</div>' +
+            '<p class="text-xs text-muted">Создайте бесплатный аккаунт или войдите, чтобы открыть текст глав.</p>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+            '<button type="button" onclick="openAuthModal(\'register\')\" class="px-4 py-2 rounded-full bg-btn text-btntext text-xs font-semibold">Зарегистрироваться</button>' +
+            '<button type="button" onclick="openAuthModal(\'login\')\" class="px-4 py-2 rounded-full bg-card border border-line text-main text-xs font-semibold hover:bg-soft">Войти</button>' +
+          '</div>' +
+        '</div>'
+      : '';
+
     panel.innerHTML = chapters.length
-      ? '<div class="space-y-2.5">' + chapters.map(function (ch) {
+      ? guestBannerHtml + '<div class="space-y-2.5">' + chapters.map(function (ch) {
+          const btnText = !state.user ? 'Войти для чтения' : (ch.canRead ? 'Читать' : 'По абонементу');
+          const btnCls = ch.canRead ? 'rose-tint-pill' : 'bg-card border border-line text-muted';
           return (
             '<div class="rounded-2xl bg-section border border-line px-5 py-4 flex flex-wrap items-center justify-between gap-3">' +
               '<div class="min-w-0 space-y-1.5">' +
@@ -12256,8 +14758,8 @@ const ALL_GENRES = [
                   ? '<div><span class="chapter-badge chapter-badge--timer" title="Бесплатный доступ откроется ' + escapeHtml(formatDateTimeRu(ch.freeAt)) + '">' + escapeHtml(formatTimeUntilFree(ch.freeAt)) + '</span></div>'
                   : '') +
               '</div>' +
-              '<a href="#chapter/' + escapeHtml(ch.id) + '" class="font-mono text-xs px-3.5 py-1.5 rounded-full ' + (ch.canRead ? 'rose-tint-pill' : 'bg-card border border-line text-muted') + ' hover:opacity-90 shrink-0">' +
-                (ch.canRead ? 'Читать' : 'По абонементу') +
+              '<a href="#chapter/' + escapeHtml(ch.id) + '" class="font-mono text-xs px-3.5 py-1.5 rounded-full ' + btnCls + ' hover:opacity-90 shrink-0">' +
+                btnText +
               '</a>' +
             '</div>'
           );
@@ -12824,9 +15326,14 @@ const ALL_GENRES = [
                           (rep.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
                           '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(rep.createdAt)) + '</span>' +
                         '</div>' +
-                        (rep.canDelete
-                          ? '<button type="button" onclick="handleDeleteChapterReview(\'' + escapeHtml(rep.id) + '\')" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-soft border border-line text-muted hover:text-main shrink-0">Удалить</button>'
-                          : '') +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                          (state.user && state.user.id !== rep.userId
+                            ? '<button type="button" onclick="openReportCommentModal(\'chapter\', \'' + escapeHtml(rep.id) + '\')" class="comment-report-btn" title="Пожаловаться на комментарий">⚑ Пожаловаться</button>'
+                            : '') +
+                          (rep.canDelete
+                            ? '<button type="button" onclick="handleDeleteChapterReview(\'' + escapeHtml(rep.id) + '\')" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-soft border border-line text-muted hover:text-main shrink-0">Удалить</button>'
+                            : '') +
+                        '</div>' +
                       '</div>' +
                       '<p class="comment-text text-sm text-main leading-relaxed whitespace-pre-wrap">' + escapeHtml(rep.text) + '</p>' +
                     '</div>' +
@@ -12851,8 +15358,11 @@ const ALL_GENRES = [
                       : '') +
                   '</div>' +
                   '<p class="comment-text text-sm text-main leading-relaxed whitespace-pre-wrap">' + escapeHtml(r.text) + '</p>' +
-                  '<div class="pt-1">' +
+                  '<div class="pt-1 flex flex-wrap items-center gap-4">' +
                     '<button type="button" onclick="setReaderReplyTarget(\'' + escapeHtml(r.id) + '\')" class="font-mono text-[11px] text-muted hover:text-main font-semibold">↩ Ответить</button>' +
+                    (state.user && state.user.id !== r.userId
+                      ? '<button type="button" onclick="openReportCommentModal(\'chapter\', \'' + escapeHtml(r.id) + '\')" class="comment-report-btn">⚑ Пожаловаться</button>'
+                      : '') +
                   '</div>' +
                   replyFormHtml +
                 '</div>' +
@@ -13083,6 +15593,48 @@ const ALL_GENRES = [
         if (state.user) window.saveReaderProgressNow(false);
       }, 60);
     } catch (err) {
+      if (err.status === 401 && err.code === 'AUTH_REQUIRED' && err.data) {
+        const d = err.data;
+        state.reader.isLocked = true;
+        state.reader.novelId = null;
+        state.reader.novelSlug = d.novel.slug;
+        sendPresencePing();
+        state.reader.novelTitle = d.novel.title;
+        state.reader.prevChapterId = d.nav.prevChapterId;
+        state.reader.nextChapterId = d.nav.nextChapterId;
+
+        if ($('reader-novel-title')) $('reader-novel-title').textContent = d.novel.title;
+        if ($('reader-chapter-label')) $('reader-chapter-label').textContent = d.chapter.title;
+        if ($('reader-progress-chapter-text')) $('reader-progress-chapter-text').textContent = 'Глава ' + d.chapter.index + ' из ' + d.chapter.totalChapters;
+        if ($('reader-prev-btn')) $('reader-prev-btn').disabled = !d.nav.prevChapterId;
+        if ($('reader-next-btn')) $('reader-next-btn').disabled = !d.nav.nextChapterId;
+        renderReaderToc(d.toc, d.chapter.id);
+
+        if (art) {
+          art.innerHTML =
+            '<div class="text-center py-8 sm:py-10 space-y-6">' +
+              '<div class="maintenance-moon-ornament" aria-hidden="true">' +
+                '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>' +
+              '</div>' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex flex-wrap items-center justify-center gap-2">' +
+                  '<span class="chapter-badge chapter-badge--paid">Требуется регистрация</span>' +
+                  '<span class="chapter-badge ' + (d.chapter.isPaid ? 'chapter-badge--paid' : 'chapter-badge--free') + '">' + (d.chapter.isPaid ? 'Абонемент' : 'Бесплатная глава') + '</span>' +
+                '</div>' +
+                '<h1 class="text-2xl sm:text-3xl font-bold heading-tight text-main">Зарегистрируйтесь, чтобы читать главы</h1>' +
+                '<p class="font-mono text-xs text-muted">' + escapeHtml(d.novel.title) + ' · ' + escapeHtml(d.chapter.title) + '</p>' +
+                '<p class="text-sm text-muted max-w-lg mx-auto leading-relaxed">Регистрация бесплатна и занимает меньше минуты. Сразу после входа эта глава откроется, а ваша позиция чтения будет сохраняться автоматически.</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap justify-center gap-3 pt-1">' +
+                '<button type="button" onclick="openAuthModal(\'register\')\" class="px-6 py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Зарегистрироваться</button>' +
+                '<button type="button" onclick="openAuthModal(\'login\')\" class="px-5 py-3 rounded-full bg-section border border-line text-sm font-semibold text-main hover:bg-soft">Войти в аккаунт</button>' +
+                '<a href="#novel/' + escapeHtml(d.novel.slug) + '" class="px-5 py-3 rounded-full bg-page border border-line text-sm font-semibold text-muted hover:text-main">К списку глав</a>' +
+              '</div>' +
+            '</div>';
+        }
+        return;
+      }
+
       if (err.status === 403 && err.code === 'SUBSCRIPTION_REQUIRED' && err.data) {
         const d = err.data;
         state.reader.isLocked = true;
@@ -13155,12 +15707,164 @@ const ALL_GENRES = [
     }
   };
 
-  /* ======================= ЛИЧНЫЙ КАБИНЕТ (СТРОГО 5 РАЗДЕЛОВ) ======================= */
+  /* ======================= ЖАЛОБЫ НА КОММЕНТАРИИ ======================= */
+  let reportTargetState = null;
+
+  window.openReportCommentModal = function (targetType, targetId) {
+    if (!state.user) { window.openAuthModal('login'); return; }
+    let found = null;
+    if (targetType === 'chapter') {
+      found = (state.reader.reviews || []).find(function (x) { return x.id === targetId; });
+    } else {
+      found = ((state.currentNovelData && state.currentNovelData.comments) || []).find(function (x) { return x.id === targetId; });
+    }
+    reportTargetState = { targetType: targetType === 'chapter' ? 'chapter' : 'novel', targetId: targetId };
+    const prev = $('report-target-preview');
+    if (prev) {
+      prev.innerHTML = found
+        ? '<div class="font-semibold text-main mb-1">' + escapeHtml(found.authorName || 'Читатель') + '</div><div class="text-muted whitespace-pre-wrap">' + escapeHtml((found.text || '').slice(0, 220)) + '</div>'
+        : '<div class="text-muted">Комментарий выбран для проверки модератором.</div>';
+    }
+    if ($('report-details')) $('report-details').value = '';
+    if ($('report-modal-err')) $('report-modal-err').classList.add('hidden');
+    const firstRadio = document.querySelector('input[name="report-reason"]');
+    if (firstRadio) firstRadio.checked = true;
+    openModalEl($('report-comment-modal'));
+  };
+
+  window.closeReportCommentModal = function () {
+    reportTargetState = null;
+    closeModalEl($('report-comment-modal'));
+  };
+
+  if ($('report-comment-modal')) {
+    $('report-comment-modal').addEventListener('click', function (e) {
+      if (e.target === $('report-comment-modal')) window.closeReportCommentModal();
+    });
+  }
+
+  window.submitReportComment = async function (e) {
+    e.preventDefault();
+    if (!reportTargetState) return;
+    const errEl = $('report-modal-err');
+    if (errEl) errEl.classList.add('hidden');
+    const checkedRadio = document.querySelector('input[name="report-reason"]:checked');
+    const reason = checkedRadio ? checkedRadio.value : 'НАРУШЕНИЕ_ПРАВИЛ';
+    const details = ($('report-details') && $('report-details').value || '').trim();
+    try {
+      await request('/api/reports', {
+        method: 'POST',
+        body: {
+          targetType: reportTargetState.targetType,
+          targetId: reportTargetState.targetId,
+          reason: reason,
+          details: details
+        }
+      });
+      window.closeReportCommentModal();
+      window.VL_API.showToast('Жалоба отправлена модераторам. Спасибо!');
+    } catch (err) {
+      if (errEl) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
+    }
+  };
+
+  /* ======================= ЛИЧНЫЙ КАБИНЕТ ======================= */
   window.switchCabinetTab = function (tab) {
-    const valid = ['profile', 'collection', 'history', 'continue', 'subscription'];
+    const valid = ['profile', 'collection', 'calendar', 'history', 'continue', 'subscription'];
     state.cabinetTab = valid.includes(tab) ? tab : 'profile';
     window.location.hash = '#profile?tab=' + state.cabinetTab;
   };
+
+  function renderCabinetReleaseCalendar(root, data) {
+    if (!data || !data.hasFavorites) {
+      root.innerHTML =
+        '<div class="empty-state-frame rounded-3xl p-10 sm:p-12 text-center space-y-4">' +
+          '<div class="maintenance-moon-ornament" aria-hidden="true"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></div>' +
+          '<div class="space-y-1.5">' +
+            '<h2 class="text-xl font-bold text-main">Ваш персональный календарь пока пуст</h2>' +
+            '<p class="text-sm text-muted max-w-md mx-auto">Здесь отображается расписание выхода глав на ближайшие 7 дней только для тех новелл, которые вы добавили в «Мою коллекцию».</p>' +
+          '</div>' +
+          '<a href="#catalog" class="inline-block px-6 py-3 rounded-full bg-btn text-btntext text-sm font-semibold">Выбрать новеллы в коллекцию →</a>' +
+        '</div>';
+      return;
+    }
+
+    const days = data.days || [];
+    const daysHtml = days.map(function (day) {
+      const evs = day.events || [];
+      const badgeRight = day.isToday
+        ? '<span class="release-day-today-pill">Сегодня</span>'
+        : (day.isTomorrow
+            ? '<span class="chapter-badge chapter-badge--paid">Завтра</span>'
+            : (evs.length ? '<span class="chapter-badge chapter-badge--read">глав: ' + evs.length + '</span>' : ''));
+
+      const eventsHtml = evs.length
+        ? '<div class="space-y-2.5">' + evs.map(function (ev) {
+            let statusChip = '';
+            if (ev.eventType === 'released_today') {
+              statusChip = '<span class="chapter-badge chapter-badge--read">Вышла сегодня</span>';
+            } else if (ev.eventType === 'free_unlock') {
+              statusChip = '<span class="chapter-badge chapter-badge--timer">Станет бесплатной</span>';
+            } else {
+              statusChip = '<span class="chapter-badge chapter-badge--scheduled">Выход главы</span>';
+            }
+            const accessChip = ev.eventType === 'free_unlock'
+              ? ''
+              : (ev.isPaid ? '<span class="chapter-badge chapter-badge--paid">Абонемент</span>' : '<span class="chapter-badge chapter-badge--free">Бесплатно</span>');
+            const href = ev.canOpen ? ('#chapter/' + escapeHtml(ev.chapterId)) : ('#novel/' + escapeHtml(ev.novelSlug));
+            const thumb = ev.coverUrl
+              ? '<div class="release-event-thumb"><img src="' + escapeHtml(ev.coverUrl) + '" alt="" loading="lazy" decoding="async" /></div>'
+              : '<div class="release-event-thumb">' + escapeHtml((ev.novelTitle || 'В').charAt(0)) + '</div>';
+
+            return (
+              '<a href="' + href + '" class="release-event-card group">' +
+                thumb +
+                '<div class="flex-1 min-w-0 space-y-1">' +
+                  '<div class="flex items-center justify-between gap-2">' +
+                    '<span class="font-mono text-[11px] font-semibold text-muted">' + escapeHtml(ev.timeLabel) + '</span>' +
+                    statusChip +
+                  '</div>' +
+                  '<div class="text-sm font-bold text-main group-hover:underline leading-snug">' + escapeHtml(ev.novelTitle) + '</div>' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="font-mono text-xs text-muted truncate">' + escapeHtml(ev.chapterTitle) + '</span>' +
+                    accessChip +
+                  '</div>' +
+                '</div>' +
+              '</a>'
+            );
+          }).join('') + '</div>'
+        : '<div class="release-day-empty">На этот день релизов из вашей коллекции не запланировано</div>';
+
+      return (
+        '<div class="release-day-card ' + (day.isToday ? 'is-today ' : '') + (evs.length ? 'has-events' : '') + '">' +
+          '<div class="release-day-head">' +
+            '<div>' +
+              '<div class="release-day-weekday">' + escapeHtml(day.weekdayLabel) + '</div>' +
+              '<div class="release-day-date">' + escapeHtml(day.dateLabel) + '</div>' +
+            '</div>' +
+            badgeRight +
+          '</div>' +
+          eventsHtml +
+        '</div>'
+      );
+    }).join('');
+
+    root.innerHTML =
+      '<div class="space-y-6">' +
+        '<div class="release-cal-hero flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+          '<div class="space-y-1.5 min-w-0">' +
+            '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">Ближайшие 7 дней · ' + escapeHtml(data.weekRangeLabel || '') + '</span>' +
+            '<h2 class="text-xl sm:text-2xl font-extrabold text-main">Расписание выхода глав из вашей коллекции</h2>' +
+            '<p class="text-xs sm:text-sm text-muted">Показаны запланированные релизы и бесплатные открытия глав только для ваших избранных новелл.</p>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+            '<span class="chapter-badge chapter-badge--free">В коллекции: ' + (data.favoritesCount || 0) + '</span>' +
+            '<span class="chapter-badge chapter-badge--paid">Событий на неделе: ' + (data.totalEvents || 0) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="release-cal-week-grid">' + daysHtml + '</div>' +
+      '</div>';
+  }
 
   async function renderCabinet(txToVerify) {
     const root = $('profile-root');
@@ -13169,6 +15873,7 @@ const ALL_GENRES = [
     const CABINET_HEADERS = {
       profile: { eyebrow: 'Персональное пространство', title: 'Личный кабинет' },
       collection: { eyebrow: 'Избранные новеллы', title: 'Моя коллекция' },
+      calendar: { eyebrow: 'Расписание на неделю', title: 'Календарь релизов' },
       history: { eyebrow: 'Прочитанные главы', title: 'История чтения' },
       continue: { eyebrow: 'Последняя позиция', title: 'Продолжить чтение' },
       subscription: { eyebrow: 'Персональное пространство', title: 'Личный кабинет' }
@@ -13220,6 +15925,9 @@ const ALL_GENRES = [
               '<p class="text-lg font-semibold text-main">В вашей коллекции пока нет новелл</p>' +
               '<a href="#catalog" class="inline-block px-6 py-2.5 rounded-full bg-btn text-btntext text-sm font-semibold">Перейти на книжные полки</a>' +
             '</div>';
+      } else if (state.cabinetTab === 'calendar') {
+        const calData = await request('/api/user/release-calendar');
+        renderCabinetReleaseCalendar(root, calData);
       } else if (state.cabinetTab === 'history') {
         const res = await request('/api/user/history');
         const items = res.history || [];
@@ -14203,7 +16911,7 @@ const ALL_GENRES = [
     document.querySelectorAll('[data-route]').forEach(function (link) {
       let active = link.getAttribute('data-route') === activeNav;
       if (!active && link.getAttribute('data-bottom-group') === 'cabinet') {
-        active = ['profile', 'history', 'continue', 'subscription'].includes(activeNav);
+        active = ['profile', 'calendar', 'history', 'continue', 'subscription'].includes(activeNav);
       }
       link.classList.toggle('is-active-nav', active);
       if (active) link.setAttribute('aria-current', 'page');
@@ -14256,7 +16964,7 @@ const ALL_GENRES = [
       }
     } else if (path === 'profile') {
       const tabParam = qs.get('tab');
-      const valid = ['profile', 'collection', 'history', 'continue', 'subscription'];
+      const valid = ['profile', 'collection', 'calendar', 'history', 'continue', 'subscription'];
       if (tabParam && !valid.includes(tabParam)) {
         showNotFoundPage('Запрошенный раздел личного кабинета не найден.');
       } else {
@@ -14295,6 +17003,7 @@ const ALL_GENRES = [
     state.newest = data.newest || [];
     state.latestUpdates = data.latestUpdates || [];
     state.nextScheduledAt = data.nextScheduledAt || null;
+    state.openReportsCount = Number(data.openReportsCount) || 0;
 
     if (state.user && state.user.readerPrefs) {
       state.readerPrefs = Object.assign({ fontSize: 19, lineHeight: 1.85, readerTheme: 'site', autoScrollSpeed: 3 }, state.user.readerPrefs);
@@ -14302,6 +17011,9 @@ const ALL_GENRES = [
 
     syncSiteAssets();
     renderHeaderAuth();
+    if (window.VL_ADMIN && typeof window.VL_ADMIN.syncReportsBadge === 'function') {
+      window.VL_ADMIN.syncReportsBadge(state.openReportsCount || 0);
+    }
     applyReaderPrefsUI();
     scheduleAutoReleaseCheck();
     sendPresencePing();
