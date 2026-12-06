@@ -678,21 +678,21 @@ img, video {
       z-index: 0;
       transition: opacity 0.45s ease;
     }
-    #hero-bg-light { opacity: 1; }
-    #hero-bg-dark { opacity: 0; }
-    [data-theme="dark"] #hero-bg-light { opacity: 0; }
-    [data-theme="dark"] #hero-bg-dark { opacity: 1; }
+    #hero-bg-light { opacity: 1 !important; }
+    #hero-bg-dark,
+    [data-theme="dark"] #hero-bg-dark { opacity: 0 !important; display: none !important; }
+    [data-theme="dark"] #hero-bg-light { opacity: 1 !important; }
 
     .hero-bg-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(100deg, rgba(242, 246, 239, 0.94) 0%, rgba(242, 246, 239, 0.84) 44%, rgba(240, 197, 210, 0.34) 74%, rgba(242, 246, 239, 0.16) 100%);
+      background: linear-gradient(100deg, rgba(242, 246, 239, 0.9) 0%, rgba(242, 246, 239, 0.78) 44%, rgba(240, 197, 210, 0.28) 74%, rgba(242, 246, 239, 0.12) 100%);
       transition: background 0.25s ease;
     }
     [data-theme="dark"] .hero-bg-scrim {
-      background: linear-gradient(100deg, rgba(11, 13, 26, 0.94) 0%, rgba(11, 13, 26, 0.78) 44%, rgba(11, 13, 26, 0.36) 74%, rgba(11, 13, 26, 0.18) 100%);
+      background: linear-gradient(100deg, rgba(11, 13, 26, 0.76) 0%, rgba(11, 13, 26, 0.54) 44%, rgba(11, 13, 26, 0.22) 74%, rgba(11, 13, 26, 0.08) 100%);
     }
     .hero-text-backdrop { text-shadow: 0 2px 16px rgba(242, 246, 239, 0.75); }
     [data-theme="dark"] .hero-text-backdrop { text-shadow: 0 2px 18px rgba(11, 13, 26, 0.72); }
@@ -1101,17 +1101,17 @@ img, video {
   position: absolute;
   inset: 10px;
   border-radius: 1rem;
-  border: 1px solid rgba(57, 70, 61, 0.1);
+  border: 1px solid rgba(57, 70, 61, 0.12);
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 2.8rem;
+  justify-content: center;
 }
 [data-theme="dark"] .card-book-ornament {
-  border-color: rgba(185, 201, 245, 0.12);
+  border-color: rgba(185, 201, 245, 0.14);
 }
 .fullbleed-card.has-cover .card-book-ornament {
   display: none;
@@ -1121,20 +1121,20 @@ img, video {
   font-family: 'Lora', Georgia, serif;
   font-style: italic;
   font-weight: 600;
-  font-size: 5.5rem;
+  font-size: 6.2rem;
   line-height: 0.85;
   color: var(--rose-deep);
-  opacity: 0.14;
+  opacity: 0.09;
   user-select: none;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 [data-theme="dark"] .card-monogram {
   color: var(--gold);
-  opacity: 0.13;
+  opacity: 0.09;
 }
 .fullbleed-card:hover .card-monogram {
   transform: scale(1.06) translateY(-2px);
-  opacity: 0.22;
+  opacity: 0.16;
 }
 
 .card-crest-line {
@@ -1148,13 +1148,99 @@ img, video {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
+/* Композиционное положение названий новелл на карточках (шрифт не меняется) */
+.novel-card-title-box {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.6rem;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.fullbleed-card.has-cover .novel-card-title-box {
+  margin-top: auto;
+  margin-bottom: 0.65rem;
+  padding: 0.8rem 0.85rem 0.7rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(28, 17, 24, 0.28) 0%, rgba(28, 17, 24, 0.62) 100%);
+  border: 1px solid rgba(240, 197, 210, 0.24);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+[data-theme="dark"] .fullbleed-card.has-cover .novel-card-title-box {
+  background: linear-gradient(180deg, rgba(11, 13, 26, 0.32) 0%, rgba(11, 13, 26, 0.68) 100%);
+  border-color: rgba(185, 201, 245, 0.22);
+}
+
+.novel-title-flourish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: min(108px, 60%);
+  pointer-events: none;
+}
+.novel-title-flourish::before,
+.novel-title-flourish::after {
+  content: '';
+  flex: 1 1 0%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-main));
+  opacity: 0.68;
+}
+.novel-title-flourish::after {
+  background: linear-gradient(90deg, var(--rose-main), transparent);
+}
+[data-theme="dark"] .novel-title-flourish::before {
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+[data-theme="dark"] .novel-title-flourish::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.novel-title-flourish-dot {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background-color: var(--rose-deep);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .novel-title-flourish-dot {
+  background-color: var(--gold);
+}
+.fullbleed-card.has-cover .novel-title-flourish::before {
+  background: linear-gradient(90deg, transparent, rgba(240, 197, 210, 0.85));
+}
+.fullbleed-card.has-cover .novel-title-flourish::after {
+  background: linear-gradient(90deg, rgba(240, 197, 210, 0.85), transparent);
+}
+.fullbleed-card.has-cover .novel-title-flourish-dot {
+  background-color: #F0C5D2;
+}
+[data-theme="dark"] .fullbleed-card.has-cover .novel-title-flourish::before {
+  background: linear-gradient(90deg, transparent, rgba(216, 193, 140, 0.85));
+}
+[data-theme="dark"] .fullbleed-card.has-cover .novel-title-flourish::after {
+  background: linear-gradient(90deg, rgba(216, 193, 140, 0.85), transparent);
+}
+[data-theme="dark"] .fullbleed-card.has-cover .novel-title-flourish-dot {
+  background-color: var(--gold);
+}
+
 /* Красивое оформление названий на карточках */
 .novel-card-title {
   font-family: 'Lora', Georgia, serif;
   font-weight: 700;
-  font-size: 1.48rem;
-  line-height: 1.12;
+  font-size: 1.42rem;
+  line-height: 1.18;
   letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  width: 100%;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -3779,24 +3865,60 @@ html.is-autoscrolling {
     min-height: 44px;
   }
 
-  /* Горизонтальная лента вкладок (профиль, новелла, админка), кроме Вход/Регистрация */
+  /* Удобная сетка вкладок на телефоне (все вкладки видны сразу, без бокового скролла) */
   .admin-tabs-bar:not(#auth-tabs-row) {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
     max-width: 100%;
-  }
-  .admin-tabs-bar:not(#auth-tabs-row)::-webkit-scrollbar {
-    display: none;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    overflow-x: visible;
   }
   .admin-tabs-bar:not(#auth-tabs-row) .admin-tab-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.25;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.82rem;
+  }
+  .admin-tabs-bar:not(#auth-tabs-row) .admin-tab-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  #stats-controls-bar {
+    width: 100%;
+  }
+  #stats-controls-bar > button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+  #legal-doc-modal [role="tablist"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  #legal-doc-modal [role="tablist"] .admin-tab-btn {
+    width: 100%;
     min-height: 40px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+    padding: 0.45rem 0.5rem;
+  }
+  #auth-tabs-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
   #auth-tabs-row .admin-tab-btn {
-    min-height: 42px;
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
   }
 
   /* Внутренние отступы крупных карточек и модалок */
@@ -4181,6 +4303,254 @@ h3:not(.font-mono) {
   }
 }
 
+
+/* =========================================================================
+   МОБИЛЬНАЯ НИЖНЯЯ ПАНЕЛЬ ВКЛАДОК (< 1024px) И УДОБНЫЕ ВКЛАДКИ НА ТЕЛЕФОНЕ
+   ========================================================================= */
+.mobile-bottom-nav {
+  display: none;
+}
+@media (max-width: 1023.98px) {
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 44;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.38rem 0.35rem calc(0.42rem + env(safe-area-inset-bottom));
+    background-color: var(--bg-section);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px -14px var(--card-shadow-hover);
+  }
+  body.is-reader-route .mobile-bottom-nav,
+  body.ui-chrome-hidden .mobile-bottom-nav {
+    display: none !important;
+  }
+  .mobile-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    min-height: 50px;
+    padding: 0.25rem 0.15rem;
+    border-radius: 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    min-width: 0;
+  }
+  .mobile-bottom-nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .mobile-bottom-nav-item span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-bottom-nav-item.is-active-nav,
+  .mobile-bottom-nav-item[aria-current="page"] {
+    background-color: var(--rose-light);
+    color: var(--rose-deep);
+    font-weight: 700;
+  }
+  [data-theme="dark"] .mobile-bottom-nav-item.is-active-nav,
+  [data-theme="dark"] .mobile-bottom-nav-item[aria-current="page"] {
+    background-color: var(--bg-card);
+    color: var(--moon-blue);
+  }
+  body:not(.is-reader-route) #site-footer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  body:not(.is-reader-route) .cookie-banner {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+  body:not(.is-reader-route) .vl-toast-host {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 640px) and (max-width: 767.98px) {
+  .admin-tabs-bar:not(#auth-tabs-row) {
+    width: 100%;
+  }
+  .admin-tabs-bar:not(#auth-tabs-row) .admin-tab-btn {
+    min-height: 42px;
+  }
+}
+
+
+/* =========================================================================
+   ОТЛИЧИТЕЛЬНЫЙ ЗНАК ПОДПИСЧИКА — ПОЛУМЕСЯЦ
+   ========================================================================= */
+.sub-moon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 9999px;
+  background-color: var(--rose-light);
+  border: 1px solid var(--rose-main);
+  color: var(--rose-deep);
+  flex-shrink: 0;
+  vertical-align: middle;
+  box-shadow: 0 2px 8px -3px var(--btn-shadow);
+}
+[data-theme="dark"] .sub-moon-badge {
+  background-color: rgba(216, 193, 140, 0.16);
+  border-color: rgba(216, 193, 140, 0.55);
+  color: var(--gold);
+  box-shadow: 0 0 10px -2px rgba(216, 193, 140, 0.35);
+}
+.sub-moon-icon {
+  width: 12px;
+  height: 12px;
+  display: block;
+  flex-shrink: 0;
+}
+.sub-moon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: 9999px;
+  background-color: var(--rose-light);
+  border: 1px solid var(--rose-main);
+  color: var(--rose-deep);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px -4px var(--btn-shadow);
+}
+[data-theme="dark"] .sub-moon-pill {
+  background-color: rgba(216, 193, 140, 0.16);
+  border-color: rgba(216, 193, 140, 0.55);
+  color: var(--gold);
+  box-shadow: 0 0 12px -3px rgba(216, 193, 140, 0.32);
+}
+.sub-moon-pill .sub-moon-icon {
+  width: 13px;
+  height: 13px;
+}
+.header-profile-link {
+  position: relative;
+}
+
+/* =========================================================================
+   ПОЛОЖЕНИЕ И КОМПОЗИЦИЯ НАЗВАНИЯ НА СТРАНИЦЕ НОВЕЛЛЫ (ДЕСКТОП + ТЕЛЕФОН)
+   ========================================================================= */
+.novel-detail-title-block {
+  position: relative;
+  padding: 0.2rem 0 0.25rem 1.15rem;
+  border-left: 3px solid var(--rose-main);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+[data-theme="dark"] .novel-detail-title-block {
+  border-left-color: var(--gold);
+}
+.novel-detail-title {
+  text-wrap: balance;
+  line-height: 1.12;
+}
+.novel-detail-flourish {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .novel-detail-title-block {
+    border-left: 0;
+    padding: 0.35rem 0.4rem 0.15rem;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+  }
+  .novel-detail-title {
+    font-size: clamp(1.55rem, 6.2vw, 2.15rem);
+    line-height: 1.15;
+    text-align: center;
+  }
+  .novel-detail-flourish {
+    display: inline-flex;
+    width: min(140px, 55%);
+  }
+  .novel-detail-meta-pills {
+    justify-content: center;
+  }
+  .novel-detail-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .novel-card-title-box {
+    padding: 0.6rem 0.45rem;
+    gap: 0.42rem;
+  }
+  .fullbleed-card.has-cover .novel-card-title-box {
+    padding: 0.65rem 0.65rem 0.58rem;
+    margin-bottom: 0.5rem;
+  }
+  .novel-card-title {
+    font-size: 1.28rem;
+    line-height: 1.18;
+  }
+  .card-genre-label {
+    text-align: center;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639.98px) {
+  .novel-card-cv {
+    aspect-ratio: 3 / 4.25;
+  }
+  .novel-card-title-box {
+    padding: 0.45rem 0.25rem;
+    gap: 0.35rem;
+  }
+  .fullbleed-card.has-cover .novel-card-title-box {
+    padding: 0.55rem 0.5rem 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+  .novel-card-title {
+    font-size: 1.08rem;
+    line-height: 1.2;
+  }
+  .card-monogram {
+    font-size: 4.5rem;
+  }
+}
+
+@media (max-width: 439.98px) {
+  #site-header .sub-moon-badge--header {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 17px;
+    height: 17px;
+    border-width: 1.5px;
+    z-index: 2;
+  }
+  #site-header .sub-moon-badge--header .sub-moon-icon {
+    width: 10px;
+    height: 10px;
+  }
+}
+
 /* Скелетон-размеры */
 .w-1\/2 { width: 50%; }
 .w-2\/3 { width: 66.666667%; }
@@ -4337,8 +4707,9 @@ h3:not(.font-mono) {
       <a href="#home" data-route="home" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Главная</span><span class="font-mono text-xs">01</span></a>
       <a href="#catalog" data-route="catalog" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Каталог (<span id="mobile-catalog-count">0</span>)</span><span class="font-mono text-xs">02</span></a>
       <a href="#profile?tab=collection" data-route="collection" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Моя коллекция (<span id="mobile-lib-count">0</span>)</span><span class="font-mono text-xs">03</span></a>
-      <a href="#profile?tab=profile" data-route="profile" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Личный кабинет</span><span class="font-mono text-xs">04</span></a>
-      <a href="#profile?tab=subscription" data-route="subscription" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Абонемент</span><span class="font-mono text-xs">05</span></a>
+      <a href="#profile?tab=history" data-route="history" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>История чтения</span><span class="font-mono text-xs">04</span></a>
+      <a href="#profile?tab=profile" data-route="profile" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Личный кабинет</span><span class="font-mono text-xs">05</span></a>
+      <a href="#profile?tab=subscription" data-route="subscription" onclick="toggleMobileMenu(false)" class="mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Абонемент</span><span class="font-mono text-xs">06</span></a>
       <a id="mobile-admin-link" href="#admin" data-route="admin" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Админ-панель</span><span class="font-mono text-xs">ADM</span></a>
       <a id="mobile-stats-link" href="#stats" data-route="stats" onclick="toggleMobileMenu(false)" class="hidden mobile-nav-link px-4 py-3 rounded-2xl text-base font-semibold text-muted hover:bg-section hover:text-main flex items-center justify-between"><span>Статистика сайта</span><span class="font-mono text-xs">STAT</span></a>
     </nav>
@@ -4473,7 +4844,7 @@ h3:not(.font-mono) {
 
             <!-- ГЛАВНЫЙ БАННЕР -->
             <div class="hero-banner-box rounded-4xl p-6 sm:p-10 lg:p-14 min-h-[580px] lg:min-h-[640px] flex flex-col justify-center">
-              <img id="hero-bg-light" src="i.webp" alt="" aria-hidden="true" class="hero-bg-img" fetchpriority="high" decoding="async" onerror="this.style.display='none'" />
+              <img id="hero-bg-light" src="i.webp" alt="" aria-hidden="true" class="hero-bg-img" fetchpriority="high" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='i.webp';}else{this.style.display='none';}" />
               <img id="hero-bg-dark" src="i (1).webp" alt="" aria-hidden="true" class="hero-bg-img" fetchpriority="high" decoding="async" onerror="this.style.display='none'" />
               <div class="hero-bg-scrim" aria-hidden="true"></div>
 
@@ -4921,6 +5292,44 @@ h3:not(.font-mono) {
     </div>
   </div>
 
+  <!-- МОБИЛЬНАЯ НИЖНЯЯ ПАНЕЛЬ ВКЛАДОК (ТОЛЬКО < 1024px, СКРЫТА В ЧИТАЛКЕ) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Быстрое переключение разделов">
+    <a href="#home" data-route="home" class="mobile-bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+      <span>Главная</span>
+    </a>
+    <a href="#catalog" data-route="catalog" class="mobile-bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5v-15A1.5 1.5 0 0 1 5.5 3H8v18H5.5A1.5 1.5 0 0 1 4 19.5z"></path>
+        <path d="M8 3h4v18H8z"></path>
+        <path d="M12 5l4.2-1.1a1 1 0 0 1 1.2.72L20 19.3a1 1 0 0 1-.72 1.2L15 21.5 12 5z"></path>
+      </svg>
+      <span>Каталог</span>
+    </a>
+    <a href="#profile?tab=collection" data-route="collection" class="mobile-bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Коллекция</span>
+    </a>
+    <a href="#profile?tab=profile" data-route="profile" data-bottom-group="cabinet" class="mobile-bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.5" r="4"></circle>
+        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+      </svg>
+      <span>Кабинет</span>
+    </a>
+    <button type="button" onclick="toggleMobileMenu()" data-bottom-group="more" class="mobile-bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <span>Меню</span>
+    </button>
+  </nav>
+
   <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ / РЕГИСТРАЦИИ / ВОССТАНОВЛЕНИЯ ПАРОЛЯ -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto" style="background-color: var(--backdrop);" role="dialog" aria-modal="true" aria-label="Авторизация">
     <div class="editorial-surface w-full max-w-lg rounded-3xl bg-card border border-line p-6 sm:p-8 space-y-5 my-auto max-h-[90vh] overflow-y-auto">
@@ -5262,6 +5671,16 @@ h3:not(.font-mono) {
   const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function escapeHtml(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (ch) { return ESC_MAP[ch]; });
+  }
+  function getSubMoonBadgeHtml(opts) {
+    const o = opts || {};
+    const title = escapeHtml(o.title || 'Активный абонемент');
+    const moonSvg = '<svg class="sub-moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>';
+    if (o.labeled) {
+      return '<span class="sub-moon-pill" title="' + title + '" aria-label="' + title + '">' + moonSvg + '<span>' + escapeHtml(o.label || 'Абонемент') + '</span></span>';
+    }
+    const extraCls = o.variant === 'header' ? ' sub-moon-badge--header' : '';
+    return '<span class="sub-moon-badge' + extraCls + '" title="' + title + '" aria-label="' + title + '">' + moonSvg + '</span>';
   }
   function formatDate(iso) {
     if (!iso) return '—';
@@ -7461,6 +7880,7 @@ const ALL_GENRES = [
             authorName: author ? author.name : (c.authorName || 'Читатель'),
             authorAvatarUrl: author ? resolveMediaUrl(author.avatarUrl || '') : '',
             authorRole: author ? author.role : 'USER',
+            authorHasSubscription: Boolean(author && getActiveSub(db, author.id)),
             parentId: c.parentId || null,
             replyToName: c.replyToName || '',
             text: c.text || '',
@@ -7535,6 +7955,7 @@ const ALL_GENRES = [
           authorName: me.name,
           authorAvatarUrl: resolveMediaUrl(me.avatarUrl || ''),
           authorRole: me.role,
+          authorHasSubscription: Boolean(getActiveSub(db, me.id)),
           parentId: rec.parentId,
           replyToName: rec.replyToName,
           text: rec.text,
@@ -7618,6 +8039,7 @@ const ALL_GENRES = [
             authorName: author ? author.name : (r.authorName || 'Читатель'),
             authorAvatarUrl: author ? resolveMediaUrl(author.avatarUrl || '') : '',
             authorRole: author ? author.role : 'USER',
+            authorHasSubscription: Boolean(author && getActiveSub(db, author.id)),
             parentId: r.parentId || null,
             replyToName: r.replyToName || '',
             text: r.text || '',
@@ -7701,6 +8123,7 @@ const ALL_GENRES = [
           authorName: me.name,
           authorAvatarUrl: resolveMediaUrl(me.avatarUrl || ''),
           authorRole: me.role,
+          authorHasSubscription: Boolean(getActiveSub(db, me.id)),
           parentId: rec.parentId,
           replyToName: rec.replyToName,
           text: rec.text,
@@ -8766,6 +9189,7 @@ const ALL_GENRES = [
 
   window.VL_API = {
     escapeHtml: escapeHtml,
+    getSubMoonBadgeHtml: getSubMoonBadgeHtml,
     formatDate: formatDate,
     formatDateTime: formatDateTime,
     formatDateTimeRu: formatDateTimeRu,
@@ -8793,7 +9217,7 @@ const ALL_GENRES = [
   </script>
   <script>
 (function () {
-  const { escapeHtml, formatDate, formatDateTimeRu, toDatetimeLocalValue, isChapterScheduled, isChapterEffectivelyPaid, getScheduledFreeAt, DEFAULT_PLAN_PERKS, request, upload, showToast, ALL_GENRES } = window.VL_API;
+  const { escapeHtml, getSubMoonBadgeHtml, formatDate, formatDateTimeRu, toDatetimeLocalValue, isChapterScheduled, isChapterEffectivelyPaid, getScheduledFreeAt, DEFAULT_PLAN_PERKS, request, upload, showToast, ALL_GENRES } = window.VL_API;
   const adminState = {
     tab: 'novels',
     novels: [],
@@ -9662,6 +10086,7 @@ const ALL_GENRES = [
               '<div class="space-y-1 min-w-0">' +
                 '<div class="flex flex-wrap items-center gap-2">' +
                   '<span class="text-sm font-bold text-main">' + escapeHtml(u.name) + '</span>' +
+                  (u.hasActiveSubscription ? getSubMoonBadgeHtml({ title: 'Активный абонемент' }) : '') +
                   '<span class="font-mono text-xs text-muted">' + escapeHtml(u.email) + '</span>' +
                   '<span class="chapter-badge ' + (u.role === 'ADMIN' ? 'chapter-badge--paid' : 'chapter-badge--free') + '">' + escapeHtml(u.role) + (isProtected ? ' · защищён' : '') + '</span>' +
                   (isBanned ? '<span class="chapter-badge chapter-badge--banned">Заблокирован · ' + escapeHtml(banTerm) + '</span>' : '') +
@@ -9992,8 +10417,7 @@ const ALL_GENRES = [
         '<div class="lg:col-span-5 editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
           '<h2 class="text-lg font-bold text-main pb-3 border-b border-line">Изображения баннера и логотипа</h2>' +
           '<div class="space-y-3">' +
-            '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Фон баннера (светлая тема)</span><button type="button" onclick="adminUploadBanner(\'heroBgLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
-            '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Фон баннера (тёмная тема)</span><button type="button" onclick="adminUploadBanner(\'heroBgDark\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
+            '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Светлый баннер (для всех тем)</span><button type="button" onclick="adminUploadBanner(\'heroBgLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
             '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Логотип (светлая тема)</span><button type="button" onclick="adminUploadBanner(\'logoLight\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
             '<div class="p-3.5 rounded-2xl bg-soft border border-line flex items-center justify-between gap-2"><span class="text-xs font-semibold text-main">Логотип (тёмная тема)</span><button type="button" onclick="adminUploadBanner(\'logoDark\')" class="px-3.5 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Заменить</button></div>' +
           '</div>' +
@@ -10296,7 +10720,7 @@ const ALL_GENRES = [
   </script>
   <script>
 (function () {
-  const { escapeHtml, formatDate, formatDateTime, formatDateTimeRu, formatTimeUntilFree, formatSubscriptionRemainingBanner, DEFAULT_PLAN_PERKS, request: rawRequest, upload } = window.VL_API;
+  const { escapeHtml, getSubMoonBadgeHtml, formatDate, formatDateTime, formatDateTimeRu, formatTimeUntilFree, formatSubscriptionRemainingBanner, DEFAULT_PLAN_PERKS, request: rawRequest, upload } = window.VL_API;
   async function request(url, opts) {
     try {
       const nextOpts = Object.assign({}, opts || {});
@@ -10878,6 +11302,7 @@ const ALL_GENRES = [
     if (!img || !src) return;
     if (img.dataset.boundSrc !== src) {
       img.dataset.boundSrc = src;
+      delete img.dataset.fb;
       img.src = src;
       img.style.display = '';
     }
@@ -11048,9 +11473,10 @@ const ALL_GENRES = [
               '<div class="max-h-80 overflow-y-auto">' + notifItemsHtml + '</div>' +
             '</div>' +
           '</div>' +
-          '<a href="#profile?tab=profile" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-card border border-line text-sm font-semibold text-main hover:bg-soft" title="Личный кабинет">' +
+          '<a href="#profile?tab=profile" class="header-profile-link inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-card border border-line text-sm font-semibold text-main hover:bg-soft" title="Личный кабинет">' +
             getAvatarHtml('w-7 h-7', 'text-xs') +
             '<span class="header-user-name max-w-[120px] truncate">' + escapeHtml(state.user.name) + '</span>' +
+            (state.subscription && state.subscription.isActive ? getSubMoonBadgeHtml({ variant: 'header', title: 'Активный абонемент' }) : '') +
           '</a>';
       } else {
         host.innerHTML = '<button type="button" onclick="openAuthModal(\'login\')" class="px-5 py-2 rounded-full bg-btn text-btntext text-sm font-semibold">Войти</button>';
@@ -11154,13 +11580,15 @@ const ALL_GENRES = [
           '<span class="card-status-pill cover-badge">Глав: ' + (novel.chaptersCount || 0) + '</span>' +
         '</div>' +
 
-        (isNsfwCover ? '<button type="button" onclick="toggleCardNsfwCover(this, event)" class="card-nsfw-toggle-btn relative z-10 my-auto">18+ • Нажмите, чтобы показать</button>' : '') +
+        (isNsfwCover ? '<button type="button" onclick="toggleCardNsfwCover(this, event)" class="card-nsfw-toggle-btn relative z-10 mt-auto">18+ • Нажмите, чтобы показать</button>' : '') +
 
-        '<div class="relative z-10 mt-auto space-y-2.5">' +
-          '<div class="space-y-1">' +
-            '<div class="card-genre-label cover-meta truncate">' + escapeHtml(genreLabel) + (novel.formatLabel ? ' · ' + escapeHtml(novel.formatLabel) : '') + '</div>' +
-            '<a href="#novel/' + escapeHtml(novel.slug) + '" class="novel-card-title cover-title text-main block">' + escapeHtml(novel.title) + '</a>' +
-          '</div>' +
+        '<div class="novel-card-title-box">' +
+          '<div class="card-genre-label cover-meta truncate">' + escapeHtml(genreLabel) + (novel.formatLabel ? ' · ' + escapeHtml(novel.formatLabel) : '') + '</div>' +
+          '<a href="#novel/' + escapeHtml(novel.slug) + '" class="novel-card-title cover-title text-main block">' + escapeHtml(novel.title) + '</a>' +
+          '<div class="novel-title-flourish" aria-hidden="true"><span class="novel-title-flourish-dot"></span></div>' +
+        '</div>' +
+
+        '<div class="relative z-10">' +
           '<div class="cover-divider pt-3 border-t border-line flex items-center justify-between gap-2">' +
             '<a href="#novel/' + escapeHtml(novel.slug) + '" class="cover-action-link group inline-flex items-center gap-1 text-sm font-semibold text-main hover:underline shrink-0">' +
               '<span>Открыть</span><span class="arrow-shift" aria-hidden="true">→</span>' +
@@ -11688,6 +12116,7 @@ const ALL_GENRES = [
                         '<div class="flex flex-wrap items-center justify-between gap-2">' +
                           '<div class="flex flex-wrap items-center gap-2 min-w-0">' +
                             '<span class="text-xs sm:text-sm font-bold text-main truncate">' + escapeHtml(rep.authorName) + '</span>' +
+                            (rep.authorHasSubscription ? getSubMoonBadgeHtml({ title: 'Владелец абонемента' }) : '') +
                             (rep.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
                             '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(rep.createdAt)) + '</span>' +
                           '</div>' +
@@ -11709,6 +12138,7 @@ const ALL_GENRES = [
                     '<div class="flex flex-wrap items-center justify-between gap-2">' +
                       '<div class="flex flex-wrap items-center gap-2 min-w-0">' +
                         '<span class="text-sm font-bold text-main truncate">' + escapeHtml(c.authorName) + '</span>' +
+                        (c.authorHasSubscription ? getSubMoonBadgeHtml({ title: 'Владелец абонемента' }) : '') +
                         (c.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
                         '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(c.createdAt)) + '</span>' +
                       '</div>' +
@@ -11913,18 +12343,19 @@ const ALL_GENRES = [
               '</div>' +
             '</div>' +
             '<div class="md:col-span-8 xl:col-span-9 space-y-5">' +
-              '<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">' +
+              '<div class="novel-detail-title-block">' +
+                '<h1 class="novel-detail-title text-3xl sm:text-4xl font-extrabold heading-tight text-main">' + escapeHtml(n.title) + '</h1>' +
+                '<div class="novel-title-flourish novel-detail-flourish" aria-hidden="true"><span class="novel-title-flourish-dot"></span></div>' +
+                '<p class="font-mono text-xs text-muted">Автор: ' + escapeHtml(n.author) + '</p>' +
+              '</div>' +
+              '<div class="novel-detail-meta-pills flex flex-wrap items-center gap-2 font-mono text-xs text-muted">' +
                 genresHtml +
                 '<span class="px-3 py-1 rounded-full rose-tint-pill">' + escapeHtml(n.statusLabel) + '</span>' +
                 (n.formatLabel ? '<span class="px-3 py-1 rounded-full bg-section border border-line text-main">' + escapeHtml(n.formatLabel) + '</span>' : '') +
                 '<span class="px-3 py-1 rounded-full bg-section border border-line text-muted">Глав: ' + n.chaptersCount + '</span>' +
               '</div>' +
-              '<div class="space-y-1.5">' +
-                '<h1 class="text-3xl sm:text-4xl font-extrabold heading-tight text-main">' + escapeHtml(n.title) + '</h1>' +
-                '<p class="font-mono text-xs text-muted">Автор: ' + escapeHtml(n.author) + '</p>' +
-              '</div>' +
               descBlockHtml +
-              '<div class="flex flex-wrap items-center gap-3 pt-1">' +
+              '<div class="novel-detail-actions flex flex-wrap items-center gap-3 pt-1">' +
                 (firstChapter
                   ? '<a href="#chapter/' + escapeHtml(firstChapter.id) + '" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-btn text-btntext text-sm font-semibold"><span>Читать</span><span class="arrow-shift" aria-hidden="true">→</span></a>'
                   : '') +
@@ -12312,6 +12743,7 @@ const ALL_GENRES = [
                       '<div class="flex flex-wrap items-center justify-between gap-2">' +
                         '<div class="flex flex-wrap items-center gap-2 min-w-0">' +
                           '<span class="text-xs sm:text-sm font-bold text-main truncate">' + escapeHtml(rep.authorName) + '</span>' +
+                          (rep.authorHasSubscription ? getSubMoonBadgeHtml({ title: 'Владелец абонемента' }) : '') +
                           (rep.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
                           '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(rep.createdAt)) + '</span>' +
                         '</div>' +
@@ -12333,6 +12765,7 @@ const ALL_GENRES = [
                   '<div class="flex flex-wrap items-center justify-between gap-2">' +
                     '<div class="flex flex-wrap items-center gap-2 min-w-0">' +
                       '<span class="text-sm font-bold text-main truncate">' + escapeHtml(r.authorName) + '</span>' +
+                      (r.authorHasSubscription ? getSubMoonBadgeHtml({ title: 'Владелец абонемента' }) : '') +
                       (r.authorRole === 'ADMIN' ? '<span class="chapter-badge chapter-badge--paid">Редакция</span>' : '') +
                       '<span class="font-mono text-[11px] text-muted">' + escapeHtml(formatDateTimeRu(r.createdAt)) + '</span>' +
                     '</div>' +
@@ -12800,7 +13233,10 @@ const ALL_GENRES = [
               getAvatarHtml('w-24 h-24', 'text-3xl') +
             '</button>' +
             '<div class="space-y-1.5">' +
-              '<h2 class="text-2xl font-extrabold text-main">' + escapeHtml(u.name) + '</h2>' +
+              '<div class="flex flex-wrap items-center gap-2.5">' +
+                '<h2 class="text-2xl font-extrabold text-main">' + escapeHtml(u.name) + '</h2>' +
+                (state.subscription && state.subscription.isActive ? getSubMoonBadgeHtml({ labeled: true, title: 'Активный абонемент' }) : '') +
+              '</div>' +
               '<p class="font-mono text-xs text-muted">' + escapeHtml(u.email) + '</p>' +
               '<div class="flex flex-wrap gap-2 pt-1.5">' +
                 '<button type="button" onclick="uploadUserAvatar()" class="px-4 py-1.5 rounded-full bg-btn text-btntext text-xs font-semibold">Сменить аватар</button>' +
@@ -13679,6 +14115,7 @@ const ALL_GENRES = [
       window.VL_STATS.close();
     }
     state.route = pageName;
+    document.body.classList.toggle('is-reader-route', pageName === 'reader');
     if (pageName !== '404') {
       const siteName = (state.settings && state.settings.home && state.settings.home.siteName) || 'Ведьмина лавка';
       document.title = siteName + ' — Магическая библиотека переводов новелл';
@@ -13687,11 +14124,19 @@ const ALL_GENRES = [
       sec.classList.toggle('is-active', sec.getAttribute('data-page') === pageName);
     });
     document.querySelectorAll('[data-route]').forEach(function (link) {
-      const active = link.getAttribute('data-route') === activeNav;
+      let active = link.getAttribute('data-route') === activeNav;
+      if (!active && link.getAttribute('data-bottom-group') === 'cabinet') {
+        active = ['profile', 'history', 'continue', 'subscription'].includes(activeNav);
+      }
       link.classList.toggle('is-active-nav', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    const moreBtn = document.querySelector('#mobile-bottom-nav [data-bottom-group="more"]');
+    if (moreBtn) {
+      const isMoreActive = activeNav === 'admin' || activeNav === 'stats';
+      moreBtn.classList.toggle('is-active-nav', isMoreActive);
+    }
   }
 
   function showNotFoundPage(customMessage) {
