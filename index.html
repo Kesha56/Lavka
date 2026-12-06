@@ -3677,9 +3677,12 @@ html.is-autoscrolling {
     font-size: inherit !important;
   }
 
-  /* Компактная шапка без перегрузки: встроенный поиск уходит в выдвижную панель */
-  #header-search-form {
-    display: none;
+  /* Компактная шапка на телефоне: только лого, название, поиск, уведомления и кнопка входа */
+  #header-search-form,
+  #header-theme-btn,
+  #mobile-menu-btn,
+  #site-header .header-profile-link {
+    display: none !important;
   }
   #site-header > div:first-child {
     padding-left: 0.85rem;
@@ -4064,25 +4067,16 @@ html.is-autoscrolling {
 /* Узкие смартфоны (320px — 439.98px): ультра-чистая шапка без сжатия */
 @media (max-width: 439.98px) {
   .brand-logo-badge {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
   #site-header .brand-title-fx {
     font-size: 0.92rem;
   }
-  #site-header .header-user-name {
-    display: none;
-  }
-  #site-header a[href="#profile?tab=profile"] {
-    padding: 0.2rem !important;
-    min-width: 42px;
-    min-height: 42px;
-    justify-content: center;
-  }
   #header-auth-controls > button.bg-btn {
     padding-left: 0.85rem;
     padding-right: 0.85rem;
-    min-height: 42px;
+    min-height: 40px;
     font-size: 0.8rem;
   }
   #reader-prev-btn,
@@ -4447,6 +4441,9 @@ h3:not(.font-mono) {
 .header-profile-link {
   position: relative;
 }
+.header-user-name {
+  min-width: 0;
+}
 
 /* =========================================================================
    ПОЛОЖЕНИЕ И КОМПОЗИЦИЯ НАЗВАНИЯ НА СТРАНИЦЕ НОВЕЛЛЫ (ДЕСКТОП + ТЕЛЕФОН)
@@ -4684,7 +4681,7 @@ h3:not(.font-mono) {
         </span>
         <span data-brand-name class="brand-title-fx font-mono font-semibold text-lg">Ведьмина лавка</span>
       </a>
-      <button type="button" onclick="toggleMobileMenu(false)" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">Закрыть [esc]</button>
+      <button type="button" onclick="toggleMobileMenu(false)" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-card border border-line text-main hover:bg-soft">Закрыть</button>
     </div>
 
     <form onsubmit="handleMobileMenuSearchSubmit(event)" class="mt-5" role="search">
@@ -5661,7 +5658,7 @@ h3:not(.font-mono) {
           <div id="lightbox-caption" class="text-sm font-medium text-main truncate"></div>
           <div id="lightbox-counter" class="font-mono text-xs text-muted">1 / 1</div>
         </div>
-        <button type="button" onclick="closeIllustrationLightbox()" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-soft border border-line text-main hover:bg-sage shrink-0">✕ Закрыть [esc]</button>
+        <button type="button" onclick="closeIllustrationLightbox()" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-soft border border-line text-main hover:bg-sage shrink-0">✕ Закрыть</button>
       </div>
     </div>
   </div>
@@ -6786,6 +6783,7 @@ const ALL_GENRES = [
       chapterReviews: [],
       notifications: [],
       progress: [],
+      novelReads: [],
       subscriptions: [],
       transactions: [],
       resetTokens: [],
@@ -6868,6 +6866,10 @@ const ALL_GENRES = [
     }
     if (!Array.isArray(db.destructionLog)) {
       db.destructionLog = [];
+      changed = true;
+    }
+    if (!Array.isArray(db.novelReads)) {
+      db.novelReads = [];
       changed = true;
     }
     if (!db.settings) {
@@ -7543,6 +7545,56 @@ const ALL_GENRES = [
 
     const live = computeLivePresenceStats(db, nowMs);
 
+    const readersByNovel = new Map();
+    const allPeriodReaders = new Set();
+    const liveReadersByNovel = new Map();
+    (live.readingNovels || []).forEach(function (item) {
+      liveReadersByNovel.set(item.novelId, item.readersCount || 0);
+    });
+
+    function trackNovelReader(novelId, visitorKey) {
+      if (!novelId || !visitorKey) return;
+      allPeriodReaders.add(visitorKey);
+      if (!readersByNovel.has(novelId)) readersByNovel.set(novelId, new Set());
+      readersByNovel.get(novelId).add(visitorKey);
+    }
+
+    (db.progress || []).forEach(function (p) {
+      if (!p || !p.userId || !p.novelId) return;
+      if (!isIsoInBounds(p.updatedAt, startMs)) return;
+      trackNovelReader(p.novelId, 'user:' + p.userId);
+    });
+
+    (db.novelReads || []).forEach(function (r) {
+      if (!r || !r.visitorKey || !r.novelId) return;
+      if (!isIsoInBounds(r.lastReadAt, startMs)) return;
+      trackNovelReader(r.novelId, r.visitorKey);
+    });
+
+    const activeTabs = loadPresenceStore(nowMs);
+    Object.keys(activeTabs).forEach(function (tid) {
+      const e = activeTabs[tid];
+      if (!e || !e.visitorKey || !e.readingNovelId) return;
+      if (startMs !== null && e.lastSeenAt < startMs) return;
+      trackNovelReader(e.readingNovelId, e.visitorKey);
+    });
+
+    const topReadNovels = Array.from(readersByNovel.entries())
+      .map(function (pair) {
+        const nov = novelMap.get(pair[0]);
+        return {
+          novelId: pair[0],
+          novelSlug: nov ? nov.slug : '',
+          novelTitle: nov ? nov.title : 'Удалённая новелла',
+          readersCount: pair[1].size,
+          liveReadersCount: liveReadersByNovel.get(pair[0]) || 0
+        };
+      })
+      .sort(function (a, b) {
+        return (b.readersCount - a.readersCount) || (b.liveReadersCount - a.liveReadersCount) || a.novelTitle.localeCompare(b.novelTitle, 'ru');
+      })
+      .slice(0, 25);
+
     const novelComments = (db.comments || []).filter(function (c) { return isIsoInBounds(c.createdAt, startMs); });
     const chapterComments = (db.chapterReviews || []).filter(function (r) { return isIsoInBounds(r.createdAt, startMs); });
     const combinedComments = novelComments.concat(chapterComments);
@@ -7621,6 +7673,11 @@ const ALL_GENRES = [
       periodLabel: bounds.label,
       generatedAt: new Date(nowMs).toISOString(),
       live: live,
+      reading: {
+        uniqueReadersCount: allPeriodReaders.size,
+        novelsCount: topReadNovels.length,
+        topNovels: topReadNovels
+      },
       comments: {
         total: combinedComments.length,
         novelCommentsCount: novelComments.length,
@@ -9050,6 +9107,26 @@ const ALL_GENRES = [
         readingChapterId: readingChapterId
       };
       savePresenceStore(tabs);
+      if (readingNovelId && readingChapterId) {
+        if (!Array.isArray(db.novelReads)) db.novelReads = [];
+        const isoNow = new Date(nowMs).toISOString();
+        const existingRead = db.novelReads.find(function (r) {
+          return r && r.visitorKey === visitorKey && r.novelId === readingNovelId;
+        });
+        if (existingRead) {
+          existingRead.chapterId = readingChapterId;
+          existingRead.lastReadAt = isoNow;
+        } else {
+          db.novelReads.unshift({
+            visitorKey: visitorKey,
+            novelId: readingNovelId,
+            chapterId: readingChapterId,
+            lastReadAt: isoNow
+          });
+          if (db.novelReads.length > 5000) db.novelReads.length = 5000;
+        }
+        saveDb(db, { defer: true });
+      }
       return { ok: true };
     }
     if (path === '/api/presence/leave' && method === 'POST') {
@@ -11811,16 +11888,16 @@ const ALL_GENRES = [
       $('home-updates-list').innerHTML = state.latestUpdates.length
         ? state.latestUpdates.map(function (u) {
             return (
-              '<div class="py-3.5 flex flex-wrap items-center justify-between gap-3">' +
-                '<div class="min-w-0">' +
-                  '<a href="#novel/' + escapeHtml(u.novelSlug) + '" class="text-sm font-semibold text-main hover:underline block truncate">' + escapeHtml(u.novelTitle) + '</a>' +
-                  '<div class="flex items-center gap-2 mt-0.5 flex-wrap">' +
+              '<div class="py-4 flex flex-col items-start gap-2.5">' +
+                '<div class="w-full min-w-0">' +
+                  '<a href="#novel/' + escapeHtml(u.novelSlug) + '" class="text-sm sm:text-base font-semibold text-main hover:underline block leading-snug">' + escapeHtml(u.novelTitle) + '</a>' +
+                  '<div class="flex items-center gap-2 mt-1 flex-wrap">' +
                     '<span class="font-mono text-xs text-muted">' + escapeHtml(u.chapterTitle) + '</span>' +
                     '<span class="chapter-badge ' + (u.isPaid ? 'chapter-badge--paid' : 'chapter-badge--free') + '">' + (u.isPaid ? 'Абонемент' : 'Бесплатно') + '</span>' +
                     (u.isPaid && u.freeAt ? '<span class="chapter-badge chapter-badge--timer" title="Бесплатный доступ откроется ' + escapeHtml(formatDateTimeRu(u.freeAt)) + '">' + escapeHtml(formatTimeUntilFree(u.freeAt)) + '</span>' : '') +
                   '</div>' +
                 '</div>' +
-                '<a href="#chapter/' + escapeHtml(u.chapterId) + '" class="font-mono text-xs px-3.5 py-1.5 rounded-full rose-tint-pill hover:opacity-90 shrink-0">Читать</a>' +
+                '<a href="#chapter/' + escapeHtml(u.chapterId) + '" class="inline-flex items-center gap-1.5 font-mono text-xs px-4 py-1.5 rounded-full rose-tint-pill hover:opacity-90 shrink-0">Читать</a>' +
               '</div>'
             );
           }).join('')
@@ -14485,49 +14562,28 @@ const ALL_GENRES = [
       '</div>';
   }
 
-  function buildStatsLiveNovelsHtml(live) {
-    const list = (live && live.readingNovels) || [];
+  function buildStatsReadNovelsHtml(reading) {
+    const list = (reading && reading.topNovels) || [];
     if (!list.length) {
-      return '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">Сейчас никто не читает новеллы.</div>';
+      return '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">За выбранный период данных о чтении новелл пока нет.</div>';
     }
     const maxCount = Math.max.apply(null, list.map(function (x) { return x.readersCount || 1; }).concat([1]));
     return (
       '<div class="stats-table-wrap">' +
         '<table class="stats-table">' +
-          '<thead><tr><th>Новелла</th><th style="width:110px;">Читают</th><th style="width:130px;">Доля</th></tr></thead>' +
+          '<thead><tr><th style="width:42px;">#</th><th>Новелла</th><th style="width:145px;">Читают (чел.)</th><th style="width:150px;">Шкала</th></tr></thead>' +
           '<tbody>' +
-            list.map(function (item) {
+            list.map(function (item, idx) {
               const pct = Math.max(8, Math.round((item.readersCount / maxCount) * 100));
+              const livePill = item.liveReadersCount > 0
+                ? ' <span class="chapter-badge chapter-badge--paid">сейчас: ' + item.liveReadersCount + '</span>'
+                : '';
               return (
                 '<tr>' +
-                  '<td><a href="#novel/' + escapeHtml(item.novelSlug) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.novelTitle) + '</a></td>' +
-                  '<td class="font-mono font-bold tabular-nums">' + item.readersCount + '</td>' +
+                  '<td class="font-mono text-xs text-muted">' + (idx + 1) + '</td>' +
+                  '<td>' + (item.novelSlug ? '<a href="#novel/' + escapeHtml(item.novelSlug) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.novelTitle) + '</a>' : escapeHtml(item.novelTitle)) + '</td>' +
+                  '<td class="font-mono font-bold tabular-nums">' + item.readersCount + livePill + '</td>' +
                   '<td><div class="stats-bar-track"><div class="stats-bar-fill" style="width:' + pct + '%;"></div></div></td>' +
-                '</tr>'
-              );
-            }).join('') +
-          '</tbody>' +
-        '</table>' +
-      '</div>'
-    );
-  }
-
-  function buildStatsLiveChaptersHtml(live) {
-    const list = (live && live.readingChapters) || [];
-    if (!list.length) {
-      return '<div class="rounded-2xl bg-page border border-line p-5 text-center text-xs sm:text-sm text-muted">Активных открытых глав в данный момент нет.</div>';
-    }
-    return (
-      '<div class="stats-table-wrap">' +
-        '<table class="stats-table">' +
-          '<thead><tr><th>Глава</th><th>Новелла</th><th style="width:96px;">Читают</th></tr></thead>' +
-          '<tbody>' +
-            list.map(function (item) {
-              return (
-                '<tr>' +
-                  '<td><a href="#chapter/' + escapeHtml(item.chapterId) + '" class="font-semibold text-main hover:underline">' + escapeHtml(item.chapterTitle) + '</a></td>' +
-                  '<td class="text-xs text-muted">' + escapeHtml(item.novelTitle) + '</td>' +
-                  '<td class="font-mono font-bold tabular-nums">' + item.readersCount + '</td>' +
                 '</tr>'
               );
             }).join('') +
@@ -14623,6 +14679,7 @@ const ALL_GENRES = [
     });
 
     const live = d.live || { onlineCount: 0, readingUsersCount: 0, readingNovels: [], readingChapters: [] };
+    const rd = d.reading || { uniqueReadersCount: 0, novelsCount: 0, topNovels: [] };
     const cm = d.comments || { total: 0, novelCommentsCount: 0, chapterCommentsCount: 0, topNovels: [] };
     const bm = d.bookmarks || { uniqueUsersCount: 0, totalBookmarks: 0, topNovels: [] };
     const sub = d.subscriptions || {
@@ -14687,9 +14744,9 @@ const ALL_GENRES = [
         '</div>' +
 
         '<div class="stats-kpi-card">' +
-          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Читают прямо сейчас</span>' +
-          '<div id="stats-kpi-reading" class="stats-kpi-value">' + live.readingUsersCount + '</div>' +
-          '<div id="stats-kpi-reading-sub" class="text-xs text-muted">Новелл: ' + live.readingNovels.length + ' · Глав: ' + live.readingChapters.length + '</div>' +
+          '<span class="font-mono text-xs uppercase tracking-wider text-muted">Читатели новелл (' + escapeHtml(d.periodLabel) + ')</span>' +
+          '<div id="stats-kpi-reading" class="stats-kpi-value">' + rd.uniqueReadersCount + '</div>' +
+          '<div id="stats-kpi-reading-sub" class="text-xs text-muted">Новелл: ' + rd.novelsCount + ' · Прямо сейчас: ' + live.readingUsersCount + '</div>' +
         '</div>' +
 
         '<div class="stats-kpi-card">' +
@@ -14717,28 +14774,15 @@ const ALL_GENRES = [
         '</div>' +
       '</div>' +
 
-      '<div class="grid lg:grid-cols-2 gap-6 items-start">' +
-        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
-          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
-            '<div>' +
-              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">В реальном времени</span>' +
-              '<h2 class="text-xl font-bold text-main mt-1">Читаемые новеллы сейчас</h2>' +
-            '</div>' +
-            '<span id="stats-live-novels-badge" class="chapter-badge chapter-badge--paid">' + live.readingNovels.length + '</span>' +
+      '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-4">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">' +
+          '<div>' +
+            '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">' + escapeHtml(d.periodLabel) + '</span>' +
+            '<h2 class="text-xl sm:text-2xl font-bold text-main mt-1">Какие новеллы читают</h2>' +
           '</div>' +
-          '<div id="stats-live-novels-host">' + buildStatsLiveNovelsHtml(live) + '</div>' +
+          '<span class="chapter-badge chapter-badge--paid">Читателей: ' + rd.uniqueReadersCount + '</span>' +
         '</div>' +
-
-        '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 space-y-4">' +
-          '<div class="flex items-center justify-between gap-2 pb-3 border-b border-line">' +
-            '<div>' +
-              '<span class="section-eyebrow font-mono text-xs uppercase tracking-wider text-muted">В реальном времени</span>' +
-              '<h2 class="text-xl font-bold text-main mt-1">Читаемые главы сейчас</h2>' +
-            '</div>' +
-            '<span id="stats-live-chapters-badge" class="chapter-badge chapter-badge--paid">' + live.readingChapters.length + '</span>' +
-          '</div>' +
-          '<div id="stats-live-chapters-host">' + buildStatsLiveChaptersHtml(live) + '</div>' +
-        '</div>' +
+        buildStatsReadNovelsHtml(rd) +
       '</div>' +
 
       '<div class="editorial-surface rounded-3xl bg-card border border-line p-6 sm:p-7 space-y-5">' +
@@ -14810,13 +14854,9 @@ const ALL_GENRES = [
         statsState.data.live = live;
         statsState.data.generatedAt = res.generatedAt;
       }
+      const rd = (statsState.data && statsState.data.reading) || { uniqueReadersCount: 0, novelsCount: 0 };
       if ($('stats-kpi-online')) $('stats-kpi-online').textContent = String(live.onlineCount);
-      if ($('stats-kpi-reading')) $('stats-kpi-reading').textContent = String(live.readingUsersCount);
-      if ($('stats-kpi-reading-sub')) $('stats-kpi-reading-sub').textContent = 'Новелл: ' + live.readingNovels.length + ' · Глав: ' + live.readingChapters.length;
-      if ($('stats-live-novels-badge')) $('stats-live-novels-badge').textContent = String(live.readingNovels.length);
-      if ($('stats-live-chapters-badge')) $('stats-live-chapters-badge').textContent = String(live.readingChapters.length);
-      if ($('stats-live-novels-host')) $('stats-live-novels-host').innerHTML = buildStatsLiveNovelsHtml(live);
-      if ($('stats-live-chapters-host')) $('stats-live-chapters-host').innerHTML = buildStatsLiveChaptersHtml(live);
+      if ($('stats-kpi-reading-sub')) $('stats-kpi-reading-sub').textContent = 'Новелл: ' + rd.novelsCount + ' · Прямо сейчас: ' + live.readingUsersCount;
       if ($('stats-updated-at')) $('stats-updated-at').textContent = 'Обновлено в ' + formatTimeHms(res.generatedAt);
     } catch (err) {
       if (err && (err.status === 401 || err.status === 403)) {
