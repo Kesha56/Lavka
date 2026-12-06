@@ -5148,6 +5148,194 @@ h3:not(.font-mono) {
   }
 }
 
+/* =========================================================================
+   ВЫБОР ПОЧТОВОГО ДОМЕНА ПРИ РЕГИСТРАЦИИ (@mail.ru / @inbox.ru / @bk.ru / @list.ru / @internet.ru)
+   ========================================================================= */
+.vl-mail-combo {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border-radius: 0.9rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+[data-theme="dark"] .vl-mail-combo {
+  background-color: var(--bg-card);
+}
+.vl-mail-combo:focus-within,
+.vl-mail-combo.is-open {
+  border-color: var(--rose-main);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+[data-theme="dark"] .vl-mail-combo:focus-within,
+[data-theme="dark"] .vl-mail-combo.is-open {
+  border-color: var(--accent);
+}
+.vl-mail-combo.is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+.vl-mail-local-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  padding: 0.65rem 0.75rem 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  outline: none;
+}
+.vl-mail-local-input::placeholder {
+  color: #526357;
+}
+[data-theme="dark"] .vl-mail-local-input::placeholder {
+  color: var(--text-muted);
+}
+.vl-mail-domain-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+}
+.vl-mail-domain-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.42rem;
+  padding: 0.6rem 0.85rem;
+  min-width: 132px;
+  border-radius: 0 0.85rem 0.85rem 0;
+  background-color: var(--bg-section);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+[data-theme="dark"] .vl-mail-domain-btn {
+  background-color: rgba(11, 13, 26, 0.34);
+}
+.vl-mail-domain-btn:hover,
+.vl-mail-combo.is-open .vl-mail-domain-btn {
+  background-color: var(--rose-light);
+  color: var(--text-main);
+}
+[data-theme="dark"] .vl-mail-domain-btn:hover,
+[data-theme="dark"] .vl-mail-combo.is-open .vl-mail-domain-btn {
+  background-color: var(--bg-sage);
+  color: var(--text-main);
+}
+.vl-mail-domain-chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+.vl-mail-combo.is-open .vl-mail-domain-chevron {
+  transform: rotate(180deg);
+  color: var(--rose-deep);
+}
+[data-theme="dark"] .vl-mail-combo.is-open .vl-mail-domain-chevron {
+  color: var(--gold);
+}
+.vl-mail-domain-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 196px;
+  padding: 0.42rem;
+  border-radius: 1.15rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 38px -12px var(--card-shadow-hover);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s ease;
+}
+[data-theme="dark"] .vl-mail-domain-menu {
+  background-color: var(--bg-section);
+  border-color: var(--border);
+}
+.vl-mail-combo.is-open .vl-mail-domain-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.vl-mail-domain-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.56rem 0.85rem;
+  border-radius: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.vl-mail-domain-option:hover {
+  background-color: var(--bg-section);
+}
+[data-theme="dark"] .vl-mail-domain-option:hover {
+  background-color: var(--bg-card);
+}
+.vl-mail-domain-option.is-selected {
+  background-color: var(--rose-light);
+  color: var(--text-main);
+  font-weight: 700;
+}
+[data-theme="dark"] .vl-mail-domain-option.is-selected {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+.vl-mail-domain-check {
+  width: 16px;
+  height: 16px;
+  color: var(--rose-deep);
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+[data-theme="dark"] .vl-mail-domain-check {
+  color: var(--gold);
+}
+.vl-mail-domain-option.is-selected .vl-mail-domain-check {
+  opacity: 1;
+}
+.vl-mail-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-top: 0.42rem;
+}
+@media (max-width: 479.98px) {
+  .vl-mail-domain-btn {
+    min-width: 118px;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .vl-mail-domain-menu {
+    min-width: 184px;
+  }
+}
+
 /* Скелетон-размеры */
 .w-1\/2 { width: 50%; }
 .w-2\/3 { width: 66.666667%; }
@@ -6074,7 +6262,7 @@ h3:not(.font-mono) {
       <form id="auth-form-login" onsubmit="handleAuthLogin(event)" class="space-y-4 pt-1">
         <div>
           <label for="login-email" class="block text-xs font-semibold text-main mb-1.5">Email</label>
-          <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="login-email" type="email" required autocomplete="email" placeholder="name@mail.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <div>
           <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -6097,8 +6285,68 @@ h3:not(.font-mono) {
             <input id="reg-name" type="text" required minlength="2" maxlength="60" placeholder="Например, Кира" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
           <div>
-            <label for="reg-email" class="block text-xs font-semibold text-main mb-1.5">Email</label>
-            <input id="reg-email" type="email" required placeholder="you@example.ru" class="editorial-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+              <label for="reg-email-local" class="block text-xs font-semibold text-main">Электронная почта</label>
+              <span class="font-mono text-[11px] text-muted">Только домены Mail.ru</span>
+            </div>
+            <div id="reg-mail-combo" class="vl-mail-combo">
+              <input
+                id="reg-email-local"
+                type="text"
+                inputmode="email"
+                autocomplete="username"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                required
+                maxlength="64"
+                placeholder="ваш_логин"
+                aria-label="Имя почтового ящика до знака @"
+                oninput="handleRegEmailLocalInput(this)"
+                class="vl-mail-local-input"
+              />
+              <input id="reg-email-domain" type="hidden" value="@mail.ru" />
+              <div class="vl-mail-domain-wrap">
+                <button
+                  id="reg-email-domain-btn"
+                  type="button"
+                  onclick="toggleRegDomainMenu(event)"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="reg-email-domain-menu"
+                  aria-label="Выбрать почтовый домен"
+                  class="vl-mail-domain-btn"
+                >
+                  <span id="reg-email-domain-label">@mail.ru</span>
+                  <svg class="vl-mail-domain-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <div id="reg-email-domain-menu" class="vl-mail-domain-menu" role="listbox" aria-label="Доступные почтовые домены">
+                  <button type="button" role="option" aria-selected="true" data-mail-domain="@mail.ru" onclick="selectRegEmailDomain('@mail.ru')" class="vl-mail-domain-option is-selected">
+                    <span>@mail.ru</span>
+                    <svg class="vl-mail-domain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-mail-domain="@inbox.ru" onclick="selectRegEmailDomain('@inbox.ru')" class="vl-mail-domain-option">
+                    <span>@inbox.ru</span>
+                    <svg class="vl-mail-domain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-mail-domain="@bk.ru" onclick="selectRegEmailDomain('@bk.ru')" class="vl-mail-domain-option">
+                    <span>@bk.ru</span>
+                    <svg class="vl-mail-domain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-mail-domain="@list.ru" onclick="selectRegEmailDomain('@list.ru')" class="vl-mail-domain-option">
+                    <span>@list.ru</span>
+                    <svg class="vl-mail-domain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-mail-domain="@internet.ru" onclick="selectRegEmailDomain('@internet.ru')" class="vl-mail-domain-option">
+                    <span>@internet.ru</span>
+                    <svg class="vl-mail-domain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="reg-email-preview" class="vl-mail-preview-row text-[11px] text-muted">
+              <span>Доступно: @mail.ru, @inbox.ru, @bk.ru, @list.ru, @internet.ru</span>
+            </div>
           </div>
           <div>
             <label for="reg-password" class="block text-xs font-semibold text-main mb-1.5">Пароль (от 6 символов)</label>
@@ -6602,6 +6850,18 @@ h3:not(.font-mono) {
 
   /* ======================= КРИПТОГРАФИЯ (SHA-256), CSRF, RATE LIMIT И ЖУРНАЛ ======================= */
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const ALLOWED_REGISTER_DOMAINS = ['@mail.ru', '@inbox.ru', '@bk.ru', '@list.ru', '@internet.ru'];
+  const MAIL_LOCAL_RE = /^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?$/i;
+  function isAllowedRegisterEmail(email) {
+    const clean = String(email || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(clean) || clean.length > 120) return false;
+    const atIdx = clean.indexOf('@');
+    if (atIdx <= 0) return false;
+    const local = clean.slice(0, atIdx);
+    const domain = clean.slice(atIdx);
+    if (!MAIL_LOCAL_RE.test(local) || local.indexOf('..') !== -1) return false;
+    return ALLOWED_REGISTER_DOMAINS.includes(domain);
+  }
   const PROTECTED_ADMINS = [
     {
       id: 'u_admin_1',
@@ -9160,6 +9420,9 @@ const ALL_GENRES = [
       if (!EMAIL_RE.test(email) || email.length > 120) {
         throw makeErr(400, 'INVALID_EMAIL', 'Укажите корректный адрес электронной почты');
       }
+      if (!isAllowedRegisterEmail(email)) {
+        throw makeErr(400, 'DOMAIN_NOT_ALLOWED', 'Регистрация доступна только с почтой @mail.ru, @inbox.ru, @bk.ru, @list.ru или @internet.ru');
+      }
       if (name.length < 2 || name.length > 60) {
         throw makeErr(400, 'INVALID_NAME', 'Имя читателя должно содержать от 2 до 60 символов');
       }
@@ -10846,6 +11109,8 @@ const ALL_GENRES = [
     formatSubscriptionRemainingBanner: formatSubscriptionRemainingBanner,
     DEFAULT_PLAN_PERKS: DEFAULT_PLAN_PERKS,
     DEFAULT_SUPPORT_EMAIL: DEFAULT_SUPPORT_EMAIL,
+    ALLOWED_REGISTER_DOMAINS: ALLOWED_REGISTER_DOMAINS,
+    isAllowedRegisterEmail: isAllowedRegisterEmail,
     DEFAULT_LEGAL_DOCS: DEFAULT_LEGAL_DOCS,
     request: mockRequest,
     upload: mockUpload,
@@ -16765,6 +17030,93 @@ const ALL_GENRES = [
     }, true);
   }
 
+  const REG_ALLOWED_DOMAINS = (window.VL_API && window.VL_API.ALLOWED_REGISTER_DOMAINS) || ['@mail.ru', '@inbox.ru', '@bk.ru', '@list.ru', '@internet.ru'];
+
+  function closeRegDomainMenu() {
+    const combo = $('reg-mail-combo');
+    const btn = $('reg-email-domain-btn');
+    if (combo) combo.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function updateRegEmailPreview(errorHint) {
+    const box = $('reg-email-preview');
+    const combo = $('reg-mail-combo');
+    if (!box) return;
+    const local = (($('reg-email-local') && $('reg-email-local').value) || '').trim();
+    const domain = ($('reg-email-domain') && $('reg-email-domain').value) || '@mail.ru';
+    if (errorHint) {
+      if (combo) combo.classList.add('is-invalid');
+      box.innerHTML = '<span class="text-red-500 font-medium">' + escapeHtml(errorHint) + '</span>';
+      return;
+    }
+    if (combo) combo.classList.remove('is-invalid');
+    if (local) {
+      box.innerHTML = '<span>Ваш адрес для входа: <strong class="font-mono text-main">' + escapeHtml(local.toLowerCase() + domain) + '</strong></span>';
+    } else {
+      box.innerHTML = '<span>Доступно: @mail.ru, @inbox.ru, @bk.ru, @list.ru, @internet.ru</span>';
+    }
+  }
+
+  window.toggleRegDomainMenu = function (e) {
+    if (e) e.stopPropagation();
+    const combo = $('reg-mail-combo');
+    const btn = $('reg-email-domain-btn');
+    if (!combo) return;
+    const willOpen = !combo.classList.contains('is-open');
+    combo.classList.toggle('is-open', willOpen);
+    if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+  };
+
+  window.selectRegEmailDomain = function (domain) {
+    const cleanDom = REG_ALLOWED_DOMAINS.includes(domain) ? domain : '@mail.ru';
+    if ($('reg-email-domain')) $('reg-email-domain').value = cleanDom;
+    if ($('reg-email-domain-label')) $('reg-email-domain-label').textContent = cleanDom;
+    document.querySelectorAll('#reg-email-domain-menu [data-mail-domain]').forEach(function (opt) {
+      const active = opt.getAttribute('data-mail-domain') === cleanDom;
+      opt.classList.toggle('is-selected', active);
+      opt.setAttribute('aria-selected', String(active));
+    });
+    closeRegDomainMenu();
+    updateRegEmailPreview('');
+    const errEl = $('auth-reg-error');
+    if (errEl && errEl.textContent.indexOf('@mail.ru') !== -1) errEl.classList.add('hidden');
+  };
+
+  window.handleRegEmailLocalInput = function (inp) {
+    if (!inp) return;
+    const raw = String(inp.value || '');
+    if (raw.indexOf('@') !== -1) {
+      const atIdx = raw.indexOf('@');
+      const localPart = raw.slice(0, atIdx).replace(/\s+/g, '');
+      const domPart = ('@' + raw.slice(atIdx + 1).replace(/\s+/g, '')).toLowerCase();
+      inp.value = localPart;
+      if (REG_ALLOWED_DOMAINS.includes(domPart)) {
+        window.selectRegEmailDomain(domPart);
+        return;
+      } else if (domPart.length > 1) {
+        updateRegEmailPreview('Домен ' + domPart + ' не поддерживается — выберите домен Mail.ru справа');
+        return;
+      }
+    }
+    const sanitized = raw.replace(/\s+/g, '');
+    if (sanitized !== raw) inp.value = sanitized;
+    updateRegEmailPreview('');
+  };
+
+  function buildRegFullEmail() {
+    const local = (($('reg-email-local') && $('reg-email-local').value) || '').trim().toLowerCase();
+    const domain = (($('reg-email-domain') && $('reg-email-domain').value) || '@mail.ru').trim().toLowerCase();
+    return local ? (local + domain) : '';
+  }
+
+  document.addEventListener('click', function (e) {
+    const combo = $('reg-mail-combo');
+    if (combo && combo.classList.contains('is-open') && !combo.contains(e.target)) {
+      closeRegDomainMenu();
+    }
+  });
+
   window.openAuthModal = function (mode) {
     const modal = $('auth-modal');
     if (!modal) return;
@@ -16774,11 +17126,14 @@ const ALL_GENRES = [
     if ($('reg-consent-pd-label')) $('reg-consent-pd-label').classList.remove('is-invalid');
     if ($('reg-consent-age-label')) $('reg-consent-age-label').classList.remove('is-invalid');
     if ($('auth-reg-error')) $('auth-reg-error').classList.add('hidden');
+    closeRegDomainMenu();
+    updateRegEmailPreview('');
     window.setAuthModalMode(mode || 'login');
     openModalEl(modal);
   };
 
   window.closeAuthModal = function () {
+    closeRegDomainMenu();
     closeModalEl($('auth-modal'));
   };
 
@@ -16825,12 +17180,26 @@ const ALL_GENRES = [
       return;
     }
 
+    const fullEmail = buildRegFullEmail();
+    const isMailOk = window.VL_API && typeof window.VL_API.isAllowedRegisterEmail === 'function'
+      ? window.VL_API.isAllowedRegisterEmail(fullEmail)
+      : Boolean(fullEmail);
+    if (!isMailOk) {
+      updateRegEmailPreview('Введите корректный логин латиницей/цифрами и выберите домен Mail.ru');
+      if (errEl) {
+        errEl.textContent = 'Регистрация доступна только с почтой @mail.ru, @inbox.ru, @bk.ru, @list.ru или @internet.ru (логин — латинские буквы, цифры, точка, дефис или подчёркивание)';
+        errEl.classList.remove('hidden');
+      }
+      if ($('reg-email-local')) $('reg-email-local').focus();
+      return;
+    }
+
     try {
       await request('/api/auth/register', {
         method: 'POST',
         body: {
           name: $('reg-name').value.trim(),
-          email: $('reg-email').value.trim(),
+          email: fullEmail,
           password: $('reg-password').value,
           consentPersonalData: true,
           consentAgeAndTerms: true,
@@ -16838,6 +17207,8 @@ const ALL_GENRES = [
         }
       });
       $('reg-password').value = '';
+      if ($('reg-email-local')) $('reg-email-local').value = '';
+      updateRegEmailPreview('');
       if (pdCb) pdCb.checked = false;
       if (ageCb) ageCb.checked = false;
       window.closeAuthModal();
